@@ -1,0 +1,3001 @@
+id,restaurant_id,name,veg_type,jain_friendly,spice_level,allergens,price,prep_minutes,rating
+D0001,R001,Mysore Masala Dosa,veg,False,4,,343,10,4.1
+D0002,R001,Chettinad Chicken,nonveg,False,4,,286,18,3.3
+D0003,R001,Rava Upma,veg,True,1,gluten;tree_nut,343,10,4.6
+D0004,R001,Rava Upma,veg,True,1,gluten;tree_nut,286,18,3.8
+D0005,R001,Idli Sambar,veg,True,2,,286,30,3.2
+D0006,R001,Medu Vada,veg,True,2,,343,18,4.7
+D0007,R001,Medu Vada,veg,True,2,,286,20,4.8
+D0008,R001,Masala Dosa (Regular),veg,False,2,,286,30,3.2
+D0009,R001,Rava Upma (Regular),veg,True,2,gluten;tree_nut,228,18,3.3
+D0010,R001,Lemon Rice (Regular),veg,True,2,peanut,228,25,3.9
+D0011,R001,Idli Sambar (Combo),veg,True,2,,343,25,4.9
+D0012,R001,Mysore Masala Dosa (Special),veg,False,5,,343,18,3.4
+D0013,R001,Idli Sambar (Regular),veg,True,0,,286,12,4.2
+D0014,R001,Chettinad Chicken (Special),nonveg,False,5,,343,15,4.8
+D0015,R001,Lemon Rice (Special),veg,True,2,peanut,286,20,4.5
+D0016,R001,Chettinad Chicken (Special),nonveg,False,3,,286,30,3.6
+D0017,R001,Medu Vada (Regular),veg,True,2,,286,25,4.4
+D0018,R001,Masala Dosa (Combo),veg,False,3,,343,12,4.8
+D0019,R001,Masala Dosa (Special),veg,False,1,,343,25,3.5
+D0020,R001,Masala Dosa (Combo),veg,False,1,,286,12,4.4
+D0021,R001,Medu Vada (Large),veg,True,2,,286,10,3.2
+D0022,R001,Idli Sambar (Regular),veg,True,1,,286,12,3.2
+D0023,R001,Lemon Rice (Combo),veg,True,1,peanut,228,12,3.0
+D0024,R001,Lemon Rice (Special),veg,True,1,peanut,343,20,3.4
+D0025,R001,Mysore Masala Dosa (Large),veg,False,4,,343,10,3.8
+D0026,R002,Chettinad Chicken,nonveg,False,4,,272,18,4.2
+D0027,R002,Medu Vada,veg,True,1,,341,25,4.4
+D0028,R002,Chettinad Chicken,nonveg,False,5,,409,10,3.4
+D0029,R002,Medu Vada,veg,True,0,,272,25,4.0
+D0030,R002,Idli Sambar,veg,True,2,,272,30,4.4
+D0031,R002,Lemon Rice,veg,True,2,peanut,272,25,4.3
+D0032,R002,Mysore Masala Dosa,veg,False,4,,272,25,4.0
+D0033,R002,Rava Upma (Large),veg,True,1,gluten;tree_nut,409,25,4.6
+D0034,R002,Rava Upma (Combo),veg,True,2,gluten;tree_nut,341,20,3.8
+D0035,R002,Masala Dosa (Special),veg,False,2,,272,12,3.7
+D0036,R002,Idli Sambar (Special),veg,True,2,,341,30,4.5
+D0037,R002,Mysore Masala Dosa (Special),veg,False,4,,341,15,4.0
+D0038,R002,Masala Dosa (Regular),veg,False,2,,341,30,3.2
+D0039,R002,Rava Upma (Large),veg,True,0,gluten;tree_nut,272,10,4.7
+D0040,R002,Masala Dosa (Combo),veg,False,3,,409,20,4.5
+D0041,R002,Chettinad Chicken (Large),nonveg,False,3,,409,15,4.6
+D0042,R002,Lemon Rice (Large),veg,True,0,peanut,341,20,4.4
+D0043,R002,Idli Sambar (Large),veg,True,1,,409,20,3.5
+D0044,R002,Medu Vada (Large),veg,True,0,,409,30,3.5
+D0045,R002,Idli Sambar (Large),veg,True,0,,341,25,3.1
+D0046,R002,Chettinad Chicken (Large),nonveg,False,3,,341,20,3.6
+D0047,R002,Masala Dosa (Regular),veg,False,2,,409,15,3.3
+D0048,R002,Mysore Masala Dosa (Regular),veg,False,3,,341,18,4.6
+D0049,R002,Mysore Masala Dosa (Special),veg,False,3,,341,10,3.2
+D0050,R002,Medu Vada (Combo),veg,True,0,,272,10,4.3
+D0051,R003,Veg Manchurian,veg,False,2,gluten;soy,231,15,4.5
+D0052,R003,Kung Pao Chicken,nonveg,False,3,peanut;soy,231,20,4.8
+D0053,R003,Chilli Paneer,veg,False,3,dairy;soy,184,25,4.9
+D0054,R003,Chilli Paneer,veg,False,3,dairy;soy,184,10,3.1
+D0055,R003,Schezwan Fried Rice,veg,False,5,soy,277,20,4.2
+D0056,R003,Egg Fried Rice,egg,False,2,egg;soy,277,10,3.8
+D0057,R003,Veg Hakka Noodles (Combo),veg,False,3,gluten;soy,184,18,3.7
+D0058,R003,Veg Hakka Noodles (Large),veg,False,2,gluten;soy,231,12,4.0
+D0059,R003,Egg Fried Rice (Special),egg,False,2,egg;soy,277,30,3.3
+D0060,R003,Veg Manchurian (Regular),veg,False,3,gluten;soy,184,20,3.9
+D0061,R003,Kung Pao Chicken (Combo),nonveg,False,4,peanut;soy,231,25,4.1
+D0062,R003,Schezwan Fried Rice (Regular),veg,False,5,soy,184,15,4.2
+D0063,R003,Schezwan Fried Rice (Combo),veg,False,4,soy,277,25,4.6
+D0064,R003,Kung Pao Chicken (Large),nonveg,False,5,peanut;soy,277,10,4.8
+D0065,R003,Egg Fried Rice (Large),egg,False,3,egg;soy,277,25,4.9
+D0066,R003,Egg Fried Rice (Combo),egg,False,2,egg;soy,184,30,3.4
+D0067,R003,Veg Manchurian (Special),veg,False,4,gluten;soy,231,20,4.5
+D0068,R003,Chilli Paneer (Combo),veg,False,4,dairy;soy,277,12,4.2
+D0069,R003,Kung Pao Chicken (Special),nonveg,False,3,peanut;soy,184,15,4.5
+D0070,R003,Veg Manchurian (Special),veg,False,2,gluten;soy,277,25,3.3
+D0071,R003,Veg Hakka Noodles (Combo),veg,False,2,gluten;soy,231,12,4.4
+D0072,R003,Chilli Paneer (Regular),veg,False,4,dairy;soy,184,30,4.6
+D0073,R003,Schezwan Fried Rice (Combo),veg,False,4,soy,277,18,3.7
+D0074,R003,Veg Hakka Noodles (Large),veg,False,1,gluten;soy,277,10,3.3
+D0075,R003,Veg Manchurian (Combo),veg,False,3,gluten;soy,231,15,3.1
+D0076,R004,Paneer Biryani,veg,False,2,dairy;tree_nut,343,30,3.7
+D0077,R004,Egg Biryani,egg,False,3,egg,286,12,4.0
+D0078,R004,Egg Biryani,egg,False,3,egg,343,12,3.2
+D0079,R004,Paneer Biryani,veg,False,4,dairy;tree_nut,286,10,4.7
+D0080,R004,Veg Dum Biryani,veg,False,2,tree_nut,343,18,3.5
+D0081,R004,Egg Biryani (Regular),egg,False,3,egg,286,18,4.7
+D0082,R004,Mutton Biryani (Large),nonveg,False,4,,228,25,4.5
+D0083,R004,Hyderabadi Chicken Biryani (Combo),nonveg,False,3,,343,10,4.5
+D0084,R004,Veg Dum Biryani (Special),veg,False,3,tree_nut,228,15,4.4
+D0085,R004,Veg Dum Biryani (Large),veg,False,3,tree_nut,228,18,4.0
+D0086,R004,Mutton Biryani (Combo),nonveg,False,5,,286,18,3.6
+D0087,R004,Paneer Biryani (Special),veg,False,3,dairy;tree_nut,228,30,4.3
+D0088,R004,Paneer Biryani (Combo),veg,False,4,dairy;tree_nut,286,30,4.5
+D0089,R004,Hyderabadi Chicken Biryani (Large),nonveg,False,4,,286,18,4.4
+D0090,R004,Mutton Biryani (Large),nonveg,False,5,,343,15,3.6
+D0091,R004,Hyderabadi Chicken Biryani (Combo),nonveg,False,4,,228,30,4.6
+D0092,R004,Hyderabadi Chicken Biryani (Large),nonveg,False,4,,286,12,3.6
+D0093,R004,Veg Dum Biryani (Regular),veg,False,3,tree_nut,228,15,4.1
+D0094,R004,Mutton Biryani (Special),nonveg,False,5,,343,10,4.0
+D0095,R004,Egg Biryani (Special),egg,False,3,egg,286,10,4.3
+D0096,R004,Paneer Biryani (Large),veg,False,4,dairy;tree_nut,286,15,4.2
+D0097,R004,Egg Biryani (Special),egg,False,3,egg,228,10,3.5
+D0098,R004,Egg Biryani (Combo),egg,False,3,egg,343,15,4.1
+D0099,R004,Paneer Biryani (Special),veg,False,4,dairy;tree_nut,343,30,4.7
+D0100,R004,Veg Dum Biryani (Regular),veg,False,2,tree_nut,286,30,3.4
+D0101,R005,Pav Bhaji,veg,False,4,gluten;dairy,143,10,3.4
+D0102,R005,Vada Pav,veg,False,3,gluten;peanut,171,18,4.2
+D0103,R005,Pani Puri,veg,False,3,gluten,143,15,3.6
+D0104,R005,Pav Bhaji,veg,False,3,gluten;dairy,143,18,4.7
+D0105,R005,Dabeli,veg,False,1,peanut;gluten,143,25,3.9
+D0106,R005,Bhel Puri,veg,False,3,peanut,114,30,3.7
+D0107,R005,Dabeli (Large),veg,False,2,peanut;gluten,143,15,4.0
+D0108,R005,Dabeli (Special),veg,False,2,peanut;gluten,171,12,4.1
+D0109,R005,Vada Pav (Regular),veg,False,3,gluten;peanut,143,18,4.2
+D0110,R005,Bhel Puri (Combo),veg,False,3,peanut,171,15,4.3
+D0111,R005,Pani Puri (Large),veg,False,2,gluten,143,20,4.6
+D0112,R005,Pav Bhaji (Combo),veg,False,4,gluten;dairy,114,25,3.2
+D0113,R005,Bhel Puri (Large),veg,False,1,peanut,171,18,3.5
+D0114,R005,Chicken Kathi Roll (Large),nonveg,False,3,gluten;egg,143,30,4.6
+D0115,R005,Dabeli (Special),veg,False,2,peanut;gluten,171,20,4.3
+D0116,R005,Bhel Puri (Combo),veg,False,3,peanut,143,20,4.2
+D0117,R005,Pani Puri (Large),veg,False,3,gluten,171,20,4.0
+D0118,R005,Chicken Kathi Roll (Large),nonveg,False,3,gluten;egg,114,30,4.6
+D0119,R005,Pani Puri (Regular),veg,False,2,gluten,171,15,4.5
+D0120,R005,Chicken Kathi Roll (Large),nonveg,False,3,gluten;egg,114,20,4.3
+D0121,R005,Vada Pav (Special),veg,False,3,gluten;peanut,114,12,4.3
+D0122,R005,Chicken Kathi Roll (Large),nonveg,False,4,gluten;egg,114,25,4.2
+D0123,R005,Vada Pav (Regular),veg,False,3,gluten;peanut,171,12,4.0
+D0124,R005,Pav Bhaji (Regular),veg,False,4,gluten;dairy,171,25,4.4
+D0125,R005,Pav Bhaji (Combo),veg,False,3,gluten;dairy,114,25,4.0
+D0126,R006,Sprouts Chaat,veg,True,3,,405,25,3.8
+D0127,R006,Paneer Tikka Salad,veg,False,2,dairy,338,15,4.2
+D0128,R006,Millet Khichdi,veg,True,2,,338,10,4.7
+D0129,R006,Sprouts Chaat,veg,True,2,,270,10,4.4
+D0130,R006,Paneer Tikka Salad,veg,False,2,dairy,338,10,3.3
+D0131,R006,Millet Khichdi (Special),veg,True,1,,405,18,3.1
+D0132,R006,Sprouts Chaat (Combo),veg,True,2,,270,25,3.7
+D0133,R006,Sprouts Chaat (Special),veg,True,3,,270,15,4.6
+D0134,R006,Paneer Tikka Salad (Large),veg,False,1,dairy,338,30,3.3
+D0135,R006,Grilled Chicken Bowl (Combo),nonveg,False,2,,270,18,4.2
+D0136,R006,Millet Khichdi (Regular),veg,True,1,,405,30,3.5
+D0137,R006,Quinoa Salad (Regular),veg,True,1,tree_nut,405,18,3.7
+D0138,R006,Grilled Chicken Bowl (Regular),nonveg,False,1,,405,15,3.1
+D0139,R006,Millet Khichdi (Regular),veg,True,0,,405,20,4.8
+D0140,R006,Paneer Tikka Salad (Regular),veg,False,3,dairy,405,30,4.2
+D0141,R006,Grilled Chicken Bowl (Special),nonveg,False,2,,405,20,3.0
+D0142,R006,Grilled Chicken Bowl (Large),nonveg,False,0,,338,10,3.7
+D0143,R006,Quinoa Salad (Combo),veg,True,0,tree_nut,270,10,4.4
+D0144,R006,Quinoa Salad (Regular),veg,True,0,tree_nut,270,25,3.3
+D0145,R006,Quinoa Salad (Large),veg,True,0,tree_nut,338,25,4.7
+D0146,R006,Sprouts Chaat (Large),veg,True,3,,405,12,4.0
+D0147,R006,Paneer Tikka Salad (Special),veg,False,1,dairy,338,18,3.5
+D0148,R006,Millet Khichdi (Special),veg,True,1,,270,30,3.2
+D0149,R006,Sprouts Chaat (Special),veg,True,3,,338,20,3.0
+D0150,R006,Paneer Tikka Salad (Special),veg,False,1,dairy,270,20,3.9
+D0151,R007,Rasmalai,veg,True,0,dairy;tree_nut,148,12,3.1
+D0152,R007,Rasmalai,veg,True,0,dairy;tree_nut,148,15,3.2
+D0153,R007,Fruit Custard,veg,True,0,dairy,148,12,4.3
+D0154,R007,Fruit Custard,veg,True,0,dairy,223,18,4.0
+D0155,R007,Fruit Custard,veg,True,0,dairy,148,25,3.9
+D0156,R007,Peanut Chikki (Regular),veg,True,0,peanut,223,25,4.2
+D0157,R007,Gulab Jamun (Regular),veg,False,0,dairy;gluten,186,10,3.3
+D0158,R007,Rasmalai (Combo),veg,True,0,dairy;tree_nut,148,10,3.5
+D0159,R007,Chocolate Brownie (Regular),egg,False,1,egg;gluten;dairy,223,15,3.1
+D0160,R007,Rasmalai (Large),veg,True,0,dairy;tree_nut,223,18,4.6
+D0161,R007,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,223,20,3.7
+D0162,R007,Gulab Jamun (Large),veg,False,0,dairy;gluten,148,10,3.8
+D0163,R007,Fruit Custard (Regular),veg,True,1,dairy,223,25,4.2
+D0164,R007,Peanut Chikki (Large),veg,True,0,peanut,148,20,3.4
+D0165,R007,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,186,25,4.2
+D0166,R007,Gulab Jamun (Regular),veg,False,0,dairy;gluten,186,15,3.1
+D0167,R007,Peanut Chikki (Large),veg,True,1,peanut,148,30,4.3
+D0168,R007,Peanut Chikki (Combo),veg,True,0,peanut,223,18,4.0
+D0169,R007,Gulab Jamun (Regular),veg,False,1,dairy;gluten,148,10,4.8
+D0170,R007,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,186,20,4.8
+D0171,R007,Rasmalai (Regular),veg,True,0,dairy;tree_nut,148,12,3.2
+D0172,R007,Rasmalai (Combo),veg,True,0,dairy;tree_nut,148,15,4.4
+D0173,R007,Fruit Custard (Regular),veg,True,0,dairy,148,25,3.3
+D0174,R007,Fruit Custard (Regular),veg,True,0,dairy,186,25,3.9
+D0175,R007,Fruit Custard (Special),veg,True,0,dairy,148,10,3.2
+D0176,R008,Bhel Puri,veg,False,2,peanut,143,30,3.6
+D0177,R008,Chicken Kathi Roll,nonveg,False,2,gluten;egg,114,20,4.0
+D0178,R008,Bhel Puri,veg,False,2,peanut,114,25,3.6
+D0179,R008,Dabeli,veg,False,2,peanut;gluten,143,30,4.3
+D0180,R008,Dabeli,veg,False,2,peanut;gluten,143,30,3.2
+D0181,R008,Vada Pav,veg,False,3,gluten;peanut,143,20,3.6
+D0182,R008,Pav Bhaji (Special),veg,False,3,gluten;dairy,171,20,4.0
+D0183,R008,Vada Pav (Special),veg,False,3,gluten;peanut,171,15,4.6
+D0184,R008,Chicken Kathi Roll (Large),nonveg,False,3,gluten;egg,143,20,3.6
+D0185,R008,Dabeli (Large),veg,False,2,peanut;gluten,171,12,4.6
+D0186,R008,Pani Puri (Large),veg,False,4,gluten,171,18,4.2
+D0187,R008,Pav Bhaji (Regular),veg,False,3,gluten;dairy,171,25,3.1
+D0188,R008,Bhel Puri (Combo),veg,False,2,peanut,171,30,3.8
+D0189,R008,Chicken Kathi Roll (Combo),nonveg,False,3,gluten;egg,171,30,4.9
+D0190,R008,Pav Bhaji (Large),veg,False,2,gluten;dairy,143,18,4.0
+D0191,R008,Pav Bhaji (Combo),veg,False,3,gluten;dairy,143,20,4.1
+D0192,R008,Chicken Kathi Roll (Regular),nonveg,False,2,gluten;egg,143,12,3.4
+D0193,R008,Bhel Puri (Special),veg,False,3,peanut,143,30,3.3
+D0194,R008,Pani Puri (Large),veg,False,3,gluten,171,10,4.0
+D0195,R008,Vada Pav (Regular),veg,False,3,gluten;peanut,114,18,3.2
+D0196,R008,Pani Puri (Combo),veg,False,2,gluten,171,18,3.4
+D0197,R008,Dabeli (Regular),veg,False,1,peanut;gluten,143,10,4.4
+D0198,R008,Vada Pav (Large),veg,False,4,gluten;peanut,171,25,3.8
+D0199,R008,Pani Puri (Regular),veg,False,3,gluten,171,30,4.5
+D0200,R008,Bhel Puri (Combo),veg,False,2,peanut,143,10,3.2
+D0201,R009,Jeera Rice,veg,True,1,,341,30,3.2
+D0202,R009,Chole Bhature,veg,False,3,gluten,272,30,3.1
+D0203,R009,Dal Makhani,veg,False,0,dairy,409,20,4.5
+D0204,R009,Aloo Paratha,veg,False,2,gluten;dairy,341,18,4.6
+D0205,R009,Jeera Rice,veg,True,0,,409,12,4.4
+D0206,R009,Dal Makhani,veg,False,1,dairy,409,20,3.8
+D0207,R009,Rogan Josh,nonveg,False,3,,272,20,3.9
+D0208,R009,Jeera Rice,veg,True,0,,341,12,4.3
+D0209,R009,Butter Chicken (Special),nonveg,False,2,dairy,409,15,4.5
+D0210,R009,Paneer Butter Masala (Combo),veg,True,2,dairy,341,10,4.7
+D0211,R009,Aloo Paratha (Regular),veg,False,2,gluten;dairy,272,20,4.1
+D0212,R009,Jeera Rice (Combo),veg,True,0,,409,25,3.6
+D0213,R009,Dal Makhani (Special),veg,False,2,dairy,409,20,3.7
+D0214,R009,Butter Chicken (Combo),nonveg,False,3,dairy,272,30,4.3
+D0215,R009,Kadai Paneer (Combo),veg,False,4,dairy,409,15,3.0
+D0216,R009,Rogan Josh (Special),nonveg,False,3,,341,30,3.5
+D0217,R009,Butter Chicken (Regular),nonveg,False,2,dairy,341,18,3.9
+D0218,R009,Kadai Paneer (Regular),veg,False,3,dairy,409,20,4.9
+D0219,R009,Chole Bhature (Regular),veg,False,3,gluten,272,18,3.5
+D0220,R009,Chole Bhature (Combo),veg,False,2,gluten,341,12,3.4
+D0221,R009,Aloo Paratha (Large),veg,False,2,gluten;dairy,272,10,4.3
+D0222,R009,Paneer Butter Masala (Special),veg,True,1,dairy,409,25,4.2
+D0223,R009,Dal Makhani (Regular),veg,False,1,dairy,409,12,3.2
+D0224,R009,Aloo Paratha (Large),veg,False,1,gluten;dairy,341,25,4.9
+D0225,R009,Chole Bhature (Regular),veg,False,4,gluten,272,10,3.3
+D0226,R010,Medu Vada,veg,True,2,,272,12,3.5
+D0227,R010,Chettinad Chicken,nonveg,False,5,,409,20,4.2
+D0228,R010,Rava Upma,veg,True,1,gluten;tree_nut,272,12,4.4
+D0229,R010,Lemon Rice,veg,True,1,peanut,409,10,4.7
+D0230,R010,Idli Sambar,veg,True,2,,272,18,3.1
+D0231,R010,Chettinad Chicken,nonveg,False,3,,341,30,4.9
+D0232,R010,Medu Vada,veg,True,0,,341,15,4.0
+D0233,R010,Lemon Rice (Combo),veg,True,1,peanut,272,10,3.6
+D0234,R010,Chettinad Chicken (Regular),nonveg,False,3,,409,25,3.4
+D0235,R010,Medu Vada (Combo),veg,True,1,,409,12,3.3
+D0236,R010,Mysore Masala Dosa (Combo),veg,False,3,,409,18,3.5
+D0237,R010,Masala Dosa (Special),veg,False,2,,409,12,3.4
+D0238,R010,Idli Sambar (Combo),veg,True,2,,272,10,4.7
+D0239,R010,Masala Dosa (Large),veg,False,2,,409,30,4.9
+D0240,R010,Mysore Masala Dosa (Regular),veg,False,4,,409,30,4.8
+D0241,R010,Rava Upma (Combo),veg,True,2,gluten;tree_nut,409,25,4.8
+D0242,R010,Rava Upma (Large),veg,True,1,gluten;tree_nut,341,18,3.7
+D0243,R010,Rava Upma (Regular),veg,True,1,gluten;tree_nut,409,15,3.2
+D0244,R010,Idli Sambar (Special),veg,True,0,,409,18,3.6
+D0245,R010,Lemon Rice (Large),veg,True,0,peanut,341,10,3.6
+D0246,R010,Medu Vada (Regular),veg,True,1,,341,25,3.4
+D0247,R010,Mysore Masala Dosa (Regular),veg,False,3,,409,15,3.4
+D0248,R010,Idli Sambar (Combo),veg,True,0,,409,15,3.9
+D0249,R010,Mysore Masala Dosa (Special),veg,False,4,,409,20,4.4
+D0250,R010,Masala Dosa (Regular),veg,False,2,,272,30,4.3
+D0251,R011,Veg Manchurian,veg,False,3,gluten;soy,228,10,3.5
+D0252,R011,Egg Fried Rice,egg,False,2,egg;soy,228,15,4.9
+D0253,R011,Veg Manchurian,veg,False,2,gluten;soy,286,10,3.1
+D0254,R011,Schezwan Fried Rice,veg,False,5,soy,343,15,3.3
+D0255,R011,Chilli Paneer,veg,False,4,dairy;soy,343,30,3.4
+D0256,R011,Chilli Paneer,veg,False,4,dairy;soy,343,12,3.6
+D0257,R011,Veg Manchurian (Combo),veg,False,4,gluten;soy,286,30,3.8
+D0258,R011,Kung Pao Chicken (Large),nonveg,False,3,peanut;soy,286,18,3.7
+D0259,R011,Chilli Paneer (Large),veg,False,5,dairy;soy,286,15,4.5
+D0260,R011,Chilli Paneer (Large),veg,False,4,dairy;soy,343,20,3.2
+D0261,R011,Schezwan Fried Rice (Combo),veg,False,5,soy,228,10,3.9
+D0262,R011,Veg Hakka Noodles (Large),veg,False,2,gluten;soy,228,20,3.8
+D0263,R011,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,286,30,4.8
+D0264,R011,Kung Pao Chicken (Regular),nonveg,False,3,peanut;soy,286,15,4.6
+D0265,R011,Schezwan Fried Rice (Combo),veg,False,4,soy,286,30,3.7
+D0266,R011,Kung Pao Chicken (Special),nonveg,False,4,peanut;soy,343,18,3.2
+D0267,R011,Veg Hakka Noodles (Combo),veg,False,1,gluten;soy,343,25,3.1
+D0268,R011,Egg Fried Rice (Large),egg,False,2,egg;soy,228,30,4.1
+D0269,R011,Schezwan Fried Rice (Large),veg,False,5,soy,286,20,4.3
+D0270,R011,Veg Manchurian (Combo),veg,False,3,gluten;soy,228,20,4.8
+D0271,R011,Kung Pao Chicken (Combo),nonveg,False,5,peanut;soy,286,20,4.4
+D0272,R011,Egg Fried Rice (Regular),egg,False,2,egg;soy,343,15,4.5
+D0273,R011,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,286,18,4.8
+D0274,R011,Egg Fried Rice (Combo),egg,False,3,egg;soy,343,30,4.1
+D0275,R011,Veg Manchurian (Regular),veg,False,2,gluten;soy,228,10,4.7
+D0276,R012,Hyderabadi Chicken Biryani,nonveg,False,5,,341,18,4.3
+D0277,R012,Hyderabadi Chicken Biryani,nonveg,False,3,,409,18,4.8
+D0278,R012,Egg Biryani,egg,False,2,egg,341,10,3.6
+D0279,R012,Veg Dum Biryani,veg,False,3,tree_nut,272,10,3.2
+D0280,R012,Veg Dum Biryani,veg,False,2,tree_nut,272,12,4.0
+D0281,R012,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,272,10,4.2
+D0282,R012,Paneer Biryani (Regular),veg,False,3,dairy;tree_nut,272,12,3.7
+D0283,R012,Paneer Biryani (Regular),veg,False,4,dairy;tree_nut,341,18,3.2
+D0284,R012,Veg Dum Biryani (Large),veg,False,3,tree_nut,341,10,3.2
+D0285,R012,Mutton Biryani (Special),nonveg,False,5,,272,10,4.0
+D0286,R012,Mutton Biryani (Large),nonveg,False,5,,272,18,3.0
+D0287,R012,Egg Biryani (Special),egg,False,3,egg,341,20,4.4
+D0288,R012,Paneer Biryani (Large),veg,False,2,dairy;tree_nut,272,25,4.7
+D0289,R012,Mutton Biryani (Large),nonveg,False,5,,272,10,4.6
+D0290,R012,Mutton Biryani (Regular),nonveg,False,5,,341,10,3.7
+D0291,R012,Egg Biryani (Large),egg,False,2,egg,272,15,4.9
+D0292,R012,Egg Biryani (Special),egg,False,4,egg,272,30,3.6
+D0293,R012,Paneer Biryani (Combo),veg,False,2,dairy;tree_nut,341,18,3.8
+D0294,R012,Hyderabadi Chicken Biryani (Combo),nonveg,False,3,,272,18,3.9
+D0295,R012,Veg Dum Biryani (Large),veg,False,3,tree_nut,409,20,3.9
+D0296,R012,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,341,15,3.2
+D0297,R012,Hyderabadi Chicken Biryani (Large),nonveg,False,5,,409,15,3.4
+D0298,R012,Egg Biryani (Special),egg,False,4,egg,409,30,3.3
+D0299,R012,Veg Dum Biryani (Regular),veg,False,3,tree_nut,272,10,4.0
+D0300,R012,Veg Dum Biryani (Large),veg,False,3,tree_nut,409,12,4.2
+D0301,R013,Dabeli,veg,False,2,peanut;gluten,136,12,4.4
+D0302,R013,Chicken Kathi Roll,nonveg,False,3,gluten;egg,136,30,3.3
+D0303,R013,Chicken Kathi Roll,nonveg,False,3,gluten;egg,204,25,3.8
+D0304,R013,Bhel Puri,veg,False,3,peanut,136,20,4.8
+D0305,R013,Pani Puri,veg,False,4,gluten,136,18,4.3
+D0306,R013,Vada Pav,veg,False,3,gluten;peanut,204,10,4.3
+D0307,R013,Vada Pav (Special),veg,False,2,gluten;peanut,204,12,3.2
+D0308,R013,Dabeli (Combo),veg,False,3,peanut;gluten,204,10,3.9
+D0309,R013,Chicken Kathi Roll (Large),nonveg,False,3,gluten;egg,136,12,4.0
+D0310,R013,Pav Bhaji (Special),veg,False,3,gluten;dairy,204,12,3.5
+D0311,R013,Pav Bhaji (Special),veg,False,3,gluten;dairy,136,30,3.8
+D0312,R013,Dabeli (Combo),veg,False,1,peanut;gluten,170,10,3.4
+D0313,R013,Bhel Puri (Combo),veg,False,1,peanut,204,10,4.4
+D0314,R013,Vada Pav (Special),veg,False,3,gluten;peanut,136,25,3.9
+D0315,R013,Vada Pav (Special),veg,False,2,gluten;peanut,136,25,3.2
+D0316,R013,Bhel Puri (Large),veg,False,2,peanut,170,25,3.7
+D0317,R013,Pani Puri (Combo),veg,False,3,gluten,170,10,4.1
+D0318,R013,Pani Puri (Special),veg,False,2,gluten,204,30,3.2
+D0319,R013,Pav Bhaji (Large),veg,False,2,gluten;dairy,170,18,3.1
+D0320,R013,Chicken Kathi Roll (Regular),nonveg,False,3,gluten;egg,136,12,3.7
+D0321,R013,Pav Bhaji (Regular),veg,False,3,gluten;dairy,136,30,3.3
+D0322,R013,Bhel Puri (Regular),veg,False,1,peanut,170,15,4.0
+D0323,R013,Pani Puri (Combo),veg,False,2,gluten,136,30,4.0
+D0324,R013,Dabeli (Combo),veg,False,1,peanut;gluten,136,20,3.0
+D0325,R013,Dabeli (Large),veg,False,2,peanut;gluten,204,20,3.8
+D0326,R014,Millet Khichdi,veg,True,2,,273,20,4.3
+D0327,R014,Millet Khichdi,veg,True,1,,273,15,3.3
+D0328,R014,Grilled Chicken Bowl,nonveg,False,2,,273,15,4.6
+D0329,R014,Grilled Chicken Bowl,nonveg,False,1,,218,20,4.5
+D0330,R014,Millet Khichdi,veg,True,2,,327,15,3.5
+D0331,R014,Sprouts Chaat (Special),veg,True,3,,327,18,3.1
+D0332,R014,Sprouts Chaat (Special),veg,True,1,,327,12,4.2
+D0333,R014,Quinoa Salad (Regular),veg,True,0,tree_nut,273,15,3.0
+D0334,R014,Grilled Chicken Bowl (Special),nonveg,False,1,,327,18,3.0
+D0335,R014,Quinoa Salad (Regular),veg,True,0,tree_nut,273,18,3.5
+D0336,R014,Paneer Tikka Salad (Large),veg,False,2,dairy,218,20,3.9
+D0337,R014,Paneer Tikka Salad (Large),veg,False,3,dairy,327,20,4.6
+D0338,R014,Quinoa Salad (Regular),veg,True,0,tree_nut,273,20,4.4
+D0339,R014,Sprouts Chaat (Special),veg,True,2,,327,15,3.5
+D0340,R014,Paneer Tikka Salad (Combo),veg,False,1,dairy,327,12,3.9
+D0341,R014,Sprouts Chaat (Combo),veg,True,3,,218,20,3.5
+D0342,R014,Grilled Chicken Bowl (Special),nonveg,False,2,,218,25,4.7
+D0343,R014,Paneer Tikka Salad (Combo),veg,False,3,dairy,273,20,4.1
+D0344,R014,Quinoa Salad (Combo),veg,True,0,tree_nut,273,18,4.4
+D0345,R014,Millet Khichdi (Regular),veg,True,2,,327,20,4.0
+D0346,R014,Millet Khichdi (Large),veg,True,2,,218,12,4.5
+D0347,R014,Millet Khichdi (Special),veg,True,2,,218,20,3.6
+D0348,R014,Grilled Chicken Bowl (Special),nonveg,False,0,,327,10,3.0
+D0349,R014,Grilled Chicken Bowl (Special),nonveg,False,2,,327,25,3.0
+D0350,R014,Millet Khichdi (Large),veg,True,1,,218,30,3.0
+D0351,R015,Veg Thali (Coastal),veg,False,3,dairy,494,30,3.7
+D0352,R015,Fish Fry,nonveg,False,3,,395,25,3.4
+D0353,R015,Crab Masala,nonveg,False,5,shellfish,494,18,3.9
+D0354,R015,Fish Fry,nonveg,False,2,,395,15,3.2
+D0355,R015,Fish Fry (Large),nonveg,False,3,,494,15,3.8
+D0356,R015,Veg Thali (Coastal) (Special),veg,False,3,dairy,592,12,4.2
+D0357,R015,Prawn Curry (Regular),nonveg,False,3,shellfish,395,30,3.4
+D0358,R015,Crab Masala (Regular),nonveg,False,4,shellfish,395,25,3.8
+D0359,R015,Crab Masala (Special),nonveg,False,4,shellfish,494,12,3.9
+D0360,R015,Prawn Curry (Large),nonveg,False,4,shellfish,395,30,3.2
+D0361,R015,Fish Fry (Combo),nonveg,False,4,,592,10,3.7
+D0362,R015,Veg Thali (Coastal) (Large),veg,False,2,dairy,395,12,4.2
+D0363,R015,Veg Thali (Coastal) (Special),veg,False,2,dairy,395,12,3.6
+D0364,R015,Crab Masala (Special),nonveg,False,4,shellfish,494,18,3.2
+D0365,R015,Prawn Curry (Special),nonveg,False,4,shellfish,592,15,3.6
+D0366,R015,Prawn Curry (Regular),nonveg,False,5,shellfish,494,25,3.5
+D0367,R015,Veg Thali (Coastal) (Regular),veg,False,1,dairy,395,15,3.7
+D0368,R015,Fish Fry (Special),nonveg,False,2,,494,30,4.7
+D0369,R015,Crab Masala (Combo),nonveg,False,4,shellfish,494,15,4.4
+D0370,R015,Fish Fry (Regular),nonveg,False,4,,395,25,3.5
+D0371,R015,Fish Fry (Combo),nonveg,False,2,,592,15,4.0
+D0372,R015,Veg Thali (Coastal) (Regular),veg,False,2,dairy,395,30,3.5
+D0373,R015,Prawn Curry (Special),nonveg,False,3,shellfish,494,15,4.5
+D0374,R015,Crab Masala (Large),nonveg,False,5,shellfish,395,20,4.4
+D0375,R015,Crab Masala (Combo),nonveg,False,5,shellfish,395,10,4.7
+D0376,R016,Veg Thali (Coastal),veg,False,2,dairy,592,15,3.6
+D0377,R016,Prawn Curry,nonveg,False,3,shellfish,592,30,4.2
+D0378,R016,Prawn Curry,nonveg,False,3,shellfish,395,20,4.2
+D0379,R016,Fish Fry,nonveg,False,2,,592,15,4.1
+D0380,R016,Veg Thali (Coastal) (Large),veg,False,1,dairy,494,30,3.6
+D0381,R016,Prawn Curry (Special),nonveg,False,4,shellfish,395,12,4.2
+D0382,R016,Crab Masala (Special),nonveg,False,4,shellfish,592,30,4.9
+D0383,R016,Veg Thali (Coastal) (Combo),veg,False,2,dairy,494,12,3.5
+D0384,R016,Crab Masala (Combo),nonveg,False,3,shellfish,494,15,4.1
+D0385,R016,Veg Thali (Coastal) (Regular),veg,False,3,dairy,592,15,3.7
+D0386,R016,Fish Fry (Special),nonveg,False,3,,494,30,3.6
+D0387,R016,Fish Fry (Combo),nonveg,False,3,,592,30,3.8
+D0388,R016,Crab Masala (Special),nonveg,False,4,shellfish,592,15,3.1
+D0389,R016,Crab Masala (Special),nonveg,False,3,shellfish,494,12,3.7
+D0390,R016,Prawn Curry (Regular),nonveg,False,5,shellfish,494,20,4.3
+D0391,R016,Fish Fry (Special),nonveg,False,4,,395,25,4.2
+D0392,R016,Veg Thali (Coastal) (Regular),veg,False,2,dairy,592,25,3.4
+D0393,R016,Prawn Curry (Special),nonveg,False,3,shellfish,395,15,3.4
+D0394,R016,Prawn Curry (Special),nonveg,False,4,shellfish,395,18,3.9
+D0395,R016,Fish Fry (Large),nonveg,False,4,,494,25,4.1
+D0396,R016,Veg Thali (Coastal) (Regular),veg,False,2,dairy,592,25,4.5
+D0397,R016,Prawn Curry (Combo),nonveg,False,3,shellfish,592,20,3.8
+D0398,R016,Crab Masala (Large),nonveg,False,4,shellfish,395,10,4.9
+D0399,R016,Veg Thali (Coastal) (Combo),veg,False,3,dairy,494,12,3.2
+D0400,R016,Crab Masala (Large),nonveg,False,4,shellfish,494,15,4.4
+D0401,R017,Aloo Paratha,veg,False,1,gluten;dairy,343,30,3.9
+D0402,R017,Chole Bhature,veg,False,4,gluten,343,20,3.5
+D0403,R017,Rogan Josh,nonveg,False,4,,343,30,4.3
+D0404,R017,Jeera Rice,veg,True,1,,286,20,4.7
+D0405,R017,Jeera Rice,veg,True,0,,343,15,3.9
+D0406,R017,Dal Makhani,veg,False,2,dairy,286,10,4.4
+D0407,R017,Kadai Paneer,veg,False,3,dairy,286,25,4.0
+D0408,R017,Paneer Butter Masala,veg,True,3,dairy,343,18,3.1
+D0409,R017,Butter Chicken (Special),nonveg,False,2,dairy,343,12,3.1
+D0410,R017,Chole Bhature (Combo),veg,False,3,gluten,228,20,3.9
+D0411,R017,Chole Bhature (Special),veg,False,3,gluten,286,20,4.7
+D0412,R017,Kadai Paneer (Special),veg,False,3,dairy,228,10,4.6
+D0413,R017,Rogan Josh (Regular),nonveg,False,2,,228,20,3.2
+D0414,R017,Rogan Josh (Large),nonveg,False,2,,228,12,4.5
+D0415,R017,Aloo Paratha (Combo),veg,False,1,gluten;dairy,286,15,4.0
+D0416,R017,Butter Chicken (Special),nonveg,False,3,dairy,286,20,4.9
+D0417,R017,Paneer Butter Masala (Combo),veg,True,2,dairy,286,18,4.1
+D0418,R017,Butter Chicken (Regular),nonveg,False,3,dairy,228,20,4.7
+D0419,R017,Rogan Josh (Large),nonveg,False,3,,228,12,3.8
+D0420,R017,Butter Chicken (Combo),nonveg,False,2,dairy,286,30,3.2
+D0421,R017,Dal Makhani (Combo),veg,False,1,dairy,343,15,4.6
+D0422,R017,Aloo Paratha (Combo),veg,False,2,gluten;dairy,228,18,4.2
+D0423,R017,Jeera Rice (Large),veg,True,1,,286,18,3.9
+D0424,R017,Dal Makhani (Combo),veg,False,2,dairy,343,10,3.6
+D0425,R017,Paneer Butter Masala (Large),veg,True,2,dairy,286,12,3.2
+D0426,R018,Chettinad Chicken,nonveg,False,4,,409,20,3.2
+D0427,R018,Rava Upma,veg,True,1,gluten;tree_nut,341,30,3.9
+D0428,R018,Lemon Rice,veg,True,0,peanut,341,30,4.5
+D0429,R018,Lemon Rice,veg,True,2,peanut,409,18,3.3
+D0430,R018,Chettinad Chicken,nonveg,False,5,,409,10,4.9
+D0431,R018,Rava Upma,veg,True,1,gluten;tree_nut,341,10,4.5
+D0432,R018,Mysore Masala Dosa,veg,False,4,,409,25,3.3
+D0433,R018,Chettinad Chicken (Regular),nonveg,False,3,,341,30,4.3
+D0434,R018,Medu Vada (Special),veg,True,1,,409,18,4.7
+D0435,R018,Rava Upma (Combo),veg,True,1,gluten;tree_nut,409,15,4.7
+D0436,R018,Idli Sambar (Regular),veg,True,1,,409,18,4.5
+D0437,R018,Mysore Masala Dosa (Combo),veg,False,4,,272,20,4.6
+D0438,R018,Mysore Masala Dosa (Combo),veg,False,4,,341,18,3.0
+D0439,R018,Medu Vada (Regular),veg,True,1,,341,10,3.0
+D0440,R018,Lemon Rice (Regular),veg,True,2,peanut,409,10,3.6
+D0441,R018,Mysore Masala Dosa (Combo),veg,False,4,,341,15,3.9
+D0442,R018,Idli Sambar (Large),veg,True,1,,272,30,3.5
+D0443,R018,Lemon Rice (Large),veg,True,0,peanut,409,30,3.3
+D0444,R018,Medu Vada (Combo),veg,True,1,,341,20,4.5
+D0445,R018,Masala Dosa (Large),veg,False,2,,409,12,4.0
+D0446,R018,Masala Dosa (Large),veg,False,1,,341,30,4.9
+D0447,R018,Idli Sambar (Regular),veg,True,2,,409,10,4.7
+D0448,R018,Masala Dosa (Large),veg,False,3,,272,15,3.6
+D0449,R018,Medu Vada (Combo),veg,True,1,,341,30,3.5
+D0450,R018,Rava Upma (Combo),veg,True,1,gluten;tree_nut,341,25,3.7
+D0451,R019,Veg Hakka Noodles,veg,False,1,gluten;soy,286,15,3.9
+D0452,R019,Schezwan Fried Rice,veg,False,4,soy,286,15,4.4
+D0453,R019,Schezwan Fried Rice,veg,False,5,soy,228,30,4.4
+D0454,R019,Kung Pao Chicken,nonveg,False,5,peanut;soy,343,18,3.2
+D0455,R019,Schezwan Fried Rice,veg,False,5,soy,286,20,4.5
+D0456,R019,Veg Hakka Noodles,veg,False,2,gluten;soy,343,30,3.7
+D0457,R019,Veg Manchurian (Large),veg,False,4,gluten;soy,286,10,4.4
+D0458,R019,Chilli Paneer (Large),veg,False,3,dairy;soy,286,20,3.0
+D0459,R019,Schezwan Fried Rice (Special),veg,False,5,soy,228,18,3.9
+D0460,R019,Veg Manchurian (Special),veg,False,3,gluten;soy,228,30,3.5
+D0461,R019,Veg Manchurian (Special),veg,False,3,gluten;soy,228,12,3.8
+D0462,R019,Chilli Paneer (Regular),veg,False,4,dairy;soy,343,12,3.2
+D0463,R019,Veg Manchurian (Regular),veg,False,4,gluten;soy,286,12,3.8
+D0464,R019,Egg Fried Rice (Large),egg,False,2,egg;soy,286,15,4.8
+D0465,R019,Veg Hakka Noodles (Combo),veg,False,2,gluten;soy,228,10,3.8
+D0466,R019,Chilli Paneer (Combo),veg,False,5,dairy;soy,343,18,3.8
+D0467,R019,Kung Pao Chicken (Large),nonveg,False,5,peanut;soy,286,10,3.7
+D0468,R019,Kung Pao Chicken (Regular),nonveg,False,4,peanut;soy,343,20,4.5
+D0469,R019,Egg Fried Rice (Large),egg,False,2,egg;soy,228,20,4.1
+D0470,R019,Egg Fried Rice (Special),egg,False,3,egg;soy,228,10,4.1
+D0471,R019,Egg Fried Rice (Regular),egg,False,3,egg;soy,228,15,3.9
+D0472,R019,Veg Hakka Noodles (Regular),veg,False,1,gluten;soy,286,18,4.1
+D0473,R019,Kung Pao Chicken (Special),nonveg,False,4,peanut;soy,286,15,4.8
+D0474,R019,Chilli Paneer (Special),veg,False,4,dairy;soy,343,18,3.8
+D0475,R019,Veg Hakka Noodles (Regular),veg,False,3,gluten;soy,343,25,3.9
+D0476,R020,Mutton Biryani,nonveg,False,5,,341,25,3.4
+D0477,R020,Egg Biryani,egg,False,3,egg,409,18,3.5
+D0478,R020,Hyderabadi Chicken Biryani,nonveg,False,4,,409,18,4.8
+D0479,R020,Hyderabadi Chicken Biryani,nonveg,False,4,,341,10,4.8
+D0480,R020,Egg Biryani,egg,False,3,egg,341,18,3.2
+D0481,R020,Veg Dum Biryani (Regular),veg,False,3,tree_nut,272,12,3.2
+D0482,R020,Veg Dum Biryani (Large),veg,False,2,tree_nut,409,15,3.6
+D0483,R020,Egg Biryani (Combo),egg,False,2,egg,409,15,3.4
+D0484,R020,Hyderabadi Chicken Biryani (Special),nonveg,False,5,,272,10,3.9
+D0485,R020,Mutton Biryani (Combo),nonveg,False,4,,409,25,4.8
+D0486,R020,Paneer Biryani (Regular),veg,False,4,dairy;tree_nut,272,12,3.8
+D0487,R020,Paneer Biryani (Combo),veg,False,2,dairy;tree_nut,341,30,3.4
+D0488,R020,Egg Biryani (Large),egg,False,3,egg,341,15,4.2
+D0489,R020,Veg Dum Biryani (Special),veg,False,3,tree_nut,409,10,3.8
+D0490,R020,Mutton Biryani (Large),nonveg,False,5,,341,30,3.1
+D0491,R020,Veg Dum Biryani (Large),veg,False,2,tree_nut,272,25,4.6
+D0492,R020,Mutton Biryani (Special),nonveg,False,4,,341,18,4.1
+D0493,R020,Paneer Biryani (Special),veg,False,4,dairy;tree_nut,272,25,3.8
+D0494,R020,Paneer Biryani (Special),veg,False,2,dairy;tree_nut,341,18,4.1
+D0495,R020,Hyderabadi Chicken Biryani (Large),nonveg,False,3,,341,18,3.5
+D0496,R020,Mutton Biryani (Regular),nonveg,False,4,,409,10,4.2
+D0497,R020,Egg Biryani (Large),egg,False,4,egg,409,20,4.3
+D0498,R020,Hyderabadi Chicken Biryani (Combo),nonveg,False,5,,341,12,3.3
+D0499,R020,Hyderabadi Chicken Biryani (Regular),nonveg,False,3,,341,15,3.8
+D0500,R020,Egg Biryani (Combo),egg,False,2,egg,409,18,4.5
+D0501,R021,Bhel Puri,veg,False,1,peanut,138,15,3.9
+D0502,R021,Dabeli,veg,False,3,peanut;gluten,138,18,4.6
+D0503,R021,Chicken Kathi Roll,nonveg,False,3,gluten;egg,138,18,3.6
+D0504,R021,Pav Bhaji,veg,False,4,gluten;dairy,115,25,4.6
+D0505,R021,Vada Pav,veg,False,4,gluten;peanut,92,12,4.8
+D0506,R021,Pani Puri,veg,False,4,gluten,92,25,3.3
+D0507,R021,Dabeli (Large),veg,False,1,peanut;gluten,138,25,3.8
+D0508,R021,Bhel Puri (Regular),veg,False,3,peanut,138,20,4.7
+D0509,R021,Vada Pav (Special),veg,False,3,gluten;peanut,138,15,4.4
+D0510,R021,Pav Bhaji (Large),veg,False,3,gluten;dairy,138,25,3.6
+D0511,R021,Chicken Kathi Roll (Large),nonveg,False,3,gluten;egg,92,10,4.2
+D0512,R021,Dabeli (Combo),veg,False,1,peanut;gluten,92,20,3.8
+D0513,R021,Pani Puri (Combo),veg,False,3,gluten,92,15,3.4
+D0514,R021,Pav Bhaji (Special),veg,False,3,gluten;dairy,92,30,3.2
+D0515,R021,Vada Pav (Large),veg,False,3,gluten;peanut,138,18,4.0
+D0516,R021,Chicken Kathi Roll (Special),nonveg,False,3,gluten;egg,92,10,4.7
+D0517,R021,Dabeli (Regular),veg,False,1,peanut;gluten,115,12,4.7
+D0518,R021,Pani Puri (Combo),veg,False,4,gluten,92,20,3.9
+D0519,R021,Chicken Kathi Roll (Regular),nonveg,False,2,gluten;egg,92,15,3.1
+D0520,R021,Vada Pav (Special),veg,False,4,gluten;peanut,138,15,3.9
+D0521,R021,Bhel Puri (Special),veg,False,1,peanut,138,10,4.3
+D0522,R021,Pav Bhaji (Regular),veg,False,2,gluten;dairy,92,12,4.9
+D0523,R021,Pani Puri (Regular),veg,False,3,gluten,92,10,3.8
+D0524,R021,Bhel Puri (Special),veg,False,3,peanut,115,10,3.2
+D0525,R021,Bhel Puri (Special),veg,False,3,peanut,92,12,4.7
+D0526,R022,Prawn Curry,nonveg,False,3,shellfish,395,10,4.7
+D0527,R022,Fish Fry,nonveg,False,3,,395,25,3.1
+D0528,R022,Veg Thali (Coastal),veg,False,3,dairy,494,18,3.2
+D0529,R022,Veg Thali (Coastal),veg,False,2,dairy,395,15,4.7
+D0530,R022,Fish Fry (Large),nonveg,False,3,,592,20,3.3
+D0531,R022,Crab Masala (Special),nonveg,False,3,shellfish,395,10,3.5
+D0532,R022,Prawn Curry (Special),nonveg,False,5,shellfish,494,10,3.2
+D0533,R022,Prawn Curry (Combo),nonveg,False,4,shellfish,494,15,4.1
+D0534,R022,Veg Thali (Coastal) (Regular),veg,False,1,dairy,395,15,4.4
+D0535,R022,Crab Masala (Special),nonveg,False,4,shellfish,592,10,3.4
+D0536,R022,Prawn Curry (Large),nonveg,False,4,shellfish,494,18,3.2
+D0537,R022,Fish Fry (Large),nonveg,False,3,,592,30,4.1
+D0538,R022,Veg Thali (Coastal) (Combo),veg,False,1,dairy,592,10,4.8
+D0539,R022,Fish Fry (Combo),nonveg,False,3,,395,15,3.6
+D0540,R022,Crab Masala (Combo),nonveg,False,4,shellfish,395,10,4.5
+D0541,R022,Crab Masala (Special),nonveg,False,5,shellfish,494,12,3.2
+D0542,R022,Prawn Curry (Large),nonveg,False,4,shellfish,592,18,4.4
+D0543,R022,Fish Fry (Special),nonveg,False,2,,592,20,4.6
+D0544,R022,Veg Thali (Coastal) (Large),veg,False,1,dairy,494,20,4.6
+D0545,R022,Veg Thali (Coastal) (Large),veg,False,1,dairy,494,25,3.2
+D0546,R022,Fish Fry (Regular),nonveg,False,4,,395,20,3.9
+D0547,R022,Crab Masala (Combo),nonveg,False,4,shellfish,395,10,3.2
+D0548,R022,Prawn Curry (Special),nonveg,False,5,shellfish,494,12,3.2
+D0549,R022,Prawn Curry (Regular),nonveg,False,3,shellfish,494,30,3.4
+D0550,R022,Veg Thali (Coastal) (Regular),veg,False,3,dairy,395,20,3.5
+D0551,R023,Peanut Chikki,veg,True,0,peanut,151,18,3.0
+D0552,R023,Rasmalai,veg,True,1,dairy;tree_nut,126,20,3.5
+D0553,R023,Rasmalai,veg,True,0,dairy;tree_nut,151,10,4.8
+D0554,R023,Rasmalai,veg,True,0,dairy;tree_nut,126,30,4.8
+D0555,R023,Rasmalai,veg,True,0,dairy;tree_nut,151,20,3.0
+D0556,R023,Chocolate Brownie (Large),egg,False,0,egg;gluten;dairy,151,25,3.1
+D0557,R023,Gulab Jamun (Regular),veg,False,1,dairy;gluten,151,15,3.3
+D0558,R023,Peanut Chikki (Large),veg,True,0,peanut,100,18,4.0
+D0559,R023,Fruit Custard (Regular),veg,True,0,dairy,100,15,3.1
+D0560,R023,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,126,10,3.7
+D0561,R023,Chocolate Brownie (Special),egg,False,1,egg;gluten;dairy,126,10,3.6
+D0562,R023,Fruit Custard (Special),veg,True,0,dairy,100,18,3.3
+D0563,R023,Gulab Jamun (Regular),veg,False,0,dairy;gluten,151,10,4.9
+D0564,R023,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,100,12,3.1
+D0565,R023,Fruit Custard (Regular),veg,True,0,dairy,100,15,4.3
+D0566,R023,Peanut Chikki (Regular),veg,True,0,peanut,126,10,3.9
+D0567,R023,Peanut Chikki (Regular),veg,True,1,peanut,126,12,3.3
+D0568,R023,Gulab Jamun (Combo),veg,False,0,dairy;gluten,151,20,4.7
+D0569,R023,Gulab Jamun (Combo),veg,False,0,dairy;gluten,100,12,4.1
+D0570,R023,Fruit Custard (Regular),veg,True,0,dairy,100,10,3.4
+D0571,R023,Peanut Chikki (Regular),veg,True,0,peanut,100,18,3.5
+D0572,R023,Rasmalai (Regular),veg,True,0,dairy;tree_nut,126,20,3.8
+D0573,R023,Rasmalai (Large),veg,True,1,dairy;tree_nut,126,10,4.7
+D0574,R023,Rasmalai (Regular),veg,True,0,dairy;tree_nut,126,12,4.6
+D0575,R023,Rasmalai (Special),veg,True,0,dairy;tree_nut,151,25,4.6
+D0576,R024,Crab Masala,nonveg,False,3,shellfish,592,10,4.6
+D0577,R024,Crab Masala,nonveg,False,4,shellfish,592,10,4.8
+D0578,R024,Veg Thali (Coastal),veg,False,2,dairy,494,15,4.1
+D0579,R024,Crab Masala,nonveg,False,4,shellfish,494,20,4.7
+D0580,R024,Veg Thali (Coastal) (Combo),veg,False,1,dairy,494,18,3.9
+D0581,R024,Prawn Curry (Combo),nonveg,False,4,shellfish,395,30,3.0
+D0582,R024,Fish Fry (Combo),nonveg,False,3,,395,20,3.2
+D0583,R024,Prawn Curry (Special),nonveg,False,4,shellfish,592,25,4.4
+D0584,R024,Fish Fry (Large),nonveg,False,3,,395,25,3.1
+D0585,R024,Veg Thali (Coastal) (Regular),veg,False,2,dairy,494,12,4.7
+D0586,R024,Prawn Curry (Regular),nonveg,False,4,shellfish,592,30,3.8
+D0587,R024,Fish Fry (Regular),nonveg,False,3,,592,30,3.7
+D0588,R024,Crab Masala (Combo),nonveg,False,4,shellfish,395,15,3.8
+D0589,R024,Veg Thali (Coastal) (Special),veg,False,2,dairy,395,25,4.8
+D0590,R024,Prawn Curry (Special),nonveg,False,4,shellfish,592,10,3.4
+D0591,R024,Fish Fry (Regular),nonveg,False,4,,494,30,4.7
+D0592,R024,Crab Masala (Special),nonveg,False,5,shellfish,395,18,4.6
+D0593,R024,Crab Masala (Combo),nonveg,False,4,shellfish,395,18,3.6
+D0594,R024,Veg Thali (Coastal) (Special),veg,False,1,dairy,395,12,3.5
+D0595,R024,Crab Masala (Special),nonveg,False,5,shellfish,592,15,3.4
+D0596,R024,Veg Thali (Coastal) (Combo),veg,False,2,dairy,494,12,3.9
+D0597,R024,Prawn Curry (Combo),nonveg,False,4,shellfish,494,15,4.6
+D0598,R024,Fish Fry (Combo),nonveg,False,3,,494,18,3.1
+D0599,R024,Prawn Curry (Large),nonveg,False,4,shellfish,592,20,3.8
+D0600,R024,Fish Fry (Regular),nonveg,False,3,,592,12,3.9
+D0601,R025,Kadai Paneer,veg,False,4,dairy,272,20,4.4
+D0602,R025,Paneer Butter Masala,veg,True,1,dairy,272,20,3.6
+D0603,R025,Aloo Paratha,veg,False,1,gluten;dairy,409,18,4.1
+D0604,R025,Kadai Paneer,veg,False,3,dairy,272,18,3.9
+D0605,R025,Dal Makhani,veg,False,1,dairy,341,10,4.7
+D0606,R025,Jeera Rice,veg,True,0,,272,15,4.7
+D0607,R025,Chole Bhature,veg,False,4,gluten,409,10,3.4
+D0608,R025,Dal Makhani,veg,False,1,dairy,272,25,4.1
+D0609,R025,Aloo Paratha (Combo),veg,False,3,gluten;dairy,341,12,4.8
+D0610,R025,Rogan Josh (Combo),nonveg,False,3,,272,15,4.0
+D0611,R025,Kadai Paneer (Special),veg,False,3,dairy,341,25,3.3
+D0612,R025,Rogan Josh (Special),nonveg,False,2,,272,18,4.3
+D0613,R025,Jeera Rice (Combo),veg,True,1,,272,25,3.7
+D0614,R025,Jeera Rice (Combo),veg,True,0,,341,18,4.7
+D0615,R025,Butter Chicken (Large),nonveg,False,2,dairy,272,12,4.4
+D0616,R025,Butter Chicken (Large),nonveg,False,3,dairy,341,30,4.0
+D0617,R025,Chole Bhature (Special),veg,False,4,gluten,272,25,4.7
+D0618,R025,Kadai Paneer (Regular),veg,False,4,dairy,272,15,3.2
+D0619,R025,Rogan Josh (Combo),nonveg,False,4,,272,15,4.0
+D0620,R025,Paneer Butter Masala (Special),veg,True,1,dairy,272,25,4.0
+D0621,R025,Paneer Butter Masala (Regular),veg,True,2,dairy,409,10,4.8
+D0622,R025,Dal Makhani (Combo),veg,False,0,dairy,409,20,3.9
+D0623,R025,Chole Bhature (Regular),veg,False,2,gluten,272,15,4.3
+D0624,R025,Chole Bhature (Regular),veg,False,2,gluten,341,18,3.6
+D0625,R025,Butter Chicken (Combo),nonveg,False,2,dairy,272,20,3.5
+D0626,R026,Lemon Rice,veg,True,1,peanut,184,15,3.6
+D0627,R026,Chettinad Chicken,nonveg,False,4,,184,10,4.5
+D0628,R026,Rava Upma,veg,True,1,gluten;tree_nut,231,10,3.7
+D0629,R026,Mysore Masala Dosa,veg,False,4,,231,20,4.1
+D0630,R026,Lemon Rice,veg,True,1,peanut,184,12,4.3
+D0631,R026,Masala Dosa,veg,False,3,,231,20,3.9
+D0632,R026,Mysore Masala Dosa,veg,False,3,,277,10,4.4
+D0633,R026,Masala Dosa (Combo),veg,False,1,,184,25,4.6
+D0634,R026,Lemon Rice (Special),veg,True,1,peanut,231,20,3.7
+D0635,R026,Rava Upma (Regular),veg,True,1,gluten;tree_nut,231,30,3.8
+D0636,R026,Chettinad Chicken (Special),nonveg,False,4,,184,10,4.2
+D0637,R026,Idli Sambar (Combo),veg,True,2,,277,20,4.4
+D0638,R026,Masala Dosa (Large),veg,False,1,,184,18,3.5
+D0639,R026,Mysore Masala Dosa (Regular),veg,False,5,,277,20,3.6
+D0640,R026,Lemon Rice (Regular),veg,True,1,peanut,184,15,3.8
+D0641,R026,Rava Upma (Special),veg,True,1,gluten;tree_nut,277,20,3.6
+D0642,R026,Medu Vada (Special),veg,True,0,,277,20,3.7
+D0643,R026,Chettinad Chicken (Combo),nonveg,False,3,,184,12,3.3
+D0644,R026,Masala Dosa (Combo),veg,False,2,,277,20,3.2
+D0645,R026,Rava Upma (Special),veg,True,1,gluten;tree_nut,184,15,3.9
+D0646,R026,Medu Vada (Special),veg,True,0,,277,15,3.1
+D0647,R026,Idli Sambar (Regular),veg,True,1,,277,20,3.8
+D0648,R026,Medu Vada (Large),veg,True,1,,184,30,4.6
+D0649,R026,Mysore Masala Dosa (Combo),veg,False,5,,184,15,3.5
+D0650,R026,Idli Sambar (Regular),veg,True,1,,277,12,4.6
+D0651,R027,Veg Manchurian,veg,False,4,gluten;soy,184,15,3.2
+D0652,R027,Veg Hakka Noodles,veg,False,1,gluten;soy,231,15,3.9
+D0653,R027,Schezwan Fried Rice,veg,False,5,soy,231,15,3.0
+D0654,R027,Egg Fried Rice,egg,False,2,egg;soy,184,10,3.9
+D0655,R027,Veg Hakka Noodles,veg,False,2,gluten;soy,277,20,4.5
+D0656,R027,Schezwan Fried Rice,veg,False,5,soy,184,20,3.2
+D0657,R027,Veg Manchurian (Regular),veg,False,4,gluten;soy,184,30,3.1
+D0658,R027,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,277,18,4.6
+D0659,R027,Kung Pao Chicken (Special),nonveg,False,3,peanut;soy,231,20,3.8
+D0660,R027,Veg Hakka Noodles (Large),veg,False,1,gluten;soy,231,15,4.1
+D0661,R027,Schezwan Fried Rice (Combo),veg,False,4,soy,277,20,4.7
+D0662,R027,Veg Manchurian (Combo),veg,False,3,gluten;soy,184,12,3.0
+D0663,R027,Egg Fried Rice (Combo),egg,False,2,egg;soy,184,10,4.0
+D0664,R027,Chilli Paneer (Large),veg,False,4,dairy;soy,277,20,3.3
+D0665,R027,Kung Pao Chicken (Combo),nonveg,False,5,peanut;soy,277,12,3.2
+D0666,R027,Kung Pao Chicken (Large),nonveg,False,5,peanut;soy,184,25,4.5
+D0667,R027,Egg Fried Rice (Large),egg,False,3,egg;soy,277,12,3.9
+D0668,R027,Schezwan Fried Rice (Regular),veg,False,5,soy,184,18,4.3
+D0669,R027,Kung Pao Chicken (Combo),nonveg,False,5,peanut;soy,231,30,3.7
+D0670,R027,Veg Manchurian (Large),veg,False,3,gluten;soy,184,15,4.4
+D0671,R027,Egg Fried Rice (Regular),egg,False,1,egg;soy,277,18,3.4
+D0672,R027,Chilli Paneer (Large),veg,False,3,dairy;soy,231,20,3.5
+D0673,R027,Chilli Paneer (Combo),veg,False,4,dairy;soy,184,15,4.0
+D0674,R027,Chilli Paneer (Special),veg,False,3,dairy;soy,277,25,4.0
+D0675,R027,Veg Manchurian (Large),veg,False,3,gluten;soy,277,30,4.8
+D0676,R028,Mutton Biryani,nonveg,False,4,,272,25,3.2
+D0677,R028,Veg Dum Biryani,veg,False,3,tree_nut,341,15,4.5
+D0678,R028,Egg Biryani,egg,False,3,egg,341,30,4.2
+D0679,R028,Mutton Biryani,nonveg,False,4,,409,12,4.2
+D0680,R028,Hyderabadi Chicken Biryani,nonveg,False,4,,409,20,4.8
+D0681,R028,Veg Dum Biryani (Special),veg,False,4,tree_nut,272,15,4.5
+D0682,R028,Paneer Biryani (Combo),veg,False,2,dairy;tree_nut,409,30,3.2
+D0683,R028,Egg Biryani (Large),egg,False,3,egg,272,12,4.6
+D0684,R028,Veg Dum Biryani (Regular),veg,False,4,tree_nut,341,30,4.3
+D0685,R028,Paneer Biryani (Combo),veg,False,4,dairy;tree_nut,272,30,4.2
+D0686,R028,Hyderabadi Chicken Biryani (Large),nonveg,False,3,,272,30,3.4
+D0687,R028,Mutton Biryani (Regular),nonveg,False,4,,409,15,4.3
+D0688,R028,Paneer Biryani (Regular),veg,False,3,dairy;tree_nut,341,15,3.5
+D0689,R028,Egg Biryani (Large),egg,False,2,egg,272,20,4.5
+D0690,R028,Veg Dum Biryani (Special),veg,False,3,tree_nut,272,30,4.8
+D0691,R028,Mutton Biryani (Regular),nonveg,False,4,,341,12,3.0
+D0692,R028,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,341,18,3.5
+D0693,R028,Egg Biryani (Combo),egg,False,4,egg,272,30,3.2
+D0694,R028,Hyderabadi Chicken Biryani (Combo),nonveg,False,3,,409,30,4.9
+D0695,R028,Hyderabadi Chicken Biryani (Combo),nonveg,False,5,,272,10,4.8
+D0696,R028,Mutton Biryani (Combo),nonveg,False,4,,341,18,4.0
+D0697,R028,Veg Dum Biryani (Special),veg,False,3,tree_nut,409,15,3.5
+D0698,R028,Egg Biryani (Regular),egg,False,4,egg,341,15,4.1
+D0699,R028,Mutton Biryani (Combo),nonveg,False,3,,272,25,4.5
+D0700,R028,Hyderabadi Chicken Biryani (Large),nonveg,False,3,,272,12,3.4
+D0701,R029,Rava Upma,veg,True,1,gluten;tree_nut,286,25,4.9
+D0702,R029,Masala Dosa,veg,False,1,,286,15,3.0
+D0703,R029,Chettinad Chicken,nonveg,False,4,,286,30,4.8
+D0704,R029,Lemon Rice,veg,True,1,peanut,228,20,4.4
+D0705,R029,Rava Upma,veg,True,1,gluten;tree_nut,228,10,3.2
+D0706,R029,Lemon Rice,veg,True,1,peanut,228,25,3.7
+D0707,R029,Idli Sambar,veg,True,0,,228,25,4.8
+D0708,R029,Medu Vada (Large),veg,True,1,,286,18,4.2
+D0709,R029,Lemon Rice (Large),veg,True,2,peanut,228,20,4.6
+D0710,R029,Mysore Masala Dosa (Special),veg,False,4,,343,30,4.0
+D0711,R029,Idli Sambar (Special),veg,True,2,,228,25,4.7
+D0712,R029,Idli Sambar (Large),veg,True,1,,228,12,3.0
+D0713,R029,Rava Upma (Combo),veg,True,0,gluten;tree_nut,286,25,3.7
+D0714,R029,Masala Dosa (Special),veg,False,2,,286,20,3.7
+D0715,R029,Mysore Masala Dosa (Special),veg,False,5,,286,25,3.8
+D0716,R029,Mysore Masala Dosa (Special),veg,False,5,,286,30,3.4
+D0717,R029,Masala Dosa (Regular),veg,False,1,,286,12,4.4
+D0718,R029,Medu Vada (Large),veg,True,1,,343,30,4.3
+D0719,R029,Mysore Masala Dosa (Special),veg,False,4,,228,30,3.7
+D0720,R029,Medu Vada (Combo),veg,True,2,,286,15,3.5
+D0721,R029,Chettinad Chicken (Large),nonveg,False,4,,228,20,3.6
+D0722,R029,Chettinad Chicken (Regular),nonveg,False,4,,228,10,3.5
+D0723,R029,Idli Sambar (Regular),veg,True,2,,286,12,4.9
+D0724,R029,Masala Dosa (Special),veg,False,2,,286,10,4.8
+D0725,R029,Rava Upma (Regular),veg,True,0,gluten;tree_nut,228,25,4.8
+D0726,R030,Quinoa Salad,veg,True,1,tree_nut,270,12,4.6
+D0727,R030,Quinoa Salad,veg,True,0,tree_nut,405,30,3.6
+D0728,R030,Sprouts Chaat,veg,True,1,,338,30,4.4
+D0729,R030,Millet Khichdi,veg,True,2,,405,25,4.4
+D0730,R030,Quinoa Salad,veg,True,0,tree_nut,338,12,4.8
+D0731,R030,Paneer Tikka Salad (Large),veg,False,2,dairy,270,30,4.2
+D0732,R030,Paneer Tikka Salad (Combo),veg,False,2,dairy,405,10,3.0
+D0733,R030,Millet Khichdi (Large),veg,True,1,,405,12,4.8
+D0734,R030,Grilled Chicken Bowl (Combo),nonveg,False,1,,405,25,4.8
+D0735,R030,Paneer Tikka Salad (Combo),veg,False,1,dairy,338,15,3.8
+D0736,R030,Grilled Chicken Bowl (Large),nonveg,False,1,,338,20,3.4
+D0737,R030,Quinoa Salad (Large),veg,True,1,tree_nut,338,12,3.1
+D0738,R030,Grilled Chicken Bowl (Combo),nonveg,False,2,,405,30,3.7
+D0739,R030,Millet Khichdi (Combo),veg,True,1,,405,15,4.1
+D0740,R030,Millet Khichdi (Regular),veg,True,0,,338,20,4.9
+D0741,R030,Sprouts Chaat (Special),veg,True,2,,405,25,3.9
+D0742,R030,Paneer Tikka Salad (Special),veg,False,1,dairy,405,10,3.9
+D0743,R030,Grilled Chicken Bowl (Combo),nonveg,False,1,,405,15,3.7
+D0744,R030,Sprouts Chaat (Large),veg,True,2,,338,15,4.9
+D0745,R030,Sprouts Chaat (Combo),veg,True,3,,338,12,3.0
+D0746,R030,Quinoa Salad (Large),veg,True,0,tree_nut,338,18,3.5
+D0747,R030,Quinoa Salad (Large),veg,True,1,tree_nut,405,10,3.3
+D0748,R030,Sprouts Chaat (Large),veg,True,2,,270,20,3.4
+D0749,R030,Millet Khichdi (Regular),veg,True,1,,338,12,3.5
+D0750,R030,Quinoa Salad (Large),veg,True,1,tree_nut,405,15,4.3
+D0751,R031,Gulab Jamun,veg,False,1,dairy;gluten,187,20,4.8
+D0752,R031,Chocolate Brownie,egg,False,0,egg;gluten;dairy,156,18,4.0
+D0753,R031,Fruit Custard,veg,True,0,dairy,124,12,3.2
+D0754,R031,Peanut Chikki,veg,True,0,peanut,124,18,3.9
+D0755,R031,Fruit Custard,veg,True,1,dairy,156,12,4.1
+D0756,R031,Peanut Chikki (Special),veg,True,0,peanut,124,10,4.5
+D0757,R031,Fruit Custard (Regular),veg,True,1,dairy,124,10,4.5
+D0758,R031,Fruit Custard (Combo),veg,True,1,dairy,187,20,4.4
+D0759,R031,Gulab Jamun (Regular),veg,False,0,dairy;gluten,156,10,4.3
+D0760,R031,Gulab Jamun (Special),veg,False,0,dairy;gluten,124,15,3.2
+D0761,R031,Rasmalai (Special),veg,True,1,dairy;tree_nut,124,12,4.4
+D0762,R031,Rasmalai (Special),veg,True,0,dairy;tree_nut,124,25,4.0
+D0763,R031,Peanut Chikki (Large),veg,True,0,peanut,156,10,3.7
+D0764,R031,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,187,15,3.1
+D0765,R031,Chocolate Brownie (Large),egg,False,0,egg;gluten;dairy,124,12,3.8
+D0766,R031,Peanut Chikki (Combo),veg,True,0,peanut,124,12,3.9
+D0767,R031,Rasmalai (Regular),veg,True,0,dairy;tree_nut,156,10,4.1
+D0768,R031,Gulab Jamun (Combo),veg,False,1,dairy;gluten,187,18,4.5
+D0769,R031,Rasmalai (Large),veg,True,1,dairy;tree_nut,124,15,4.9
+D0770,R031,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,156,12,4.0
+D0771,R031,Gulab Jamun (Large),veg,False,0,dairy;gluten,187,25,3.2
+D0772,R031,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,124,30,4.9
+D0773,R031,Fruit Custard (Regular),veg,True,1,dairy,156,20,4.7
+D0774,R031,Peanut Chikki (Large),veg,True,0,peanut,156,10,3.7
+D0775,R031,Fruit Custard (Special),veg,True,0,dairy,156,18,4.0
+D0776,R032,Veg Thali (Coastal),veg,False,1,dairy,494,10,3.4
+D0777,R032,Fish Fry,nonveg,False,3,,494,10,3.6
+D0778,R032,Crab Masala,nonveg,False,4,shellfish,395,10,3.2
+D0779,R032,Fish Fry,nonveg,False,2,,592,15,3.2
+D0780,R032,Prawn Curry (Special),nonveg,False,4,shellfish,494,25,4.3
+D0781,R032,Veg Thali (Coastal) (Regular),veg,False,1,dairy,592,15,3.5
+D0782,R032,Fish Fry (Large),nonveg,False,3,,494,15,3.3
+D0783,R032,Crab Masala (Special),nonveg,False,4,shellfish,592,10,3.8
+D0784,R032,Crab Masala (Special),nonveg,False,3,shellfish,395,30,4.4
+D0785,R032,Veg Thali (Coastal) (Special),veg,False,2,dairy,395,20,4.2
+D0786,R032,Crab Masala (Large),nonveg,False,4,shellfish,592,25,4.8
+D0787,R032,Prawn Curry (Large),nonveg,False,4,shellfish,494,20,3.6
+D0788,R032,Prawn Curry (Regular),nonveg,False,4,shellfish,494,30,3.8
+D0789,R032,Prawn Curry (Large),nonveg,False,4,shellfish,494,15,3.6
+D0790,R032,Fish Fry (Combo),nonveg,False,3,,395,18,4.8
+D0791,R032,Veg Thali (Coastal) (Combo),veg,False,3,dairy,395,15,4.6
+D0792,R032,Veg Thali (Coastal) (Special),veg,False,3,dairy,395,30,4.8
+D0793,R032,Fish Fry (Regular),nonveg,False,3,,494,10,4.1
+D0794,R032,Crab Masala (Special),nonveg,False,4,shellfish,592,18,4.9
+D0795,R032,Fish Fry (Special),nonveg,False,3,,494,25,4.5
+D0796,R032,Prawn Curry (Large),nonveg,False,4,shellfish,592,12,4.6
+D0797,R032,Veg Thali (Coastal) (Combo),veg,False,1,dairy,494,25,4.3
+D0798,R032,Fish Fry (Combo),nonveg,False,2,,395,20,3.6
+D0799,R032,Crab Masala (Large),nonveg,False,5,shellfish,395,12,4.3
+D0800,R032,Crab Masala (Combo),nonveg,False,4,shellfish,395,12,3.6
+D0801,R033,Dal Makhani,veg,False,0,dairy,184,12,4.6
+D0802,R033,Paneer Butter Masala,veg,True,2,dairy,184,30,4.1
+D0803,R033,Rogan Josh,nonveg,False,3,,184,15,3.2
+D0804,R033,Chole Bhature,veg,False,4,gluten,231,20,3.8
+D0805,R033,Jeera Rice,veg,True,1,,231,15,4.6
+D0806,R033,Paneer Butter Masala,veg,True,1,dairy,184,10,4.0
+D0807,R033,Dal Makhani,veg,False,2,dairy,184,18,4.2
+D0808,R033,Kadai Paneer,veg,False,2,dairy,277,25,4.4
+D0809,R033,Kadai Paneer (Regular),veg,False,2,dairy,277,25,3.3
+D0810,R033,Rogan Josh (Large),nonveg,False,2,,277,25,3.6
+D0811,R033,Chole Bhature (Regular),veg,False,3,gluten,184,10,3.7
+D0812,R033,Kadai Paneer (Regular),veg,False,4,dairy,231,20,3.8
+D0813,R033,Butter Chicken (Special),nonveg,False,1,dairy,277,10,3.1
+D0814,R033,Paneer Butter Masala (Special),veg,True,2,dairy,231,25,3.4
+D0815,R033,Aloo Paratha (Combo),veg,False,2,gluten;dairy,231,10,4.6
+D0816,R033,Dal Makhani (Special),veg,False,1,dairy,277,10,3.4
+D0817,R033,Dal Makhani (Large),veg,False,1,dairy,184,15,4.5
+D0818,R033,Aloo Paratha (Special),veg,False,2,gluten;dairy,184,10,3.9
+D0819,R033,Jeera Rice (Special),veg,True,1,,184,12,4.0
+D0820,R033,Butter Chicken (Combo),nonveg,False,3,dairy,277,12,3.4
+D0821,R033,Jeera Rice (Large),veg,True,0,,231,10,3.3
+D0822,R033,Aloo Paratha (Special),veg,False,1,gluten;dairy,277,10,3.4
+D0823,R033,Chole Bhature (Combo),veg,False,3,gluten,184,18,3.8
+D0824,R033,Kadai Paneer (Combo),veg,False,3,dairy,231,25,3.9
+D0825,R033,Rogan Josh (Special),nonveg,False,4,,277,18,4.0
+D0826,R034,Lemon Rice,veg,True,2,peanut,277,18,3.5
+D0827,R034,Mysore Masala Dosa,veg,False,5,,184,10,4.3
+D0828,R034,Rava Upma,veg,True,2,gluten;tree_nut,231,12,4.1
+D0829,R034,Idli Sambar,veg,True,1,,184,18,3.3
+D0830,R034,Mysore Masala Dosa,veg,False,5,,184,18,3.8
+D0831,R034,Idli Sambar,veg,True,1,,184,20,4.7
+D0832,R034,Rava Upma,veg,True,2,gluten;tree_nut,277,12,3.5
+D0833,R034,Medu Vada (Large),veg,True,2,,231,30,3.8
+D0834,R034,Chettinad Chicken (Large),nonveg,False,5,,231,25,4.8
+D0835,R034,Medu Vada (Combo),veg,True,1,,277,10,3.5
+D0836,R034,Idli Sambar (Special),veg,True,2,,184,12,3.1
+D0837,R034,Medu Vada (Large),veg,True,1,,277,30,3.8
+D0838,R034,Masala Dosa (Regular),veg,False,1,,231,12,4.3
+D0839,R034,Rava Upma (Special),veg,True,0,gluten;tree_nut,184,15,3.4
+D0840,R034,Masala Dosa (Special),veg,False,2,,231,20,4.4
+D0841,R034,Chettinad Chicken (Regular),nonveg,False,3,,184,10,4.2
+D0842,R034,Chettinad Chicken (Large),nonveg,False,4,,184,10,4.6
+D0843,R034,Chettinad Chicken (Combo),nonveg,False,4,,231,25,3.1
+D0844,R034,Masala Dosa (Large),veg,False,1,,277,20,4.0
+D0845,R034,Lemon Rice (Large),veg,True,0,peanut,231,10,4.8
+D0846,R034,Lemon Rice (Special),veg,True,1,peanut,184,30,4.3
+D0847,R034,Mysore Masala Dosa (Large),veg,False,4,,231,10,4.5
+D0848,R034,Masala Dosa (Special),veg,False,2,,184,10,3.9
+D0849,R034,Lemon Rice (Combo),veg,True,1,peanut,231,10,3.8
+D0850,R034,Rava Upma (Special),veg,True,2,gluten;tree_nut,231,18,4.3
+D0851,R035,Veg Hakka Noodles,veg,False,2,gluten;soy,272,20,4.2
+D0852,R035,Veg Hakka Noodles,veg,False,2,gluten;soy,409,12,3.2
+D0853,R035,Schezwan Fried Rice,veg,False,5,soy,272,18,3.9
+D0854,R035,Egg Fried Rice,egg,False,2,egg;soy,341,20,4.0
+D0855,R035,Schezwan Fried Rice,veg,False,4,soy,272,18,3.3
+D0856,R035,Egg Fried Rice,egg,False,2,egg;soy,341,15,3.6
+D0857,R035,Veg Manchurian (Special),veg,False,2,gluten;soy,341,25,3.1
+D0858,R035,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,409,15,4.4
+D0859,R035,Veg Manchurian (Special),veg,False,2,gluten;soy,272,18,4.3
+D0860,R035,Kung Pao Chicken (Combo),nonveg,False,4,peanut;soy,341,10,3.3
+D0861,R035,Kung Pao Chicken (Regular),nonveg,False,4,peanut;soy,409,12,4.4
+D0862,R035,Chilli Paneer (Large),veg,False,3,dairy;soy,272,20,4.5
+D0863,R035,Egg Fried Rice (Regular),egg,False,3,egg;soy,341,25,3.5
+D0864,R035,Egg Fried Rice (Regular),egg,False,1,egg;soy,341,20,3.9
+D0865,R035,Chilli Paneer (Special),veg,False,3,dairy;soy,341,12,4.6
+D0866,R035,Veg Manchurian (Combo),veg,False,2,gluten;soy,409,10,4.2
+D0867,R035,Chilli Paneer (Large),veg,False,4,dairy;soy,341,25,4.0
+D0868,R035,Veg Hakka Noodles (Special),veg,False,3,gluten;soy,409,18,3.8
+D0869,R035,Chilli Paneer (Regular),veg,False,5,dairy;soy,341,10,4.9
+D0870,R035,Veg Manchurian (Special),veg,False,3,gluten;soy,272,20,4.7
+D0871,R035,Schezwan Fried Rice (Large),veg,False,5,soy,409,20,3.0
+D0872,R035,Schezwan Fried Rice (Large),veg,False,5,soy,341,18,3.6
+D0873,R035,Kung Pao Chicken (Combo),nonveg,False,4,peanut;soy,272,20,3.6
+D0874,R035,Kung Pao Chicken (Combo),nonveg,False,3,peanut;soy,409,25,4.7
+D0875,R035,Veg Hakka Noodles (Large),veg,False,3,gluten;soy,341,15,3.1
+D0876,R036,Veg Dum Biryani,veg,False,2,tree_nut,286,20,4.8
+D0877,R036,Egg Biryani,egg,False,2,egg,286,25,4.1
+D0878,R036,Egg Biryani,egg,False,3,egg,228,15,4.4
+D0879,R036,Paneer Biryani,veg,False,3,dairy;tree_nut,343,18,4.7
+D0880,R036,Veg Dum Biryani,veg,False,2,tree_nut,343,30,4.5
+D0881,R036,Paneer Biryani (Large),veg,False,3,dairy;tree_nut,286,12,4.5
+D0882,R036,Mutton Biryani (Special),nonveg,False,5,,343,30,3.8
+D0883,R036,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,343,30,4.5
+D0884,R036,Mutton Biryani (Regular),nonveg,False,4,,286,15,4.3
+D0885,R036,Mutton Biryani (Regular),nonveg,False,3,,286,25,4.8
+D0886,R036,Mutton Biryani (Combo),nonveg,False,5,,343,20,4.5
+D0887,R036,Hyderabadi Chicken Biryani (Combo),nonveg,False,4,,228,25,3.8
+D0888,R036,Egg Biryani (Large),egg,False,3,egg,286,15,3.3
+D0889,R036,Egg Biryani (Regular),egg,False,3,egg,343,30,4.4
+D0890,R036,Veg Dum Biryani (Large),veg,False,4,tree_nut,228,25,4.3
+D0891,R036,Veg Dum Biryani (Combo),veg,False,3,tree_nut,343,20,4.8
+D0892,R036,Paneer Biryani (Regular),veg,False,3,dairy;tree_nut,286,25,4.1
+D0893,R036,Hyderabadi Chicken Biryani (Combo),nonveg,False,4,,228,20,4.9
+D0894,R036,Hyderabadi Chicken Biryani (Large),nonveg,False,4,,228,10,4.4
+D0895,R036,Hyderabadi Chicken Biryani (Large),nonveg,False,4,,343,20,4.8
+D0896,R036,Veg Dum Biryani (Special),veg,False,4,tree_nut,228,25,4.2
+D0897,R036,Egg Biryani (Special),egg,False,4,egg,286,25,3.5
+D0898,R036,Egg Biryani (Regular),egg,False,2,egg,343,12,3.4
+D0899,R036,Paneer Biryani (Large),veg,False,2,dairy;tree_nut,286,18,3.1
+D0900,R036,Veg Dum Biryani (Combo),veg,False,4,tree_nut,286,25,3.5
+D0901,R037,Pav Bhaji,veg,False,2,gluten;dairy,136,20,4.5
+D0902,R037,Dabeli,veg,False,1,peanut;gluten,136,10,3.5
+D0903,R037,Chicken Kathi Roll,nonveg,False,2,gluten;egg,204,15,4.3
+D0904,R037,Vada Pav,veg,False,3,gluten;peanut,136,25,4.3
+D0905,R037,Pani Puri,veg,False,2,gluten,170,25,4.7
+D0906,R037,Bhel Puri,veg,False,2,peanut,170,15,4.5
+D0907,R037,Pani Puri (Regular),veg,False,3,gluten,170,12,3.4
+D0908,R037,Bhel Puri (Large),veg,False,3,peanut,204,20,3.5
+D0909,R037,Vada Pav (Combo),veg,False,3,gluten;peanut,170,18,4.0
+D0910,R037,Dabeli (Regular),veg,False,2,peanut;gluten,170,18,4.7
+D0911,R037,Pani Puri (Special),veg,False,3,gluten,136,10,4.0
+D0912,R037,Chicken Kathi Roll (Combo),nonveg,False,3,gluten;egg,204,25,4.7
+D0913,R037,Dabeli (Regular),veg,False,2,peanut;gluten,170,10,4.5
+D0914,R037,Vada Pav (Regular),veg,False,4,gluten;peanut,170,12,3.2
+D0915,R037,Pav Bhaji (Special),veg,False,3,gluten;dairy,204,15,3.1
+D0916,R037,Pav Bhaji (Large),veg,False,2,gluten;dairy,170,30,4.5
+D0917,R037,Bhel Puri (Large),veg,False,2,peanut,136,20,3.1
+D0918,R037,Bhel Puri (Regular),veg,False,1,peanut,136,10,4.8
+D0919,R037,Pani Puri (Large),veg,False,3,gluten,170,20,4.0
+D0920,R037,Chicken Kathi Roll (Regular),nonveg,False,3,gluten;egg,136,30,3.7
+D0921,R037,Chicken Kathi Roll (Combo),nonveg,False,4,gluten;egg,204,30,4.9
+D0922,R037,Dabeli (Regular),veg,False,2,peanut;gluten,204,30,3.2
+D0923,R037,Vada Pav (Special),veg,False,3,gluten;peanut,204,20,4.4
+D0924,R037,Pav Bhaji (Large),veg,False,3,gluten;dairy,204,15,3.7
+D0925,R037,Pav Bhaji (Combo),veg,False,4,gluten;dairy,170,15,4.2
+D0926,R038,Paneer Tikka Salad,veg,False,1,dairy,270,12,4.2
+D0927,R038,Paneer Tikka Salad,veg,False,3,dairy,270,10,3.7
+D0928,R038,Grilled Chicken Bowl,nonveg,False,0,,338,12,4.0
+D0929,R038,Quinoa Salad,veg,True,0,tree_nut,405,30,3.2
+D0930,R038,Grilled Chicken Bowl,nonveg,False,0,,338,30,3.2
+D0931,R038,Sprouts Chaat (Combo),veg,True,1,,405,15,3.1
+D0932,R038,Quinoa Salad (Special),veg,True,0,tree_nut,270,20,4.6
+D0933,R038,Millet Khichdi (Combo),veg,True,1,,270,10,4.6
+D0934,R038,Sprouts Chaat (Combo),veg,True,1,,405,12,3.6
+D0935,R038,Quinoa Salad (Large),veg,True,0,tree_nut,405,18,4.5
+D0936,R038,Sprouts Chaat (Combo),veg,True,2,,405,10,4.3
+D0937,R038,Paneer Tikka Salad (Combo),veg,False,3,dairy,338,25,3.8
+D0938,R038,Grilled Chicken Bowl (Large),nonveg,False,1,,270,15,4.0
+D0939,R038,Sprouts Chaat (Large),veg,True,2,,405,10,4.2
+D0940,R038,Paneer Tikka Salad (Combo),veg,False,2,dairy,270,15,3.9
+D0941,R038,Quinoa Salad (Large),veg,True,0,tree_nut,270,12,3.7
+D0942,R038,Millet Khichdi (Regular),veg,True,0,,338,15,4.3
+D0943,R038,Millet Khichdi (Regular),veg,True,1,,270,30,3.3
+D0944,R038,Millet Khichdi (Special),veg,True,1,,270,12,4.0
+D0945,R038,Grilled Chicken Bowl (Special),nonveg,False,0,,405,25,4.6
+D0946,R038,Paneer Tikka Salad (Combo),veg,False,3,dairy,338,18,4.8
+D0947,R038,Paneer Tikka Salad (Special),veg,False,2,dairy,270,25,4.4
+D0948,R038,Grilled Chicken Bowl (Large),nonveg,False,0,,270,18,3.7
+D0949,R038,Quinoa Salad (Special),veg,True,0,tree_nut,338,15,3.3
+D0950,R038,Grilled Chicken Bowl (Regular),nonveg,False,1,,270,15,4.3
+D0951,R039,Gulab Jamun,veg,False,0,dairy;gluten,124,25,3.3
+D0952,R039,Chocolate Brownie,egg,False,0,egg;gluten;dairy,187,10,3.5
+D0953,R039,Rasmalai,veg,True,1,dairy;tree_nut,187,25,4.4
+D0954,R039,Peanut Chikki,veg,True,0,peanut,187,15,3.9
+D0955,R039,Gulab Jamun,veg,False,0,dairy;gluten,156,18,3.0
+D0956,R039,Peanut Chikki (Large),veg,True,0,peanut,124,25,4.7
+D0957,R039,Rasmalai (Regular),veg,True,0,dairy;tree_nut,156,18,3.2
+D0958,R039,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,124,30,3.1
+D0959,R039,Gulab Jamun (Special),veg,False,0,dairy;gluten,124,10,4.2
+D0960,R039,Fruit Custard (Large),veg,True,0,dairy,124,12,4.4
+D0961,R039,Rasmalai (Combo),veg,True,0,dairy;tree_nut,156,25,3.4
+D0962,R039,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,156,18,4.6
+D0963,R039,Fruit Custard (Regular),veg,True,1,dairy,156,25,4.7
+D0964,R039,Rasmalai (Special),veg,True,0,dairy;tree_nut,187,30,4.3
+D0965,R039,Peanut Chikki (Special),veg,True,0,peanut,156,15,4.1
+D0966,R039,Fruit Custard (Regular),veg,True,1,dairy,156,10,3.1
+D0967,R039,Peanut Chikki (Regular),veg,True,1,peanut,124,12,4.5
+D0968,R039,Fruit Custard (Special),veg,True,0,dairy,124,15,3.4
+D0969,R039,Gulab Jamun (Regular),veg,False,0,dairy;gluten,156,25,4.7
+D0970,R039,Chocolate Brownie (Large),egg,False,1,egg;gluten;dairy,187,15,3.7
+D0971,R039,Gulab Jamun (Combo),veg,False,0,dairy;gluten,187,18,3.7
+D0972,R039,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,187,12,3.5
+D0973,R039,Rasmalai (Large),veg,True,0,dairy;tree_nut,124,20,4.8
+D0974,R039,Peanut Chikki (Large),veg,True,1,peanut,156,12,3.9
+D0975,R039,Gulab Jamun (Regular),veg,False,0,dairy;gluten,156,25,4.1
+D0976,R040,Fish Fry,nonveg,False,3,,478,20,4.3
+D0977,R040,Prawn Curry,nonveg,False,3,shellfish,478,20,3.5
+D0978,R040,Fish Fry,nonveg,False,3,,319,30,3.7
+D0979,R040,Prawn Curry,nonveg,False,5,shellfish,478,30,3.7
+D0980,R040,Crab Masala (Combo),nonveg,False,4,shellfish,399,10,3.2
+D0981,R040,Veg Thali (Coastal) (Regular),veg,False,1,dairy,399,20,4.3
+D0982,R040,Veg Thali (Coastal) (Large),veg,False,2,dairy,478,20,4.6
+D0983,R040,Prawn Curry (Combo),nonveg,False,4,shellfish,478,30,3.6
+D0984,R040,Crab Masala (Regular),nonveg,False,4,shellfish,319,20,3.9
+D0985,R040,Prawn Curry (Regular),nonveg,False,4,shellfish,478,12,3.4
+D0986,R040,Veg Thali (Coastal) (Special),veg,False,2,dairy,399,25,3.4
+D0987,R040,Crab Masala (Large),nonveg,False,4,shellfish,478,18,4.4
+D0988,R040,Veg Thali (Coastal) (Regular),veg,False,2,dairy,319,18,3.3
+D0989,R040,Fish Fry (Combo),nonveg,False,2,,399,30,4.7
+D0990,R040,Fish Fry (Special),nonveg,False,4,,319,12,4.6
+D0991,R040,Crab Masala (Special),nonveg,False,4,shellfish,478,15,3.1
+D0992,R040,Fish Fry (Special),nonveg,False,4,,478,30,3.2
+D0993,R040,Prawn Curry (Regular),nonveg,False,3,shellfish,319,18,3.9
+D0994,R040,Fish Fry (Large),nonveg,False,2,,478,20,4.5
+D0995,R040,Prawn Curry (Large),nonveg,False,3,shellfish,319,12,3.7
+D0996,R040,Crab Masala (Special),nonveg,False,4,shellfish,478,10,3.2
+D0997,R040,Veg Thali (Coastal) (Regular),veg,False,2,dairy,399,15,4.7
+D0998,R040,Veg Thali (Coastal) (Combo),veg,False,1,dairy,399,20,3.1
+D0999,R040,Prawn Curry (Combo),nonveg,False,4,shellfish,399,20,3.0
+D1000,R040,Crab Masala (Regular),nonveg,False,3,shellfish,319,30,4.0
+D1001,R041,Jeera Rice,veg,True,0,,228,20,4.9
+D1002,R041,Rogan Josh,nonveg,False,2,,228,10,4.1
+D1003,R041,Kadai Paneer,veg,False,2,dairy,228,15,3.1
+D1004,R041,Kadai Paneer,veg,False,3,dairy,343,12,3.8
+D1005,R041,Paneer Butter Masala,veg,True,1,dairy,228,30,4.4
+D1006,R041,Chole Bhature,veg,False,3,gluten,343,15,4.7
+D1007,R041,Chole Bhature,veg,False,3,gluten,228,20,4.5
+D1008,R041,Dal Makhani,veg,False,1,dairy,286,12,4.3
+D1009,R041,Dal Makhani (Special),veg,False,2,dairy,343,10,3.9
+D1010,R041,Aloo Paratha (Special),veg,False,3,gluten;dairy,286,25,3.7
+D1011,R041,Butter Chicken (Regular),nonveg,False,2,dairy,343,20,3.7
+D1012,R041,Paneer Butter Masala (Regular),veg,True,2,dairy,228,30,3.7
+D1013,R041,Aloo Paratha (Regular),veg,False,3,gluten;dairy,228,12,4.8
+D1014,R041,Rogan Josh (Combo),nonveg,False,3,,343,12,3.9
+D1015,R041,Chole Bhature (Combo),veg,False,3,gluten,228,30,4.1
+D1016,R041,Jeera Rice (Large),veg,True,1,,228,20,3.3
+D1017,R041,Paneer Butter Masala (Large),veg,True,2,dairy,286,10,4.0
+D1018,R041,Aloo Paratha (Special),veg,False,1,gluten;dairy,343,12,3.5
+D1019,R041,Jeera Rice (Large),veg,True,0,,343,30,3.3
+D1020,R041,Kadai Paneer (Regular),veg,False,3,dairy,286,30,3.3
+D1021,R041,Butter Chicken (Special),nonveg,False,2,dairy,228,30,3.8
+D1022,R041,Rogan Josh (Combo),nonveg,False,3,,228,25,4.4
+D1023,R041,Paneer Butter Masala (Regular),veg,True,3,dairy,343,12,3.5
+D1024,R041,Butter Chicken (Large),nonveg,False,2,dairy,286,12,3.1
+D1025,R041,Kadai Paneer (Regular),veg,False,3,dairy,343,18,3.1
+D1026,R042,Idli Sambar,veg,True,2,,184,30,3.8
+D1027,R042,Rava Upma,veg,True,0,gluten;tree_nut,184,25,4.8
+D1028,R042,Medu Vada,veg,True,1,,231,20,3.9
+D1029,R042,Chettinad Chicken,nonveg,False,3,,277,12,4.5
+D1030,R042,Idli Sambar,veg,True,1,,277,12,4.0
+D1031,R042,Mysore Masala Dosa,veg,False,4,,184,30,4.2
+D1032,R042,Mysore Masala Dosa,veg,False,3,,231,20,4.8
+D1033,R042,Chettinad Chicken (Large),nonveg,False,5,,184,30,3.2
+D1034,R042,Chettinad Chicken (Combo),nonveg,False,5,,184,10,3.3
+D1035,R042,Lemon Rice (Regular),veg,True,2,peanut,277,25,3.1
+D1036,R042,Mysore Masala Dosa (Special),veg,False,4,,231,10,4.1
+D1037,R042,Rava Upma (Large),veg,True,2,gluten;tree_nut,277,15,4.7
+D1038,R042,Masala Dosa (Special),veg,False,2,,231,25,4.3
+D1039,R042,Lemon Rice (Large),veg,True,2,peanut,231,30,4.5
+D1040,R042,Idli Sambar (Regular),veg,True,1,,277,10,4.4
+D1041,R042,Masala Dosa (Large),veg,False,1,,231,30,4.1
+D1042,R042,Medu Vada (Combo),veg,True,2,,231,15,3.8
+D1043,R042,Mysore Masala Dosa (Regular),veg,False,5,,277,30,4.0
+D1044,R042,Rava Upma (Special),veg,True,1,gluten;tree_nut,184,15,3.5
+D1045,R042,Lemon Rice (Combo),veg,True,1,peanut,184,20,3.2
+D1046,R042,Idli Sambar (Regular),veg,True,1,,184,15,3.9
+D1047,R042,Masala Dosa (Special),veg,False,1,,231,18,4.2
+D1048,R042,Chettinad Chicken (Combo),nonveg,False,3,,231,20,3.3
+D1049,R042,Rava Upma (Large),veg,True,2,gluten;tree_nut,184,15,3.4
+D1050,R042,Medu Vada (Combo),veg,True,0,,231,18,3.8
+D1051,R043,Jeera Rice,veg,True,0,,343,30,4.8
+D1052,R043,Kadai Paneer,veg,False,3,dairy,286,30,3.8
+D1053,R043,Butter Chicken,nonveg,False,2,dairy,228,18,3.6
+D1054,R043,Dal Makhani,veg,False,2,dairy,286,18,4.9
+D1055,R043,Paneer Butter Masala,veg,True,1,dairy,286,25,4.1
+D1056,R043,Jeera Rice,veg,True,0,,228,18,3.4
+D1057,R043,Dal Makhani,veg,False,0,dairy,343,15,4.0
+D1058,R043,Butter Chicken,nonveg,False,3,dairy,228,30,4.1
+D1059,R043,Aloo Paratha (Special),veg,False,2,gluten;dairy,286,30,3.8
+D1060,R043,Chole Bhature (Combo),veg,False,4,gluten,343,30,4.9
+D1061,R043,Dal Makhani (Regular),veg,False,2,dairy,343,10,3.6
+D1062,R043,Paneer Butter Masala (Combo),veg,True,1,dairy,286,30,4.0
+D1063,R043,Paneer Butter Masala (Regular),veg,True,1,dairy,286,25,4.1
+D1064,R043,Paneer Butter Masala (Special),veg,True,1,dairy,343,30,3.3
+D1065,R043,Chole Bhature (Special),veg,False,3,gluten,228,30,4.8
+D1066,R043,Chole Bhature (Combo),veg,False,2,gluten,286,15,4.9
+D1067,R043,Kadai Paneer (Combo),veg,False,3,dairy,343,30,3.7
+D1068,R043,Dal Makhani (Special),veg,False,1,dairy,343,15,4.5
+D1069,R043,Rogan Josh (Regular),nonveg,False,3,,343,30,4.0
+D1070,R043,Butter Chicken (Large),nonveg,False,2,dairy,286,20,3.5
+D1071,R043,Jeera Rice (Combo),veg,True,0,,343,12,3.4
+D1072,R043,Rogan Josh (Large),nonveg,False,3,,286,18,4.8
+D1073,R043,Jeera Rice (Large),veg,True,0,,228,15,4.3
+D1074,R043,Kadai Paneer (Special),veg,False,3,dairy,343,15,3.3
+D1075,R043,Chole Bhature (Large),veg,False,2,gluten,228,15,4.5
+D1076,R044,Veg Dum Biryani,veg,False,4,tree_nut,286,30,3.4
+D1077,R044,Paneer Biryani,veg,False,2,dairy;tree_nut,228,12,3.3
+D1078,R044,Veg Dum Biryani,veg,False,4,tree_nut,343,25,3.5
+D1079,R044,Hyderabadi Chicken Biryani,nonveg,False,3,,286,10,4.2
+D1080,R044,Mutton Biryani,nonveg,False,4,,286,10,4.6
+D1081,R044,Mutton Biryani (Special),nonveg,False,3,,343,18,4.2
+D1082,R044,Veg Dum Biryani (Special),veg,False,3,tree_nut,228,18,3.3
+D1083,R044,Paneer Biryani (Regular),veg,False,4,dairy;tree_nut,286,30,4.8
+D1084,R044,Veg Dum Biryani (Combo),veg,False,2,tree_nut,343,25,4.9
+D1085,R044,Hyderabadi Chicken Biryani (Large),nonveg,False,4,,228,30,3.3
+D1086,R044,Paneer Biryani (Large),veg,False,4,dairy;tree_nut,343,30,3.2
+D1087,R044,Egg Biryani (Regular),egg,False,4,egg,343,15,3.4
+D1088,R044,Egg Biryani (Large),egg,False,3,egg,286,18,4.9
+D1089,R044,Mutton Biryani (Large),nonveg,False,4,,343,15,4.5
+D1090,R044,Mutton Biryani (Large),nonveg,False,4,,228,10,3.2
+D1091,R044,Hyderabadi Chicken Biryani (Special),nonveg,False,4,,286,18,3.3
+D1092,R044,Egg Biryani (Large),egg,False,2,egg,343,15,3.8
+D1093,R044,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,286,15,3.2
+D1094,R044,Egg Biryani (Combo),egg,False,3,egg,343,15,4.0
+D1095,R044,Hyderabadi Chicken Biryani (Large),nonveg,False,4,,286,30,4.4
+D1096,R044,Veg Dum Biryani (Special),veg,False,3,tree_nut,228,12,3.5
+D1097,R044,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,286,12,4.2
+D1098,R044,Veg Dum Biryani (Combo),veg,False,2,tree_nut,343,18,3.2
+D1099,R044,Hyderabadi Chicken Biryani (Regular),nonveg,False,3,,343,18,3.3
+D1100,R044,Mutton Biryani (Combo),nonveg,False,4,,286,15,4.5
+D1101,R045,Dabeli,veg,False,3,peanut;gluten,204,15,4.6
+D1102,R045,Dabeli,veg,False,1,peanut;gluten,136,25,4.7
+D1103,R045,Vada Pav,veg,False,2,gluten;peanut,136,15,4.4
+D1104,R045,Chicken Kathi Roll,nonveg,False,2,gluten;egg,170,10,4.8
+D1105,R045,Vada Pav,veg,False,3,gluten;peanut,170,30,3.9
+D1106,R045,Vada Pav,veg,False,3,gluten;peanut,204,20,3.8
+D1107,R045,Bhel Puri (Combo),veg,False,2,peanut,136,25,3.7
+D1108,R045,Chicken Kathi Roll (Combo),nonveg,False,4,gluten;egg,204,15,3.7
+D1109,R045,Pav Bhaji (Combo),veg,False,3,gluten;dairy,204,12,4.8
+D1110,R045,Pav Bhaji (Special),veg,False,3,gluten;dairy,136,10,3.1
+D1111,R045,Pani Puri (Regular),veg,False,2,gluten,204,12,3.3
+D1112,R045,Bhel Puri (Combo),veg,False,2,peanut,136,20,4.4
+D1113,R045,Dabeli (Regular),veg,False,1,peanut;gluten,170,25,4.0
+D1114,R045,Pani Puri (Combo),veg,False,3,gluten,136,18,4.0
+D1115,R045,Bhel Puri (Large),veg,False,2,peanut,170,10,3.4
+D1116,R045,Pani Puri (Combo),veg,False,3,gluten,136,12,3.9
+D1117,R045,Chicken Kathi Roll (Combo),nonveg,False,2,gluten;egg,170,18,4.0
+D1118,R045,Vada Pav (Large),veg,False,2,gluten;peanut,136,25,4.5
+D1119,R045,Chicken Kathi Roll (Large),nonveg,False,3,gluten;egg,136,30,4.2
+D1120,R045,Dabeli (Large),veg,False,2,peanut;gluten,136,30,4.1
+D1121,R045,Pav Bhaji (Regular),veg,False,4,gluten;dairy,136,10,3.9
+D1122,R045,Pav Bhaji (Large),veg,False,3,gluten;dairy,136,18,3.5
+D1123,R045,Bhel Puri (Special),veg,False,2,peanut,170,12,4.7
+D1124,R045,Pani Puri (Large),veg,False,3,gluten,136,12,3.2
+D1125,R045,Dabeli (Large),veg,False,2,peanut;gluten,170,12,3.2
+D1126,R046,Quinoa Salad,veg,True,0,tree_nut,270,18,3.3
+D1127,R046,Quinoa Salad,veg,True,0,tree_nut,405,30,4.3
+D1128,R046,Grilled Chicken Bowl,nonveg,False,0,,405,20,4.7
+D1129,R046,Sprouts Chaat,veg,True,1,,338,15,3.2
+D1130,R046,Paneer Tikka Salad,veg,False,3,dairy,405,15,4.8
+D1131,R046,Sprouts Chaat (Combo),veg,True,1,,405,30,3.2
+D1132,R046,Paneer Tikka Salad (Regular),veg,False,3,dairy,338,25,3.4
+D1133,R046,Millet Khichdi (Special),veg,True,1,,270,15,4.3
+D1134,R046,Sprouts Chaat (Special),veg,True,1,,270,10,4.7
+D1135,R046,Quinoa Salad (Combo),veg,True,0,tree_nut,405,15,4.3
+D1136,R046,Grilled Chicken Bowl (Large),nonveg,False,2,,270,25,3.7
+D1137,R046,Grilled Chicken Bowl (Combo),nonveg,False,1,,405,25,4.0
+D1138,R046,Quinoa Salad (Combo),veg,True,0,tree_nut,405,30,3.6
+D1139,R046,Millet Khichdi (Large),veg,True,2,,338,25,3.5
+D1140,R046,Paneer Tikka Salad (Special),veg,False,2,dairy,338,15,3.2
+D1141,R046,Millet Khichdi (Combo),veg,True,0,,338,25,3.2
+D1142,R046,Sprouts Chaat (Special),veg,True,3,,405,10,3.5
+D1143,R046,Millet Khichdi (Combo),veg,True,2,,270,12,3.9
+D1144,R046,Grilled Chicken Bowl (Large),nonveg,False,1,,405,15,4.7
+D1145,R046,Paneer Tikka Salad (Combo),veg,False,2,dairy,405,30,4.5
+D1146,R046,Quinoa Salad (Large),veg,True,1,tree_nut,270,20,3.7
+D1147,R046,Quinoa Salad (Special),veg,True,0,tree_nut,270,25,4.7
+D1148,R046,Grilled Chicken Bowl (Large),nonveg,False,2,,270,25,3.5
+D1149,R046,Sprouts Chaat (Combo),veg,True,2,,270,10,3.6
+D1150,R046,Paneer Tikka Salad (Special),veg,False,3,dairy,338,18,4.4
+D1151,R047,Gulab Jamun,veg,False,0,dairy;gluten,151,10,3.2
+D1152,R047,Gulab Jamun,veg,False,0,dairy;gluten,100,20,3.1
+D1153,R047,Chocolate Brownie,egg,False,1,egg;gluten;dairy,100,20,3.1
+D1154,R047,Peanut Chikki,veg,True,0,peanut,151,15,3.5
+D1155,R047,Rasmalai,veg,True,0,dairy;tree_nut,151,12,3.5
+D1156,R047,Rasmalai (Large),veg,True,1,dairy;tree_nut,126,30,4.3
+D1157,R047,Chocolate Brownie (Large),egg,False,0,egg;gluten;dairy,126,15,4.1
+D1158,R047,Fruit Custard (Regular),veg,True,0,dairy,126,10,3.5
+D1159,R047,Peanut Chikki (Large),veg,True,0,peanut,151,10,3.2
+D1160,R047,Chocolate Brownie (Large),egg,False,0,egg;gluten;dairy,100,18,3.3
+D1161,R047,Fruit Custard (Large),veg,True,0,dairy,126,18,3.3
+D1162,R047,Peanut Chikki (Large),veg,True,1,peanut,126,30,3.9
+D1163,R047,Gulab Jamun (Large),veg,False,1,dairy;gluten,126,15,4.6
+D1164,R047,Fruit Custard (Combo),veg,True,0,dairy,100,30,3.8
+D1165,R047,Gulab Jamun (Combo),veg,False,1,dairy;gluten,100,25,4.6
+D1166,R047,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,151,10,3.8
+D1167,R047,Rasmalai (Large),veg,True,0,dairy;tree_nut,151,30,4.4
+D1168,R047,Rasmalai (Large),veg,True,1,dairy;tree_nut,126,25,3.1
+D1169,R047,Fruit Custard (Regular),veg,True,0,dairy,151,20,3.2
+D1170,R047,Peanut Chikki (Combo),veg,True,1,peanut,151,12,3.4
+D1171,R047,Gulab Jamun (Special),veg,False,0,dairy;gluten,151,15,4.4
+D1172,R047,Gulab Jamun (Large),veg,False,0,dairy;gluten,100,25,4.1
+D1173,R047,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,100,18,3.2
+D1174,R047,Peanut Chikki (Special),veg,True,0,peanut,126,25,3.1
+D1175,R047,Rasmalai (Large),veg,True,0,dairy;tree_nut,100,25,4.0
+D1176,R048,Fish Fry,nonveg,False,2,,319,20,3.5
+D1177,R048,Crab Masala,nonveg,False,5,shellfish,399,15,3.2
+D1178,R048,Fish Fry,nonveg,False,3,,319,15,3.4
+D1179,R048,Prawn Curry,nonveg,False,4,shellfish,319,15,4.2
+D1180,R048,Fish Fry (Special),nonveg,False,4,,478,20,4.7
+D1181,R048,Crab Masala (Regular),nonveg,False,3,shellfish,319,25,3.8
+D1182,R048,Prawn Curry (Regular),nonveg,False,3,shellfish,319,30,3.8
+D1183,R048,Fish Fry (Regular),nonveg,False,3,,478,20,4.0
+D1184,R048,Veg Thali (Coastal) (Combo),veg,False,3,dairy,399,18,3.0
+D1185,R048,Crab Masala (Combo),nonveg,False,3,shellfish,319,10,3.4
+D1186,R048,Veg Thali (Coastal) (Combo),veg,False,2,dairy,319,10,4.4
+D1187,R048,Prawn Curry (Combo),nonveg,False,4,shellfish,399,18,4.8
+D1188,R048,Veg Thali (Coastal) (Regular),veg,False,1,dairy,319,25,4.8
+D1189,R048,Crab Masala (Special),nonveg,False,4,shellfish,399,18,4.7
+D1190,R048,Prawn Curry (Regular),nonveg,False,4,shellfish,319,30,3.3
+D1191,R048,Veg Thali (Coastal) (Combo),veg,False,1,dairy,319,30,3.7
+D1192,R048,Fish Fry (Special),nonveg,False,3,,319,12,4.8
+D1193,R048,Crab Masala (Regular),nonveg,False,4,shellfish,399,10,4.6
+D1194,R048,Fish Fry (Special),nonveg,False,2,,478,12,3.4
+D1195,R048,Prawn Curry (Special),nonveg,False,4,shellfish,319,30,4.8
+D1196,R048,Fish Fry (Combo),nonveg,False,3,,319,25,3.7
+D1197,R048,Crab Masala (Combo),nonveg,False,4,shellfish,319,20,3.6
+D1198,R048,Prawn Curry (Large),nonveg,False,3,shellfish,478,18,4.8
+D1199,R048,Fish Fry (Large),nonveg,False,3,,319,12,4.7
+D1200,R048,Veg Thali (Coastal) (Special),veg,False,1,dairy,478,15,3.1
+D1201,R049,Jeera Rice,veg,True,0,,184,20,3.1
+D1202,R049,Butter Chicken,nonveg,False,3,dairy,184,15,3.3
+D1203,R049,Chole Bhature,veg,False,3,gluten,184,30,4.2
+D1204,R049,Jeera Rice,veg,True,1,,277,18,3.1
+D1205,R049,Kadai Paneer,veg,False,3,dairy,184,25,3.5
+D1206,R049,Paneer Butter Masala,veg,True,1,dairy,231,18,3.8
+D1207,R049,Dal Makhani,veg,False,2,dairy,277,25,3.9
+D1208,R049,Rogan Josh,nonveg,False,3,,184,20,3.5
+D1209,R049,Chole Bhature (Combo),veg,False,3,gluten,231,30,4.1
+D1210,R049,Rogan Josh (Special),nonveg,False,3,,184,15,3.8
+D1211,R049,Jeera Rice (Large),veg,True,0,,277,25,3.8
+D1212,R049,Butter Chicken (Large),nonveg,False,1,dairy,231,12,4.6
+D1213,R049,Dal Makhani (Combo),veg,False,0,dairy,184,10,3.9
+D1214,R049,Paneer Butter Masala (Combo),veg,True,2,dairy,184,15,3.2
+D1215,R049,Paneer Butter Masala (Regular),veg,True,2,dairy,231,12,3.7
+D1216,R049,Kadai Paneer (Combo),veg,False,4,dairy,184,25,4.9
+D1217,R049,Butter Chicken (Special),nonveg,False,2,dairy,184,15,3.4
+D1218,R049,Paneer Butter Masala (Special),veg,True,2,dairy,277,18,3.6
+D1219,R049,Rogan Josh (Large),nonveg,False,3,,231,10,3.1
+D1220,R049,Kadai Paneer (Regular),veg,False,3,dairy,277,10,3.7
+D1221,R049,Chole Bhature (Special),veg,False,3,gluten,184,18,3.3
+D1222,R049,Jeera Rice (Large),veg,True,0,,184,30,3.6
+D1223,R049,Rogan Josh (Special),nonveg,False,3,,184,25,3.6
+D1224,R049,Aloo Paratha (Large),veg,False,2,gluten;dairy,277,10,3.7
+D1225,R049,Aloo Paratha (Combo),veg,False,2,gluten;dairy,231,12,3.5
+D1226,R050,Pav Bhaji,veg,False,3,gluten;dairy,136,30,4.5
+D1227,R050,Pani Puri,veg,False,2,gluten,136,18,3.2
+D1228,R050,Pani Puri,veg,False,4,gluten,136,20,4.8
+D1229,R050,Dabeli,veg,False,3,peanut;gluten,204,18,4.9
+D1230,R050,Dabeli,veg,False,2,peanut;gluten,204,25,4.7
+D1231,R050,Bhel Puri,veg,False,3,peanut,136,20,3.8
+D1232,R050,Bhel Puri (Large),veg,False,2,peanut,136,20,3.9
+D1233,R050,Chicken Kathi Roll (Regular),nonveg,False,2,gluten;egg,204,18,3.0
+D1234,R050,Dabeli (Large),veg,False,1,peanut;gluten,170,12,3.4
+D1235,R050,Vada Pav (Regular),veg,False,4,gluten;peanut,136,10,3.9
+D1236,R050,Vada Pav (Regular),veg,False,2,gluten;peanut,170,12,4.4
+D1237,R050,Chicken Kathi Roll (Regular),nonveg,False,2,gluten;egg,204,18,4.8
+D1238,R050,Pani Puri (Special),veg,False,3,gluten,136,12,4.4
+D1239,R050,Chicken Kathi Roll (Large),nonveg,False,3,gluten;egg,204,10,4.9
+D1240,R050,Dabeli (Combo),veg,False,2,peanut;gluten,170,25,4.5
+D1241,R050,Pav Bhaji (Large),veg,False,3,gluten;dairy,136,30,4.4
+D1242,R050,Vada Pav (Combo),veg,False,4,gluten;peanut,136,20,3.6
+D1243,R050,Bhel Puri (Combo),veg,False,3,peanut,170,20,4.5
+D1244,R050,Pani Puri (Large),veg,False,3,gluten,136,18,4.0
+D1245,R050,Chicken Kathi Roll (Regular),nonveg,False,4,gluten;egg,136,12,3.0
+D1246,R050,Pav Bhaji (Combo),veg,False,2,gluten;dairy,170,15,3.7
+D1247,R050,Vada Pav (Large),veg,False,3,gluten;peanut,204,25,3.7
+D1248,R050,Bhel Puri (Combo),veg,False,1,peanut,170,15,3.7
+D1249,R050,Pav Bhaji (Regular),veg,False,3,gluten;dairy,170,12,3.8
+D1250,R050,Pav Bhaji (Special),veg,False,4,gluten;dairy,170,12,4.1
+D1251,R051,Veg Hakka Noodles,veg,False,1,gluten;soy,228,30,3.7
+D1252,R051,Egg Fried Rice,egg,False,2,egg;soy,286,10,4.5
+D1253,R051,Egg Fried Rice,egg,False,3,egg;soy,343,20,3.0
+D1254,R051,Schezwan Fried Rice,veg,False,5,soy,286,12,4.3
+D1255,R051,Schezwan Fried Rice,veg,False,5,soy,228,18,3.3
+D1256,R051,Chilli Paneer,veg,False,4,dairy;soy,286,20,4.8
+D1257,R051,Egg Fried Rice (Special),egg,False,2,egg;soy,286,10,3.9
+D1258,R051,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,228,25,3.8
+D1259,R051,Kung Pao Chicken (Regular),nonveg,False,5,peanut;soy,228,30,4.9
+D1260,R051,Chilli Paneer (Combo),veg,False,4,dairy;soy,286,25,3.1
+D1261,R051,Kung Pao Chicken (Large),nonveg,False,4,peanut;soy,343,20,3.7
+D1262,R051,Chilli Paneer (Combo),veg,False,4,dairy;soy,343,15,4.2
+D1263,R051,Egg Fried Rice (Special),egg,False,2,egg;soy,286,25,3.0
+D1264,R051,Schezwan Fried Rice (Large),veg,False,5,soy,343,12,4.6
+D1265,R051,Veg Manchurian (Special),veg,False,3,gluten;soy,286,20,3.1
+D1266,R051,Kung Pao Chicken (Large),nonveg,False,4,peanut;soy,286,10,4.7
+D1267,R051,Veg Manchurian (Combo),veg,False,2,gluten;soy,228,12,4.9
+D1268,R051,Chilli Paneer (Large),veg,False,5,dairy;soy,228,15,4.5
+D1269,R051,Veg Manchurian (Regular),veg,False,3,gluten;soy,343,12,3.7
+D1270,R051,Veg Hakka Noodles (Large),veg,False,3,gluten;soy,228,30,3.8
+D1271,R051,Schezwan Fried Rice (Large),veg,False,5,soy,286,15,3.9
+D1272,R051,Veg Hakka Noodles (Large),veg,False,3,gluten;soy,343,20,4.7
+D1273,R051,Veg Manchurian (Special),veg,False,2,gluten;soy,286,30,4.8
+D1274,R051,Kung Pao Chicken (Combo),nonveg,False,4,peanut;soy,228,30,3.3
+D1275,R051,Veg Hakka Noodles (Large),veg,False,1,gluten;soy,286,25,4.9
+D1276,R052,Mutton Biryani,nonveg,False,5,,277,30,4.8
+D1277,R052,Mutton Biryani,nonveg,False,5,,184,25,4.0
+D1278,R052,Paneer Biryani,veg,False,3,dairy;tree_nut,184,18,4.1
+D1279,R052,Mutton Biryani,nonveg,False,4,,231,30,4.2
+D1280,R052,Paneer Biryani,veg,False,2,dairy;tree_nut,231,30,3.5
+D1281,R052,Veg Dum Biryani (Regular),veg,False,2,tree_nut,277,10,3.5
+D1282,R052,Paneer Biryani (Regular),veg,False,3,dairy;tree_nut,231,15,3.7
+D1283,R052,Egg Biryani (Regular),egg,False,2,egg,277,18,4.8
+D1284,R052,Hyderabadi Chicken Biryani (Large),nonveg,False,3,,277,30,4.1
+D1285,R052,Paneer Biryani (Special),veg,False,2,dairy;tree_nut,277,15,4.6
+D1286,R052,Hyderabadi Chicken Biryani (Large),nonveg,False,5,,277,15,4.2
+D1287,R052,Veg Dum Biryani (Regular),veg,False,4,tree_nut,184,20,3.6
+D1288,R052,Egg Biryani (Special),egg,False,4,egg,277,30,4.4
+D1289,R052,Hyderabadi Chicken Biryani (Large),nonveg,False,3,,231,25,3.6
+D1290,R052,Veg Dum Biryani (Large),veg,False,2,tree_nut,277,10,3.3
+D1291,R052,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,184,25,3.0
+D1292,R052,Veg Dum Biryani (Large),veg,False,3,tree_nut,277,15,4.4
+D1293,R052,Egg Biryani (Combo),egg,False,4,egg,277,12,3.1
+D1294,R052,Mutton Biryani (Special),nonveg,False,5,,277,15,3.8
+D1295,R052,Egg Biryani (Special),egg,False,2,egg,231,30,3.1
+D1296,R052,Mutton Biryani (Regular),nonveg,False,4,,184,25,3.4
+D1297,R052,Mutton Biryani (Combo),nonveg,False,4,,184,10,4.8
+D1298,R052,Paneer Biryani (Combo),veg,False,4,dairy;tree_nut,231,10,4.3
+D1299,R052,Mutton Biryani (Regular),nonveg,False,5,,184,25,3.8
+D1300,R052,Paneer Biryani (Special),veg,False,3,dairy;tree_nut,184,10,3.8
+D1301,R053,Chicken Kathi Roll,nonveg,False,3,gluten;egg,136,10,4.9
+D1302,R053,Bhel Puri,veg,False,2,peanut,136,25,3.8
+D1303,R053,Pav Bhaji,veg,False,2,gluten;dairy,204,30,3.8
+D1304,R053,Vada Pav,veg,False,3,gluten;peanut,136,15,3.9
+D1305,R053,Vada Pav,veg,False,3,gluten;peanut,136,15,3.3
+D1306,R053,Chicken Kathi Roll,nonveg,False,4,gluten;egg,204,25,4.0
+D1307,R053,Vada Pav (Special),veg,False,3,gluten;peanut,136,30,4.9
+D1308,R053,Dabeli (Special),veg,False,2,peanut;gluten,204,18,3.5
+D1309,R053,Dabeli (Combo),veg,False,2,peanut;gluten,170,20,3.5
+D1310,R053,Vada Pav (Special),veg,False,2,gluten;peanut,170,20,4.2
+D1311,R053,Pav Bhaji (Large),veg,False,3,gluten;dairy,136,20,4.4
+D1312,R053,Dabeli (Large),veg,False,1,peanut;gluten,170,18,3.5
+D1313,R053,Bhel Puri (Large),veg,False,2,peanut,170,15,4.8
+D1314,R053,Chicken Kathi Roll (Regular),nonveg,False,4,gluten;egg,136,10,4.2
+D1315,R053,Pani Puri (Large),veg,False,3,gluten,204,15,3.8
+D1316,R053,Dabeli (Regular),veg,False,2,peanut;gluten,136,12,4.2
+D1317,R053,Bhel Puri (Special),veg,False,3,peanut,170,12,4.0
+D1318,R053,Pani Puri (Combo),veg,False,3,gluten,204,15,4.0
+D1319,R053,Pav Bhaji (Regular),veg,False,4,gluten;dairy,170,20,4.1
+D1320,R053,Chicken Kathi Roll (Combo),nonveg,False,3,gluten;egg,136,25,4.2
+D1321,R053,Pani Puri (Large),veg,False,4,gluten,136,30,4.2
+D1322,R053,Bhel Puri (Regular),veg,False,1,peanut,204,30,4.7
+D1323,R053,Pani Puri (Large),veg,False,4,gluten,170,25,4.2
+D1324,R053,Pav Bhaji (Combo),veg,False,3,gluten;dairy,170,20,4.6
+D1325,R053,Chicken Kathi Roll (Large),nonveg,False,4,gluten;egg,204,18,3.6
+D1326,R054,Paneer Tikka Salad,veg,False,3,dairy,270,20,4.7
+D1327,R054,Grilled Chicken Bowl,nonveg,False,1,,405,10,4.8
+D1328,R054,Sprouts Chaat,veg,True,1,,405,30,3.5
+D1329,R054,Paneer Tikka Salad,veg,False,1,dairy,405,10,3.9
+D1330,R054,Millet Khichdi,veg,True,0,,405,20,3.8
+D1331,R054,Quinoa Salad (Special),veg,True,0,tree_nut,405,30,4.2
+D1332,R054,Paneer Tikka Salad (Regular),veg,False,2,dairy,338,30,3.6
+D1333,R054,Millet Khichdi (Large),veg,True,0,,405,25,3.2
+D1334,R054,Quinoa Salad (Regular),veg,True,0,tree_nut,270,10,3.3
+D1335,R054,Quinoa Salad (Regular),veg,True,1,tree_nut,270,12,3.0
+D1336,R054,Millet Khichdi (Special),veg,True,1,,338,25,4.4
+D1337,R054,Grilled Chicken Bowl (Regular),nonveg,False,1,,338,25,4.5
+D1338,R054,Sprouts Chaat (Combo),veg,True,2,,338,30,4.9
+D1339,R054,Sprouts Chaat (Special),veg,True,3,,338,10,4.3
+D1340,R054,Millet Khichdi (Special),veg,True,2,,338,20,4.7
+D1341,R054,Grilled Chicken Bowl (Special),nonveg,False,1,,338,12,3.5
+D1342,R054,Quinoa Salad (Special),veg,True,0,tree_nut,338,25,3.4
+D1343,R054,Sprouts Chaat (Large),veg,True,3,,338,18,3.1
+D1344,R054,Grilled Chicken Bowl (Regular),nonveg,False,1,,270,10,4.2
+D1345,R054,Paneer Tikka Salad (Special),veg,False,1,dairy,405,25,4.8
+D1346,R054,Paneer Tikka Salad (Special),veg,False,2,dairy,405,30,3.0
+D1347,R054,Grilled Chicken Bowl (Regular),nonveg,False,0,,338,30,3.2
+D1348,R054,Sprouts Chaat (Large),veg,True,2,,405,18,4.7
+D1349,R054,Paneer Tikka Salad (Large),veg,False,1,dairy,338,20,4.6
+D1350,R054,Millet Khichdi (Regular),veg,True,2,,405,15,4.2
+D1351,R055,Fruit Custard,veg,True,0,dairy,126,30,3.8
+D1352,R055,Gulab Jamun,veg,False,0,dairy;gluten,151,30,4.4
+D1353,R055,Chocolate Brownie,egg,False,1,egg;gluten;dairy,126,15,3.4
+D1354,R055,Fruit Custard,veg,True,0,dairy,100,12,4.9
+D1355,R055,Gulab Jamun,veg,False,0,dairy;gluten,151,10,3.0
+D1356,R055,Peanut Chikki (Combo),veg,True,0,peanut,126,18,3.3
+D1357,R055,Chocolate Brownie (Large),egg,False,1,egg;gluten;dairy,100,30,3.9
+D1358,R055,Rasmalai (Large),veg,True,0,dairy;tree_nut,126,18,4.2
+D1359,R055,Fruit Custard (Special),veg,True,0,dairy,100,12,4.6
+D1360,R055,Gulab Jamun (Special),veg,False,0,dairy;gluten,126,30,4.1
+D1361,R055,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,151,15,4.6
+D1362,R055,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,151,18,3.8
+D1363,R055,Peanut Chikki (Combo),veg,True,0,peanut,100,15,4.7
+D1364,R055,Gulab Jamun (Regular),veg,False,0,dairy;gluten,126,15,3.5
+D1365,R055,Rasmalai (Large),veg,True,1,dairy;tree_nut,126,10,3.1
+D1366,R055,Fruit Custard (Combo),veg,True,0,dairy,126,30,3.9
+D1367,R055,Peanut Chikki (Regular),veg,True,0,peanut,100,25,4.9
+D1368,R055,Rasmalai (Large),veg,True,0,dairy;tree_nut,151,15,3.1
+D1369,R055,Rasmalai (Combo),veg,True,0,dairy;tree_nut,151,30,3.2
+D1370,R055,Peanut Chikki (Large),veg,True,1,peanut,151,18,3.7
+D1371,R055,Fruit Custard (Regular),veg,True,0,dairy,100,12,3.4
+D1372,R055,Gulab Jamun (Combo),veg,False,0,dairy;gluten,126,18,4.0
+D1373,R055,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,126,30,4.3
+D1374,R055,Fruit Custard (Regular),veg,True,0,dairy,126,15,3.9
+D1375,R055,Gulab Jamun (Combo),veg,False,0,dairy;gluten,100,25,4.4
+D1376,R056,Prawn Curry,nonveg,False,4,shellfish,706,30,3.9
+D1377,R056,Crab Masala,nonveg,False,3,shellfish,706,15,4.4
+D1378,R056,Crab Masala,nonveg,False,3,shellfish,706,18,4.7
+D1379,R056,Fish Fry,nonveg,False,4,,471,30,4.7
+D1380,R056,Prawn Curry (Regular),nonveg,False,3,shellfish,471,30,4.4
+D1381,R056,Fish Fry (Large),nonveg,False,2,,589,20,3.4
+D1382,R056,Veg Thali (Coastal) (Regular),veg,False,2,dairy,706,20,4.8
+D1383,R056,Prawn Curry (Regular),nonveg,False,3,shellfish,589,18,4.2
+D1384,R056,Fish Fry (Combo),nonveg,False,4,,706,18,3.5
+D1385,R056,Veg Thali (Coastal) (Combo),veg,False,3,dairy,589,12,3.8
+D1386,R056,Crab Masala (Large),nonveg,False,4,shellfish,706,20,4.9
+D1387,R056,Prawn Curry (Combo),nonveg,False,3,shellfish,589,25,4.8
+D1388,R056,Fish Fry (Large),nonveg,False,4,,589,15,3.6
+D1389,R056,Veg Thali (Coastal) (Regular),veg,False,1,dairy,589,30,4.7
+D1390,R056,Veg Thali (Coastal) (Large),veg,False,2,dairy,471,12,3.5
+D1391,R056,Crab Masala (Special),nonveg,False,4,shellfish,471,15,4.5
+D1392,R056,Prawn Curry (Special),nonveg,False,4,shellfish,706,20,3.4
+D1393,R056,Crab Masala (Special),nonveg,False,5,shellfish,471,12,3.7
+D1394,R056,Crab Masala (Combo),nonveg,False,3,shellfish,706,15,3.2
+D1395,R056,Fish Fry (Special),nonveg,False,2,,706,12,4.1
+D1396,R056,Prawn Curry (Regular),nonveg,False,4,shellfish,706,10,4.5
+D1397,R056,Fish Fry (Combo),nonveg,False,2,,471,15,3.3
+D1398,R056,Veg Thali (Coastal) (Combo),veg,False,2,dairy,471,10,3.3
+D1399,R056,Prawn Curry (Combo),nonveg,False,3,shellfish,589,30,3.6
+D1400,R056,Fish Fry (Special),nonveg,False,2,,706,20,3.5
+D1401,R057,Sprouts Chaat,veg,True,3,,405,25,3.3
+D1402,R057,Grilled Chicken Bowl,nonveg,False,2,,405,25,4.6
+D1403,R057,Grilled Chicken Bowl,nonveg,False,1,,270,25,4.4
+D1404,R057,Millet Khichdi,veg,True,0,,270,25,3.1
+D1405,R057,Quinoa Salad,veg,True,0,tree_nut,338,12,3.8
+D1406,R057,Grilled Chicken Bowl (Regular),nonveg,False,2,,338,18,3.7
+D1407,R057,Millet Khichdi (Special),veg,True,1,,270,10,4.8
+D1408,R057,Sprouts Chaat (Combo),veg,True,1,,338,30,3.3
+D1409,R057,Grilled Chicken Bowl (Special),nonveg,False,1,,338,10,4.3
+D1410,R057,Quinoa Salad (Large),veg,True,0,tree_nut,338,20,3.3
+D1411,R057,Paneer Tikka Salad (Special),veg,False,2,dairy,338,18,3.5
+D1412,R057,Millet Khichdi (Regular),veg,True,2,,405,25,4.8
+D1413,R057,Quinoa Salad (Large),veg,True,0,tree_nut,338,10,4.4
+D1414,R057,Millet Khichdi (Large),veg,True,2,,338,25,4.6
+D1415,R057,Sprouts Chaat (Special),veg,True,3,,405,18,3.2
+D1416,R057,Sprouts Chaat (Special),veg,True,3,,338,25,3.5
+D1417,R057,Paneer Tikka Salad (Special),veg,False,1,dairy,338,12,3.9
+D1418,R057,Paneer Tikka Salad (Regular),veg,False,1,dairy,338,20,3.5
+D1419,R057,Paneer Tikka Salad (Special),veg,False,3,dairy,270,12,3.1
+D1420,R057,Quinoa Salad (Regular),veg,True,0,tree_nut,338,18,3.2
+D1421,R057,Sprouts Chaat (Special),veg,True,1,,405,15,3.2
+D1422,R057,Grilled Chicken Bowl (Large),nonveg,False,0,,338,20,3.4
+D1423,R057,Grilled Chicken Bowl (Special),nonveg,False,1,,338,20,3.9
+D1424,R057,Millet Khichdi (Regular),veg,True,1,,270,10,4.7
+D1425,R057,Quinoa Salad (Regular),veg,True,0,tree_nut,338,20,3.8
+D1426,R058,Rava Upma,veg,True,2,gluten;tree_nut,409,25,4.7
+D1427,R058,Chettinad Chicken,nonveg,False,4,,341,12,3.5
+D1428,R058,Chettinad Chicken,nonveg,False,4,,409,18,4.5
+D1429,R058,Rava Upma,veg,True,1,gluten;tree_nut,341,30,3.4
+D1430,R058,Lemon Rice,veg,True,1,peanut,409,12,3.2
+D1431,R058,Medu Vada,veg,True,0,,272,15,3.5
+D1432,R058,Lemon Rice,veg,True,1,peanut,272,18,3.0
+D1433,R058,Masala Dosa (Large),veg,False,1,,272,10,4.6
+D1434,R058,Idli Sambar (Regular),veg,True,0,,409,12,4.0
+D1435,R058,Mysore Masala Dosa (Special),veg,False,4,,341,30,4.7
+D1436,R058,Mysore Masala Dosa (Large),veg,False,5,,341,18,3.3
+D1437,R058,Masala Dosa (Large),veg,False,2,,409,18,4.6
+D1438,R058,Idli Sambar (Large),veg,True,0,,272,25,4.9
+D1439,R058,Medu Vada (Large),veg,True,1,,341,12,4.0
+D1440,R058,Chettinad Chicken (Combo),nonveg,False,5,,409,25,3.5
+D1441,R058,Medu Vada (Regular),veg,True,0,,409,18,3.6
+D1442,R058,Rava Upma (Special),veg,True,0,gluten;tree_nut,409,10,3.3
+D1443,R058,Rava Upma (Large),veg,True,1,gluten;tree_nut,272,10,4.6
+D1444,R058,Mysore Masala Dosa (Special),veg,False,4,,272,25,4.3
+D1445,R058,Lemon Rice (Special),veg,True,2,peanut,409,10,4.3
+D1446,R058,Chettinad Chicken (Combo),nonveg,False,5,,409,20,3.5
+D1447,R058,Medu Vada (Combo),veg,True,1,,409,12,3.5
+D1448,R058,Mysore Masala Dosa (Large),veg,False,3,,409,30,3.5
+D1449,R058,Idli Sambar (Regular),veg,True,2,,409,10,3.3
+D1450,R058,Idli Sambar (Combo),veg,True,1,,341,20,4.2
+D1451,R059,Schezwan Fried Rice,veg,False,5,soy,184,12,3.2
+D1452,R059,Egg Fried Rice,egg,False,2,egg;soy,231,30,3.5
+D1453,R059,Egg Fried Rice,egg,False,1,egg;soy,277,12,4.2
+D1454,R059,Chilli Paneer,veg,False,4,dairy;soy,277,30,3.7
+D1455,R059,Veg Hakka Noodles,veg,False,3,gluten;soy,184,20,4.6
+D1456,R059,Egg Fried Rice,egg,False,3,egg;soy,184,20,4.5
+D1457,R059,Chilli Paneer (Combo),veg,False,4,dairy;soy,184,10,4.1
+D1458,R059,Schezwan Fried Rice (Special),veg,False,5,soy,277,15,3.8
+D1459,R059,Kung Pao Chicken (Combo),nonveg,False,4,peanut;soy,231,30,4.5
+D1460,R059,Veg Manchurian (Regular),veg,False,3,gluten;soy,277,10,3.9
+D1461,R059,Veg Manchurian (Special),veg,False,2,gluten;soy,231,15,3.7
+D1462,R059,Chilli Paneer (Combo),veg,False,4,dairy;soy,184,20,4.5
+D1463,R059,Veg Hakka Noodles (Special),veg,False,2,gluten;soy,231,20,3.5
+D1464,R059,Kung Pao Chicken (Combo),nonveg,False,5,peanut;soy,277,12,4.6
+D1465,R059,Veg Manchurian (Combo),veg,False,3,gluten;soy,184,15,3.4
+D1466,R059,Veg Hakka Noodles (Combo),veg,False,3,gluten;soy,184,30,4.8
+D1467,R059,Veg Manchurian (Special),veg,False,3,gluten;soy,277,25,3.2
+D1468,R059,Egg Fried Rice (Regular),egg,False,3,egg;soy,277,12,4.7
+D1469,R059,Schezwan Fried Rice (Special),veg,False,5,soy,184,20,3.2
+D1470,R059,Kung Pao Chicken (Combo),nonveg,False,4,peanut;soy,231,20,4.1
+D1471,R059,Veg Hakka Noodles (Special),veg,False,2,gluten;soy,184,12,3.7
+D1472,R059,Schezwan Fried Rice (Combo),veg,False,5,soy,231,30,4.9
+D1473,R059,Kung Pao Chicken (Regular),nonveg,False,4,peanut;soy,277,15,4.3
+D1474,R059,Chilli Paneer (Large),veg,False,4,dairy;soy,184,18,3.1
+D1475,R059,Schezwan Fried Rice (Regular),veg,False,5,soy,231,30,3.7
+D1476,R060,Veg Dum Biryani,veg,False,3,tree_nut,231,15,4.7
+D1477,R060,Mutton Biryani,nonveg,False,4,,231,15,4.0
+D1478,R060,Veg Dum Biryani,veg,False,4,tree_nut,277,30,4.0
+D1479,R060,Paneer Biryani,veg,False,4,dairy;tree_nut,184,10,4.2
+D1480,R060,Paneer Biryani,veg,False,2,dairy;tree_nut,231,15,4.5
+D1481,R060,Hyderabadi Chicken Biryani (Special),nonveg,False,3,,184,18,3.1
+D1482,R060,Egg Biryani (Special),egg,False,4,egg,184,20,3.0
+D1483,R060,Mutton Biryani (Large),nonveg,False,4,,277,12,4.6
+D1484,R060,Hyderabadi Chicken Biryani (Special),nonveg,False,5,,231,10,4.0
+D1485,R060,Hyderabadi Chicken Biryani (Special),nonveg,False,4,,231,12,4.6
+D1486,R060,Egg Biryani (Regular),egg,False,2,egg,231,25,3.1
+D1487,R060,Veg Dum Biryani (Combo),veg,False,2,tree_nut,184,20,3.4
+D1488,R060,Veg Dum Biryani (Large),veg,False,4,tree_nut,231,10,3.1
+D1489,R060,Egg Biryani (Combo),egg,False,3,egg,277,30,3.9
+D1490,R060,Paneer Biryani (Regular),veg,False,3,dairy;tree_nut,231,30,4.8
+D1491,R060,Egg Biryani (Regular),egg,False,2,egg,231,10,3.7
+D1492,R060,Mutton Biryani (Large),nonveg,False,4,,184,18,3.1
+D1493,R060,Paneer Biryani (Regular),veg,False,4,dairy;tree_nut,184,18,3.2
+D1494,R060,Mutton Biryani (Combo),nonveg,False,5,,277,18,3.5
+D1495,R060,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,231,30,4.2
+D1496,R060,Veg Dum Biryani (Special),veg,False,4,tree_nut,231,10,3.3
+D1497,R060,Mutton Biryani (Special),nonveg,False,3,,277,18,3.1
+D1498,R060,Veg Dum Biryani (Combo),veg,False,4,tree_nut,184,25,4.4
+D1499,R060,Paneer Biryani (Large),veg,False,2,dairy;tree_nut,231,25,4.0
+D1500,R060,Paneer Biryani (Combo),veg,False,4,dairy;tree_nut,184,12,3.8
+D1501,R061,Chicken Kathi Roll,nonveg,False,4,gluten;egg,143,18,4.5
+D1502,R061,Bhel Puri,veg,False,2,peanut,143,18,3.3
+D1503,R061,Chicken Kathi Roll,nonveg,False,3,gluten;egg,114,15,3.6
+D1504,R061,Pav Bhaji,veg,False,4,gluten;dairy,143,30,4.2
+D1505,R061,Dabeli,veg,False,2,peanut;gluten,171,15,3.2
+D1506,R061,Dabeli,veg,False,2,peanut;gluten,114,12,4.1
+D1507,R061,Dabeli (Large),veg,False,1,peanut;gluten,143,10,3.5
+D1508,R061,Bhel Puri (Large),veg,False,2,peanut,143,30,3.2
+D1509,R061,Pav Bhaji (Special),veg,False,4,gluten;dairy,171,25,4.2
+D1510,R061,Chicken Kathi Roll (Combo),nonveg,False,4,gluten;egg,143,30,4.4
+D1511,R061,Pav Bhaji (Large),veg,False,4,gluten;dairy,114,18,4.9
+D1512,R061,Pani Puri (Large),veg,False,2,gluten,143,18,3.8
+D1513,R061,Vada Pav (Combo),veg,False,3,gluten;peanut,114,30,3.5
+D1514,R061,Chicken Kathi Roll (Combo),nonveg,False,2,gluten;egg,171,25,4.4
+D1515,R061,Dabeli (Regular),veg,False,2,peanut;gluten,171,20,4.4
+D1516,R061,Bhel Puri (Large),veg,False,1,peanut,143,15,3.8
+D1517,R061,Bhel Puri (Special),veg,False,2,peanut,171,18,3.8
+D1518,R061,Pani Puri (Regular),veg,False,3,gluten,171,15,4.2
+D1519,R061,Pani Puri (Combo),veg,False,3,gluten,171,25,4.3
+D1520,R061,Pani Puri (Regular),veg,False,3,gluten,143,20,4.7
+D1521,R061,Vada Pav (Large),veg,False,3,gluten;peanut,114,12,3.9
+D1522,R061,Pav Bhaji (Combo),veg,False,2,gluten;dairy,143,30,3.5
+D1523,R061,Vada Pav (Special),veg,False,4,gluten;peanut,114,10,4.0
+D1524,R061,Vada Pav (Combo),veg,False,2,gluten;peanut,143,12,4.0
+D1525,R061,Chicken Kathi Roll (Regular),nonveg,False,4,gluten;egg,114,20,4.3
+D1526,R062,Grilled Chicken Bowl,nonveg,False,2,,405,12,3.3
+D1527,R062,Millet Khichdi,veg,True,2,,405,15,3.6
+D1528,R062,Grilled Chicken Bowl,nonveg,False,1,,270,18,4.0
+D1529,R062,Paneer Tikka Salad,veg,False,3,dairy,338,12,3.8
+D1530,R062,Quinoa Salad,veg,True,0,tree_nut,405,25,3.7
+D1531,R062,Quinoa Salad (Special),veg,True,1,tree_nut,405,12,4.0
+D1532,R062,Quinoa Salad (Regular),veg,True,1,tree_nut,270,18,3.2
+D1533,R062,Sprouts Chaat (Combo),veg,True,3,,405,18,3.5
+D1534,R062,Grilled Chicken Bowl (Special),nonveg,False,1,,270,10,4.5
+D1535,R062,Millet Khichdi (Combo),veg,True,1,,405,30,4.8
+D1536,R062,Paneer Tikka Salad (Large),veg,False,1,dairy,270,15,4.7
+D1537,R062,Sprouts Chaat (Regular),veg,True,3,,270,15,4.0
+D1538,R062,Paneer Tikka Salad (Combo),veg,False,2,dairy,270,10,3.2
+D1539,R062,Quinoa Salad (Special),veg,True,1,tree_nut,338,15,3.4
+D1540,R062,Sprouts Chaat (Large),veg,True,2,,270,18,4.0
+D1541,R062,Millet Khichdi (Combo),veg,True,0,,405,25,4.7
+D1542,R062,Grilled Chicken Bowl (Regular),nonveg,False,1,,405,18,3.1
+D1543,R062,Sprouts Chaat (Special),veg,True,2,,270,12,3.9
+D1544,R062,Millet Khichdi (Large),veg,True,1,,338,15,3.1
+D1545,R062,Paneer Tikka Salad (Special),veg,False,2,dairy,338,10,3.1
+D1546,R062,Grilled Chicken Bowl (Regular),nonveg,False,1,,405,25,3.4
+D1547,R062,Millet Khichdi (Combo),veg,True,1,,270,25,4.8
+D1548,R062,Grilled Chicken Bowl (Regular),nonveg,False,1,,405,20,4.5
+D1549,R062,Paneer Tikka Salad (Combo),veg,False,2,dairy,338,15,4.2
+D1550,R062,Quinoa Salad (Combo),veg,True,0,tree_nut,338,15,3.3
+D1551,R063,Fruit Custard,veg,True,0,dairy,124,25,3.3
+D1552,R063,Gulab Jamun,veg,False,0,dairy;gluten,156,20,4.5
+D1553,R063,Fruit Custard,veg,True,0,dairy,187,30,4.4
+D1554,R063,Gulab Jamun,veg,False,1,dairy;gluten,156,20,3.2
+D1555,R063,Rasmalai,veg,True,1,dairy;tree_nut,187,12,4.0
+D1556,R063,Fruit Custard (Combo),veg,True,0,dairy,187,15,4.2
+D1557,R063,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,187,15,4.3
+D1558,R063,Fruit Custard (Large),veg,True,0,dairy,156,20,4.4
+D1559,R063,Gulab Jamun (Special),veg,False,1,dairy;gluten,156,15,3.1
+D1560,R063,Gulab Jamun (Large),veg,False,1,dairy;gluten,187,25,3.1
+D1561,R063,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,156,10,4.9
+D1562,R063,Rasmalai (Large),veg,True,0,dairy;tree_nut,124,12,4.5
+D1563,R063,Rasmalai (Combo),veg,True,0,dairy;tree_nut,156,15,3.8
+D1564,R063,Chocolate Brownie (Large),egg,False,1,egg;gluten;dairy,156,25,4.5
+D1565,R063,Peanut Chikki (Regular),veg,True,1,peanut,187,10,3.4
+D1566,R063,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,156,30,3.4
+D1567,R063,Rasmalai (Large),veg,True,0,dairy;tree_nut,187,10,4.9
+D1568,R063,Peanut Chikki (Large),veg,True,0,peanut,156,12,4.5
+D1569,R063,Peanut Chikki (Large),veg,True,1,peanut,187,10,3.5
+D1570,R063,Peanut Chikki (Large),veg,True,1,peanut,187,10,4.1
+D1571,R063,Fruit Custard (Combo),veg,True,1,dairy,156,15,3.2
+D1572,R063,Gulab Jamun (Combo),veg,False,0,dairy;gluten,187,10,4.4
+D1573,R063,Fruit Custard (Special),veg,True,0,dairy,124,15,3.3
+D1574,R063,Gulab Jamun (Regular),veg,False,1,dairy;gluten,156,12,4.6
+D1575,R063,Rasmalai (Combo),veg,True,0,dairy;tree_nut,156,10,4.1
+D1576,R064,Rava Upma,veg,True,0,gluten;tree_nut,341,10,3.1
+D1577,R064,Idli Sambar,veg,True,1,,272,25,3.2
+D1578,R064,Mysore Masala Dosa,veg,False,4,,272,20,4.5
+D1579,R064,Lemon Rice,veg,True,1,peanut,341,12,3.5
+D1580,R064,Chettinad Chicken,nonveg,False,4,,272,30,3.1
+D1581,R064,Idli Sambar,veg,True,0,,272,18,3.5
+D1582,R064,Rava Upma,veg,True,1,gluten;tree_nut,409,25,4.6
+D1583,R064,Mysore Masala Dosa (Combo),veg,False,3,,341,12,3.9
+D1584,R064,Medu Vada (Special),veg,True,2,,341,20,3.7
+D1585,R064,Lemon Rice (Large),veg,True,2,peanut,272,25,4.1
+D1586,R064,Mysore Masala Dosa (Regular),veg,False,4,,409,20,3.8
+D1587,R064,Chettinad Chicken (Special),nonveg,False,5,,272,10,3.2
+D1588,R064,Masala Dosa (Regular),veg,False,2,,409,12,4.8
+D1589,R064,Rava Upma (Regular),veg,True,2,gluten;tree_nut,409,10,4.3
+D1590,R064,Medu Vada (Large),veg,True,1,,341,10,4.7
+D1591,R064,Lemon Rice (Regular),veg,True,1,peanut,409,15,4.4
+D1592,R064,Idli Sambar (Combo),veg,True,0,,272,20,3.4
+D1593,R064,Chettinad Chicken (Special),nonveg,False,4,,272,30,3.2
+D1594,R064,Masala Dosa (Regular),veg,False,1,,272,15,3.9
+D1595,R064,Mysore Masala Dosa (Combo),veg,False,3,,341,18,3.8
+D1596,R064,Chettinad Chicken (Special),nonveg,False,5,,341,30,4.3
+D1597,R064,Rava Upma (Large),veg,True,1,gluten;tree_nut,341,10,4.1
+D1598,R064,Masala Dosa (Special),veg,False,2,,341,20,3.4
+D1599,R064,Medu Vada (Combo),veg,True,0,,272,30,4.2
+D1600,R064,Masala Dosa (Combo),veg,False,3,,409,20,3.5
+D1601,R065,Butter Chicken,nonveg,False,1,dairy,228,12,3.7
+D1602,R065,Chole Bhature,veg,False,4,gluten,228,25,4.3
+D1603,R065,Paneer Butter Masala,veg,True,3,dairy,286,10,3.6
+D1604,R065,Dal Makhani,veg,False,1,dairy,228,10,3.9
+D1605,R065,Kadai Paneer,veg,False,3,dairy,343,12,3.3
+D1606,R065,Chole Bhature,veg,False,3,gluten,228,20,3.1
+D1607,R065,Rogan Josh,nonveg,False,3,,228,20,4.8
+D1608,R065,Butter Chicken,nonveg,False,3,dairy,286,10,4.7
+D1609,R065,Chole Bhature (Combo),veg,False,3,gluten,343,10,3.8
+D1610,R065,Paneer Butter Masala (Combo),veg,True,2,dairy,286,18,4.2
+D1611,R065,Dal Makhani (Special),veg,False,0,dairy,228,20,3.5
+D1612,R065,Paneer Butter Masala (Large),veg,True,2,dairy,228,12,4.2
+D1613,R065,Jeera Rice (Combo),veg,True,0,,343,10,4.9
+D1614,R065,Rogan Josh (Large),nonveg,False,3,,286,18,3.4
+D1615,R065,Kadai Paneer (Regular),veg,False,4,dairy,343,20,4.6
+D1616,R065,Aloo Paratha (Large),veg,False,3,gluten;dairy,228,30,4.5
+D1617,R065,Rogan Josh (Regular),nonveg,False,2,,343,18,3.3
+D1618,R065,Jeera Rice (Combo),veg,True,0,,286,15,3.5
+D1619,R065,Jeera Rice (Special),veg,True,1,,343,20,3.4
+D1620,R065,Dal Makhani (Special),veg,False,1,dairy,228,12,4.3
+D1621,R065,Dal Makhani (Special),veg,False,0,dairy,286,20,4.8
+D1622,R065,Aloo Paratha (Combo),veg,False,2,gluten;dairy,228,12,3.1
+D1623,R065,Kadai Paneer (Special),veg,False,4,dairy,286,30,3.8
+D1624,R065,Jeera Rice (Large),veg,True,1,,343,12,3.7
+D1625,R065,Chole Bhature (Regular),veg,False,3,gluten,343,20,4.5
+D1626,R066,Idli Sambar,veg,True,0,,343,15,3.6
+D1627,R066,Masala Dosa,veg,False,2,,343,10,3.3
+D1628,R066,Chettinad Chicken,nonveg,False,4,,228,18,4.5
+D1629,R066,Rava Upma,veg,True,0,gluten;tree_nut,228,20,3.6
+D1630,R066,Mysore Masala Dosa,veg,False,4,,286,15,4.2
+D1631,R066,Mysore Masala Dosa,veg,False,4,,343,12,4.1
+D1632,R066,Masala Dosa,veg,False,1,,286,30,4.3
+D1633,R066,Lemon Rice (Large),veg,True,1,peanut,228,18,3.1
+D1634,R066,Chettinad Chicken (Combo),nonveg,False,4,,228,12,3.1
+D1635,R066,Masala Dosa (Regular),veg,False,2,,286,25,3.4
+D1636,R066,Rava Upma (Large),veg,True,1,gluten;tree_nut,228,25,4.5
+D1637,R066,Mysore Masala Dosa (Combo),veg,False,4,,286,15,3.4
+D1638,R066,Idli Sambar (Regular),veg,True,1,,343,20,3.2
+D1639,R066,Medu Vada (Regular),veg,True,2,,286,30,3.6
+D1640,R066,Medu Vada (Large),veg,True,1,,228,10,3.1
+D1641,R066,Medu Vada (Special),veg,True,0,,286,18,3.8
+D1642,R066,Idli Sambar (Combo),veg,True,0,,228,12,3.6
+D1643,R066,Rava Upma (Combo),veg,True,2,gluten;tree_nut,343,12,4.5
+D1644,R066,Lemon Rice (Large),veg,True,1,peanut,228,30,3.4
+D1645,R066,Masala Dosa (Special),veg,False,3,,228,12,4.5
+D1646,R066,Lemon Rice (Large),veg,True,1,peanut,343,10,4.1
+D1647,R066,Chettinad Chicken (Combo),nonveg,False,4,,228,18,4.4
+D1648,R066,Chettinad Chicken (Special),nonveg,False,5,,286,25,4.5
+D1649,R066,Rava Upma (Large),veg,True,2,gluten;tree_nut,343,20,3.8
+D1650,R066,Mysore Masala Dosa (Large),veg,False,3,,228,15,4.6
+D1651,R067,Chilli Paneer,veg,False,3,dairy;soy,272,25,3.7
+D1652,R067,Kung Pao Chicken,nonveg,False,4,peanut;soy,409,18,4.3
+D1653,R067,Egg Fried Rice,egg,False,1,egg;soy,409,25,4.9
+D1654,R067,Egg Fried Rice,egg,False,1,egg;soy,409,15,3.7
+D1655,R067,Kung Pao Chicken,nonveg,False,4,peanut;soy,272,25,3.3
+D1656,R067,Chilli Paneer,veg,False,4,dairy;soy,409,25,4.9
+D1657,R067,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,341,30,4.7
+D1658,R067,Kung Pao Chicken (Special),nonveg,False,4,peanut;soy,272,18,3.0
+D1659,R067,Veg Hakka Noodles (Special),veg,False,2,gluten;soy,341,25,4.5
+D1660,R067,Veg Manchurian (Special),veg,False,2,gluten;soy,409,15,3.5
+D1661,R067,Veg Hakka Noodles (Special),veg,False,3,gluten;soy,409,15,3.2
+D1662,R067,Chilli Paneer (Regular),veg,False,3,dairy;soy,341,10,4.6
+D1663,R067,Veg Hakka Noodles (Combo),veg,False,2,gluten;soy,341,20,4.5
+D1664,R067,Egg Fried Rice (Special),egg,False,2,egg;soy,272,25,4.4
+D1665,R067,Schezwan Fried Rice (Regular),veg,False,5,soy,341,10,4.4
+D1666,R067,Veg Manchurian (Combo),veg,False,3,gluten;soy,341,12,3.9
+D1667,R067,Schezwan Fried Rice (Combo),veg,False,5,soy,341,30,3.2
+D1668,R067,Kung Pao Chicken (Regular),nonveg,False,4,peanut;soy,341,15,4.5
+D1669,R067,Schezwan Fried Rice (Regular),veg,False,5,soy,272,20,4.5
+D1670,R067,Veg Manchurian (Regular),veg,False,3,gluten;soy,272,10,3.2
+D1671,R067,Egg Fried Rice (Regular),egg,False,2,egg;soy,409,10,3.3
+D1672,R067,Schezwan Fried Rice (Combo),veg,False,4,soy,272,30,3.6
+D1673,R067,Chilli Paneer (Combo),veg,False,4,dairy;soy,409,15,3.4
+D1674,R067,Veg Manchurian (Regular),veg,False,4,gluten;soy,409,10,4.2
+D1675,R067,Chilli Paneer (Large),veg,False,4,dairy;soy,409,10,3.5
+D1676,R068,Veg Dum Biryani,veg,False,3,tree_nut,231,30,4.9
+D1677,R068,Mutton Biryani,nonveg,False,4,,184,10,4.9
+D1678,R068,Hyderabadi Chicken Biryani,nonveg,False,4,,231,12,4.6
+D1679,R068,Hyderabadi Chicken Biryani,nonveg,False,5,,231,18,3.6
+D1680,R068,Paneer Biryani,veg,False,4,dairy;tree_nut,277,10,4.4
+D1681,R068,Mutton Biryani (Special),nonveg,False,3,,231,10,3.8
+D1682,R068,Veg Dum Biryani (Regular),veg,False,3,tree_nut,231,25,4.7
+D1683,R068,Paneer Biryani (Combo),veg,False,4,dairy;tree_nut,231,30,3.8
+D1684,R068,Hyderabadi Chicken Biryani (Special),nonveg,False,3,,231,18,3.2
+D1685,R068,Veg Dum Biryani (Large),veg,False,4,tree_nut,184,10,4.8
+D1686,R068,Paneer Biryani (Special),veg,False,3,dairy;tree_nut,231,12,3.0
+D1687,R068,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,231,15,3.3
+D1688,R068,Egg Biryani (Large),egg,False,4,egg,184,20,4.3
+D1689,R068,Paneer Biryani (Special),veg,False,3,dairy;tree_nut,184,15,4.1
+D1690,R068,Egg Biryani (Large),egg,False,2,egg,184,12,4.2
+D1691,R068,Mutton Biryani (Large),nonveg,False,4,,231,30,4.4
+D1692,R068,Egg Biryani (Special),egg,False,3,egg,231,20,3.6
+D1693,R068,Mutton Biryani (Large),nonveg,False,5,,231,10,4.6
+D1694,R068,Egg Biryani (Special),egg,False,2,egg,277,20,3.6
+D1695,R068,Veg Dum Biryani (Large),veg,False,3,tree_nut,231,18,3.8
+D1696,R068,Veg Dum Biryani (Combo),veg,False,4,tree_nut,184,15,4.9
+D1697,R068,Mutton Biryani (Large),nonveg,False,3,,184,15,4.3
+D1698,R068,Hyderabadi Chicken Biryani (Special),nonveg,False,3,,184,18,3.0
+D1699,R068,Hyderabadi Chicken Biryani (Special),nonveg,False,4,,231,20,4.3
+D1700,R068,Paneer Biryani (Regular),veg,False,2,dairy;tree_nut,277,25,4.5
+D1701,R069,Bhel Puri,veg,False,3,peanut,171,12,3.5
+D1702,R069,Pav Bhaji,veg,False,3,gluten;dairy,114,10,4.5
+D1703,R069,Pani Puri,veg,False,2,gluten,143,15,4.9
+D1704,R069,Vada Pav,veg,False,2,gluten;peanut,171,12,3.5
+D1705,R069,Pav Bhaji,veg,False,3,gluten;dairy,143,18,3.4
+D1706,R069,Chicken Kathi Roll,nonveg,False,4,gluten;egg,171,18,4.9
+D1707,R069,Bhel Puri (Regular),veg,False,2,peanut,171,12,3.2
+D1708,R069,Chicken Kathi Roll (Combo),nonveg,False,3,gluten;egg,114,20,3.9
+D1709,R069,Pani Puri (Special),veg,False,4,gluten,114,15,4.5
+D1710,R069,Vada Pav (Special),veg,False,3,gluten;peanut,143,12,3.7
+D1711,R069,Pani Puri (Special),veg,False,3,gluten,143,30,3.2
+D1712,R069,Pav Bhaji (Regular),veg,False,3,gluten;dairy,114,30,4.7
+D1713,R069,Vada Pav (Regular),veg,False,3,gluten;peanut,114,25,3.8
+D1714,R069,Dabeli (Combo),veg,False,3,peanut;gluten,171,20,3.2
+D1715,R069,Chicken Kathi Roll (Regular),nonveg,False,3,gluten;egg,143,18,4.6
+D1716,R069,Dabeli (Combo),veg,False,3,peanut;gluten,171,25,4.6
+D1717,R069,Bhel Puri (Large),veg,False,1,peanut,171,12,4.7
+D1718,R069,Pani Puri (Combo),veg,False,3,gluten,171,12,4.1
+D1719,R069,Chicken Kathi Roll (Combo),nonveg,False,2,gluten;egg,143,20,3.0
+D1720,R069,Dabeli (Regular),veg,False,3,peanut;gluten,114,12,4.6
+D1721,R069,Dabeli (Regular),veg,False,2,peanut;gluten,171,30,3.7
+D1722,R069,Vada Pav (Special),veg,False,3,gluten;peanut,143,20,4.2
+D1723,R069,Bhel Puri (Regular),veg,False,2,peanut,143,25,3.7
+D1724,R069,Pav Bhaji (Regular),veg,False,3,gluten;dairy,143,15,4.0
+D1725,R069,Bhel Puri (Large),veg,False,1,peanut,114,25,4.0
+D1726,R070,Paneer Tikka Salad,veg,False,1,dairy,405,20,3.2
+D1727,R070,Grilled Chicken Bowl,nonveg,False,1,,270,30,4.6
+D1728,R070,Grilled Chicken Bowl,nonveg,False,1,,405,10,3.8
+D1729,R070,Grilled Chicken Bowl,nonveg,False,1,,338,20,4.0
+D1730,R070,Quinoa Salad,veg,True,1,tree_nut,338,30,4.3
+D1731,R070,Sprouts Chaat (Special),veg,True,3,,270,18,4.3
+D1732,R070,Paneer Tikka Salad (Large),veg,False,3,dairy,405,18,3.7
+D1733,R070,Millet Khichdi (Large),veg,True,1,,338,15,4.0
+D1734,R070,Sprouts Chaat (Combo),veg,True,2,,270,12,4.0
+D1735,R070,Sprouts Chaat (Large),veg,True,1,,338,12,3.8
+D1736,R070,Millet Khichdi (Special),veg,True,1,,405,20,3.3
+D1737,R070,Quinoa Salad (Large),veg,True,0,tree_nut,405,30,4.1
+D1738,R070,Sprouts Chaat (Combo),veg,True,1,,338,10,3.1
+D1739,R070,Grilled Chicken Bowl (Combo),nonveg,False,0,,405,25,4.0
+D1740,R070,Paneer Tikka Salad (Combo),veg,False,2,dairy,405,20,3.1
+D1741,R070,Paneer Tikka Salad (Special),veg,False,1,dairy,270,18,3.4
+D1742,R070,Quinoa Salad (Regular),veg,True,0,tree_nut,405,20,3.1
+D1743,R070,Millet Khichdi (Regular),veg,True,1,,338,20,3.3
+D1744,R070,Millet Khichdi (Special),veg,True,1,,338,10,3.8
+D1745,R070,Quinoa Salad (Regular),veg,True,1,tree_nut,405,20,4.6
+D1746,R070,Paneer Tikka Salad (Special),veg,False,2,dairy,338,15,3.7
+D1747,R070,Grilled Chicken Bowl (Large),nonveg,False,2,,338,12,4.7
+D1748,R070,Grilled Chicken Bowl (Large),nonveg,False,1,,338,20,3.8
+D1749,R070,Grilled Chicken Bowl (Regular),nonveg,False,1,,270,20,3.5
+D1750,R070,Quinoa Salad (Special),veg,True,0,tree_nut,270,20,3.5
+D1751,R071,Lemon Rice,veg,True,1,peanut,341,20,3.2
+D1752,R071,Chettinad Chicken,nonveg,False,4,,272,12,3.3
+D1753,R071,Masala Dosa,veg,False,1,,272,25,4.7
+D1754,R071,Lemon Rice,veg,True,1,peanut,272,10,3.2
+D1755,R071,Chettinad Chicken,nonveg,False,4,,341,10,3.9
+D1756,R071,Lemon Rice,veg,True,1,peanut,409,12,4.0
+D1757,R071,Rava Upma,veg,True,1,gluten;tree_nut,341,30,3.9
+D1758,R071,Lemon Rice (Large),veg,True,1,peanut,409,18,3.7
+D1759,R071,Idli Sambar (Large),veg,True,0,,409,25,4.4
+D1760,R071,Masala Dosa (Combo),veg,False,2,,409,15,3.8
+D1761,R071,Rava Upma (Large),veg,True,1,gluten;tree_nut,409,10,3.5
+D1762,R071,Masala Dosa (Special),veg,False,3,,272,25,3.7
+D1763,R071,Medu Vada (Combo),veg,True,0,,272,30,4.6
+D1764,R071,Chettinad Chicken (Large),nonveg,False,5,,272,12,3.2
+D1765,R071,Medu Vada (Special),veg,True,2,,272,30,3.4
+D1766,R071,Mysore Masala Dosa (Combo),veg,False,5,,341,20,3.7
+D1767,R071,Idli Sambar (Regular),veg,True,1,,341,15,4.6
+D1768,R071,Mysore Masala Dosa (Combo),veg,False,4,,272,12,4.4
+D1769,R071,Idli Sambar (Regular),veg,True,2,,341,12,4.8
+D1770,R071,Chettinad Chicken (Special),nonveg,False,4,,272,10,4.9
+D1771,R071,Rava Upma (Combo),veg,True,1,gluten;tree_nut,341,15,3.9
+D1772,R071,Idli Sambar (Large),veg,True,1,,272,30,3.7
+D1773,R071,Rava Upma (Special),veg,True,2,gluten;tree_nut,409,25,4.8
+D1774,R071,Medu Vada (Regular),veg,True,0,,341,12,4.2
+D1775,R071,Masala Dosa (Large),veg,False,2,,272,10,4.1
+D1776,R072,Crab Masala,nonveg,False,4,shellfish,395,25,3.7
+D1777,R072,Veg Thali (Coastal),veg,False,2,dairy,494,10,3.7
+D1778,R072,Crab Masala,nonveg,False,5,shellfish,592,10,3.1
+D1779,R072,Crab Masala,nonveg,False,4,shellfish,494,30,4.8
+D1780,R072,Fish Fry (Regular),nonveg,False,3,,592,18,4.8
+D1781,R072,Prawn Curry (Large),nonveg,False,4,shellfish,592,18,4.3
+D1782,R072,Prawn Curry (Combo),nonveg,False,4,shellfish,494,10,3.3
+D1783,R072,Fish Fry (Large),nonveg,False,4,,395,30,3.1
+D1784,R072,Veg Thali (Coastal) (Special),veg,False,2,dairy,395,18,3.4
+D1785,R072,Crab Masala (Large),nonveg,False,4,shellfish,592,25,3.6
+D1786,R072,Fish Fry (Regular),nonveg,False,3,,592,10,3.0
+D1787,R072,Prawn Curry (Combo),nonveg,False,5,shellfish,592,15,4.2
+D1788,R072,Fish Fry (Combo),nonveg,False,3,,395,18,4.5
+D1789,R072,Prawn Curry (Large),nonveg,False,3,shellfish,592,15,3.2
+D1790,R072,Veg Thali (Coastal) (Regular),veg,False,2,dairy,592,10,4.3
+D1791,R072,Veg Thali (Coastal) (Special),veg,False,2,dairy,494,12,3.1
+D1792,R072,Crab Masala (Large),nonveg,False,4,shellfish,494,18,4.0
+D1793,R072,Veg Thali (Coastal) (Combo),veg,False,2,dairy,592,30,4.0
+D1794,R072,Crab Masala (Large),nonveg,False,3,shellfish,592,10,4.6
+D1795,R072,Crab Masala (Special),nonveg,False,4,shellfish,395,25,3.2
+D1796,R072,Fish Fry (Special),nonveg,False,3,,395,20,3.3
+D1797,R072,Prawn Curry (Special),nonveg,False,5,shellfish,592,30,4.4
+D1798,R072,Prawn Curry (Special),nonveg,False,5,shellfish,494,18,4.1
+D1799,R072,Fish Fry (Large),nonveg,False,3,,395,10,4.8
+D1800,R072,Veg Thali (Coastal) (Combo),veg,False,2,dairy,395,12,4.8
+D1801,R073,Aloo Paratha,veg,False,2,gluten;dairy,409,25,3.5
+D1802,R073,Rogan Josh,nonveg,False,3,,272,20,4.8
+D1803,R073,Aloo Paratha,veg,False,2,gluten;dairy,272,12,3.6
+D1804,R073,Paneer Butter Masala,veg,True,3,dairy,409,20,4.7
+D1805,R073,Butter Chicken,nonveg,False,1,dairy,341,30,4.1
+D1806,R073,Jeera Rice,veg,True,0,,272,20,3.9
+D1807,R073,Dal Makhani,veg,False,1,dairy,272,30,3.6
+D1808,R073,Dal Makhani,veg,False,1,dairy,341,15,4.1
+D1809,R073,Dal Makhani (Regular),veg,False,0,dairy,341,20,4.1
+D1810,R073,Jeera Rice (Large),veg,True,0,,341,10,4.6
+D1811,R073,Jeera Rice (Large),veg,True,0,,341,12,4.1
+D1812,R073,Chole Bhature (Regular),veg,False,3,gluten,272,30,3.4
+D1813,R073,Butter Chicken (Large),nonveg,False,3,dairy,272,15,3.3
+D1814,R073,Chole Bhature (Large),veg,False,3,gluten,409,18,3.6
+D1815,R073,Kadai Paneer (Regular),veg,False,4,dairy,272,10,4.5
+D1816,R073,Kadai Paneer (Large),veg,False,2,dairy,409,10,3.7
+D1817,R073,Paneer Butter Masala (Special),veg,True,1,dairy,409,12,4.7
+D1818,R073,Aloo Paratha (Regular),veg,False,3,gluten;dairy,272,25,4.4
+D1819,R073,Paneer Butter Masala (Large),veg,True,1,dairy,272,25,4.2
+D1820,R073,Chole Bhature (Special),veg,False,2,gluten,409,25,3.3
+D1821,R073,Chole Bhature (Regular),veg,False,3,gluten,272,25,3.9
+D1822,R073,Aloo Paratha (Regular),veg,False,3,gluten;dairy,341,20,3.9
+D1823,R073,Jeera Rice (Regular),veg,True,1,,409,12,3.5
+D1824,R073,Kadai Paneer (Special),veg,False,3,dairy,272,25,3.9
+D1825,R073,Kadai Paneer (Large),veg,False,2,dairy,341,10,3.6
+D1826,R074,Rava Upma,veg,True,2,gluten;tree_nut,341,20,4.6
+D1827,R074,Masala Dosa,veg,False,1,,341,10,4.3
+D1828,R074,Mysore Masala Dosa,veg,False,3,,341,30,3.5
+D1829,R074,Masala Dosa,veg,False,1,,272,20,3.5
+D1830,R074,Lemon Rice,veg,True,1,peanut,341,30,3.5
+D1831,R074,Chettinad Chicken,nonveg,False,4,,272,30,4.2
+D1832,R074,Medu Vada,veg,True,1,,272,12,3.3
+D1833,R074,Idli Sambar (Regular),veg,True,2,,272,25,4.6
+D1834,R074,Mysore Masala Dosa (Large),veg,False,4,,272,25,4.7
+D1835,R074,Lemon Rice (Special),veg,True,2,peanut,272,20,3.6
+D1836,R074,Idli Sambar (Large),veg,True,1,,341,25,4.5
+D1837,R074,Mysore Masala Dosa (Large),veg,False,4,,409,20,3.6
+D1838,R074,Rava Upma (Combo),veg,True,1,gluten;tree_nut,341,18,4.7
+D1839,R074,Medu Vada (Special),veg,True,1,,409,20,3.7
+D1840,R074,Masala Dosa (Combo),veg,False,3,,341,12,3.2
+D1841,R074,Mysore Masala Dosa (Large),veg,False,4,,272,10,4.1
+D1842,R074,Medu Vada (Special),veg,True,1,,341,20,3.4
+D1843,R074,Idli Sambar (Large),veg,True,2,,341,20,3.9
+D1844,R074,Rava Upma (Combo),veg,True,2,gluten;tree_nut,409,10,4.6
+D1845,R074,Masala Dosa (Regular),veg,False,1,,341,30,4.1
+D1846,R074,Rava Upma (Combo),veg,True,1,gluten;tree_nut,409,30,3.2
+D1847,R074,Lemon Rice (Combo),veg,True,0,peanut,341,30,3.2
+D1848,R074,Lemon Rice (Regular),veg,True,2,peanut,272,25,4.3
+D1849,R074,Chettinad Chicken (Combo),nonveg,False,3,,409,30,4.9
+D1850,R074,Medu Vada (Special),veg,True,2,,341,20,3.8
+D1851,R075,Veg Manchurian,veg,False,3,gluten;soy,409,12,4.6
+D1852,R075,Veg Hakka Noodles,veg,False,2,gluten;soy,341,25,4.5
+D1853,R075,Kung Pao Chicken,nonveg,False,4,peanut;soy,409,15,4.8
+D1854,R075,Chilli Paneer,veg,False,4,dairy;soy,409,15,4.9
+D1855,R075,Kung Pao Chicken,nonveg,False,4,peanut;soy,409,12,3.8
+D1856,R075,Chilli Paneer,veg,False,4,dairy;soy,409,30,3.7
+D1857,R075,Veg Manchurian (Special),veg,False,4,gluten;soy,272,15,4.4
+D1858,R075,Schezwan Fried Rice (Large),veg,False,5,soy,409,15,4.5
+D1859,R075,Egg Fried Rice (Combo),egg,False,1,egg;soy,341,10,3.1
+D1860,R075,Kung Pao Chicken (Large),nonveg,False,4,peanut;soy,409,18,4.6
+D1861,R075,Veg Hakka Noodles (Large),veg,False,3,gluten;soy,341,15,3.0
+D1862,R075,Chilli Paneer (Large),veg,False,5,dairy;soy,272,25,3.3
+D1863,R075,Egg Fried Rice (Special),egg,False,1,egg;soy,341,10,3.4
+D1864,R075,Kung Pao Chicken (Large),nonveg,False,3,peanut;soy,341,25,3.1
+D1865,R075,Schezwan Fried Rice (Combo),veg,False,5,soy,272,12,4.7
+D1866,R075,Veg Manchurian (Special),veg,False,3,gluten;soy,272,10,3.4
+D1867,R075,Veg Hakka Noodles (Large),veg,False,1,gluten;soy,272,10,4.4
+D1868,R075,Schezwan Fried Rice (Regular),veg,False,5,soy,409,18,4.1
+D1869,R075,Egg Fried Rice (Large),egg,False,1,egg;soy,409,10,4.1
+D1870,R075,Egg Fried Rice (Large),egg,False,2,egg;soy,409,12,4.4
+D1871,R075,Chilli Paneer (Special),veg,False,5,dairy;soy,409,10,3.9
+D1872,R075,Veg Hakka Noodles (Large),veg,False,2,gluten;soy,409,30,4.4
+D1873,R075,Schezwan Fried Rice (Regular),veg,False,5,soy,341,15,4.5
+D1874,R075,Veg Manchurian (Special),veg,False,4,gluten;soy,409,25,3.5
+D1875,R075,Veg Manchurian (Regular),veg,False,3,gluten;soy,272,15,3.3
+D1876,R076,Mutton Biryani,nonveg,False,4,,286,25,4.4
+D1877,R076,Hyderabadi Chicken Biryani,nonveg,False,3,,343,20,3.2
+D1878,R076,Hyderabadi Chicken Biryani,nonveg,False,4,,228,18,3.1
+D1879,R076,Veg Dum Biryani,veg,False,2,tree_nut,228,25,3.4
+D1880,R076,Hyderabadi Chicken Biryani,nonveg,False,4,,286,12,4.5
+D1881,R076,Egg Biryani (Combo),egg,False,2,egg,228,10,3.2
+D1882,R076,Egg Biryani (Regular),egg,False,3,egg,343,25,4.3
+D1883,R076,Egg Biryani (Special),egg,False,3,egg,228,12,3.9
+D1884,R076,Veg Dum Biryani (Special),veg,False,3,tree_nut,286,18,4.3
+D1885,R076,Paneer Biryani (Combo),veg,False,4,dairy;tree_nut,286,18,3.6
+D1886,R076,Veg Dum Biryani (Large),veg,False,3,tree_nut,343,18,3.7
+D1887,R076,Paneer Biryani (Special),veg,False,2,dairy;tree_nut,286,25,3.1
+D1888,R076,Mutton Biryani (Combo),nonveg,False,3,,286,30,4.5
+D1889,R076,Hyderabadi Chicken Biryani (Special),nonveg,False,3,,286,25,3.3
+D1890,R076,Mutton Biryani (Combo),nonveg,False,4,,343,20,4.4
+D1891,R076,Egg Biryani (Combo),egg,False,2,egg,343,18,3.9
+D1892,R076,Paneer Biryani (Special),veg,False,4,dairy;tree_nut,343,10,4.6
+D1893,R076,Paneer Biryani (Regular),veg,False,4,dairy;tree_nut,343,10,4.4
+D1894,R076,Mutton Biryani (Special),nonveg,False,5,,343,15,4.7
+D1895,R076,Veg Dum Biryani (Special),veg,False,2,tree_nut,228,20,3.2
+D1896,R076,Mutton Biryani (Regular),nonveg,False,4,,228,12,3.6
+D1897,R076,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,228,12,3.0
+D1898,R076,Hyderabadi Chicken Biryani (Combo),nonveg,False,5,,286,12,4.8
+D1899,R076,Veg Dum Biryani (Special),veg,False,4,tree_nut,286,25,3.1
+D1900,R076,Hyderabadi Chicken Biryani (Combo),nonveg,False,4,,286,20,3.3
+D1901,R077,Vada Pav,veg,False,3,gluten;peanut,143,15,3.5
+D1902,R077,Chicken Kathi Roll,nonveg,False,2,gluten;egg,171,25,3.8
+D1903,R077,Bhel Puri,veg,False,2,peanut,114,20,4.2
+D1904,R077,Vada Pav,veg,False,3,gluten;peanut,143,25,3.1
+D1905,R077,Dabeli,veg,False,3,peanut;gluten,114,12,3.8
+D1906,R077,Chicken Kathi Roll,nonveg,False,3,gluten;egg,171,15,4.3
+D1907,R077,Vada Pav (Regular),veg,False,2,gluten;peanut,143,15,3.9
+D1908,R077,Pani Puri (Regular),veg,False,4,gluten,143,15,3.2
+D1909,R077,Vada Pav (Special),veg,False,3,gluten;peanut,143,25,3.5
+D1910,R077,Pani Puri (Large),veg,False,3,gluten,143,25,3.4
+D1911,R077,Bhel Puri (Regular),veg,False,1,peanut,143,10,3.7
+D1912,R077,Pani Puri (Special),veg,False,4,gluten,114,12,4.1
+D1913,R077,Chicken Kathi Roll (Special),nonveg,False,3,gluten;egg,143,12,3.2
+D1914,R077,Pav Bhaji (Large),veg,False,3,gluten;dairy,143,10,3.6
+D1915,R077,Chicken Kathi Roll (Combo),nonveg,False,3,gluten;egg,114,20,3.1
+D1916,R077,Dabeli (Combo),veg,False,1,peanut;gluten,143,25,3.5
+D1917,R077,Pav Bhaji (Special),veg,False,3,gluten;dairy,114,12,4.7
+D1918,R077,Bhel Puri (Combo),veg,False,2,peanut,171,30,4.1
+D1919,R077,Pav Bhaji (Large),veg,False,4,gluten;dairy,114,25,4.6
+D1920,R077,Pani Puri (Special),veg,False,3,gluten,143,12,4.6
+D1921,R077,Pav Bhaji (Regular),veg,False,4,gluten;dairy,171,12,3.8
+D1922,R077,Bhel Puri (Special),veg,False,3,peanut,114,25,4.0
+D1923,R077,Dabeli (Large),veg,False,2,peanut;gluten,143,18,4.0
+D1924,R077,Dabeli (Special),veg,False,2,peanut;gluten,143,12,4.8
+D1925,R077,Vada Pav (Special),veg,False,4,gluten;peanut,143,25,4.6
+D1926,R078,Butter Chicken,nonveg,False,3,dairy,277,18,4.6
+D1927,R078,Dal Makhani,veg,False,2,dairy,184,20,3.5
+D1928,R078,Dal Makhani,veg,False,0,dairy,184,15,4.0
+D1929,R078,Rogan Josh,nonveg,False,2,,277,12,3.3
+D1930,R078,Dal Makhani,veg,False,1,dairy,231,30,4.5
+D1931,R078,Paneer Butter Masala,veg,True,1,dairy,231,10,4.7
+D1932,R078,Kadai Paneer,veg,False,2,dairy,277,18,4.0
+D1933,R078,Aloo Paratha,veg,False,2,gluten;dairy,277,25,4.3
+D1934,R078,Chole Bhature (Combo),veg,False,3,gluten,231,10,3.0
+D1935,R078,Kadai Paneer (Regular),veg,False,3,dairy,277,12,3.6
+D1936,R078,Rogan Josh (Combo),nonveg,False,2,,184,18,3.2
+D1937,R078,Jeera Rice (Regular),veg,True,0,,184,10,4.7
+D1938,R078,Aloo Paratha (Regular),veg,False,2,gluten;dairy,277,18,4.2
+D1939,R078,Aloo Paratha (Combo),veg,False,1,gluten;dairy,231,12,4.4
+D1940,R078,Paneer Butter Masala (Special),veg,True,2,dairy,231,12,4.3
+D1941,R078,Butter Chicken (Large),nonveg,False,3,dairy,184,20,4.5
+D1942,R078,Rogan Josh (Special),nonveg,False,4,,277,25,3.6
+D1943,R078,Jeera Rice (Large),veg,True,1,,231,12,4.5
+D1944,R078,Paneer Butter Masala (Combo),veg,True,3,dairy,277,30,3.8
+D1945,R078,Rogan Josh (Regular),nonveg,False,3,,184,12,3.4
+D1946,R078,Jeera Rice (Combo),veg,True,0,,231,20,3.9
+D1947,R078,Kadai Paneer (Combo),veg,False,3,dairy,277,15,4.4
+D1948,R078,Chole Bhature (Large),veg,False,2,gluten,184,20,3.6
+D1949,R078,Paneer Butter Masala (Combo),veg,True,1,dairy,277,18,3.5
+D1950,R078,Jeera Rice (Large),veg,True,0,,231,15,3.3
+D1951,R079,Rasmalai,veg,True,0,dairy;tree_nut,186,15,4.2
+D1952,R079,Gulab Jamun,veg,False,0,dairy;gluten,186,10,3.4
+D1953,R079,Chocolate Brownie,egg,False,0,egg;gluten;dairy,186,30,4.7
+D1954,R079,Peanut Chikki,veg,True,0,peanut,186,18,3.2
+D1955,R079,Rasmalai,veg,True,0,dairy;tree_nut,148,18,4.3
+D1956,R079,Fruit Custard (Large),veg,True,1,dairy,223,12,4.6
+D1957,R079,Peanut Chikki (Combo),veg,True,0,peanut,186,25,4.2
+D1958,R079,Rasmalai (Combo),veg,True,0,dairy;tree_nut,148,12,4.6
+D1959,R079,Gulab Jamun (Regular),veg,False,0,dairy;gluten,148,15,4.3
+D1960,R079,Fruit Custard (Large),veg,True,0,dairy,223,30,4.1
+D1961,R079,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,223,25,4.3
+D1962,R079,Gulab Jamun (Regular),veg,False,0,dairy;gluten,148,20,3.4
+D1963,R079,Fruit Custard (Combo),veg,True,0,dairy,148,15,3.7
+D1964,R079,Fruit Custard (Regular),veg,True,0,dairy,148,10,3.2
+D1965,R079,Rasmalai (Combo),veg,True,0,dairy;tree_nut,186,18,3.6
+D1966,R079,Peanut Chikki (Regular),veg,True,1,peanut,148,25,3.1
+D1967,R079,Gulab Jamun (Special),veg,False,0,dairy;gluten,223,25,3.5
+D1968,R079,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,186,25,3.0
+D1969,R079,Peanut Chikki (Large),veg,True,0,peanut,223,12,3.5
+D1970,R079,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,148,20,3.4
+D1971,R079,Rasmalai (Combo),veg,True,1,dairy;tree_nut,148,10,3.0
+D1972,R079,Gulab Jamun (Regular),veg,False,0,dairy;gluten,186,20,4.2
+D1973,R079,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,223,30,4.0
+D1974,R079,Peanut Chikki (Regular),veg,True,0,peanut,148,18,4.3
+D1975,R079,Rasmalai (Large),veg,True,0,dairy;tree_nut,148,10,3.3
+D1976,R080,Veg Thali (Coastal),veg,False,3,dairy,471,15,3.5
+D1977,R080,Veg Thali (Coastal),veg,False,1,dairy,471,20,3.4
+D1978,R080,Prawn Curry,nonveg,False,4,shellfish,706,12,4.3
+D1979,R080,Fish Fry,nonveg,False,3,,471,25,3.3
+D1980,R080,Crab Masala (Combo),nonveg,False,4,shellfish,471,25,4.5
+D1981,R080,Crab Masala (Large),nonveg,False,4,shellfish,589,18,3.1
+D1982,R080,Veg Thali (Coastal) (Combo),veg,False,2,dairy,706,30,4.2
+D1983,R080,Crab Masala (Special),nonveg,False,5,shellfish,471,20,3.1
+D1984,R080,Prawn Curry (Combo),nonveg,False,4,shellfish,589,15,4.0
+D1985,R080,Fish Fry (Special),nonveg,False,3,,706,12,3.9
+D1986,R080,Prawn Curry (Special),nonveg,False,3,shellfish,589,30,4.3
+D1987,R080,Fish Fry (Combo),nonveg,False,3,,706,12,4.3
+D1988,R080,Crab Masala (Combo),nonveg,False,5,shellfish,589,18,4.8
+D1989,R080,Veg Thali (Coastal) (Regular),veg,False,2,dairy,589,15,3.3
+D1990,R080,Fish Fry (Large),nonveg,False,3,,589,12,4.1
+D1991,R080,Prawn Curry (Regular),nonveg,False,4,shellfish,706,15,4.9
+D1992,R080,Veg Thali (Coastal) (Special),veg,False,3,dairy,589,12,3.7
+D1993,R080,Veg Thali (Coastal) (Special),veg,False,3,dairy,589,18,3.5
+D1994,R080,Prawn Curry (Large),nonveg,False,4,shellfish,471,12,3.7
+D1995,R080,Fish Fry (Regular),nonveg,False,3,,589,18,4.2
+D1996,R080,Crab Masala (Large),nonveg,False,5,shellfish,589,25,3.6
+D1997,R080,Crab Masala (Combo),nonveg,False,4,shellfish,706,25,4.4
+D1998,R080,Veg Thali (Coastal) (Special),veg,False,2,dairy,589,12,4.2
+D1999,R080,Crab Masala (Combo),nonveg,False,5,shellfish,589,20,3.6
+D2000,R080,Prawn Curry (Combo),nonveg,False,5,shellfish,706,20,4.6
+D2001,R081,Chole Bhature,veg,False,2,gluten,272,18,4.8
+D2002,R081,Butter Chicken,nonveg,False,3,dairy,272,10,4.1
+D2003,R081,Dal Makhani,veg,False,2,dairy,272,20,4.8
+D2004,R081,Kadai Paneer,veg,False,3,dairy,409,20,3.5
+D2005,R081,Aloo Paratha,veg,False,3,gluten;dairy,341,30,3.7
+D2006,R081,Butter Chicken,nonveg,False,2,dairy,409,25,3.0
+D2007,R081,Kadai Paneer,veg,False,3,dairy,272,30,4.9
+D2008,R081,Jeera Rice,veg,True,0,,341,15,4.2
+D2009,R081,Aloo Paratha (Combo),veg,False,2,gluten;dairy,341,25,4.1
+D2010,R081,Paneer Butter Masala (Regular),veg,True,3,dairy,409,30,3.0
+D2011,R081,Paneer Butter Masala (Large),veg,True,2,dairy,409,25,4.3
+D2012,R081,Dal Makhani (Regular),veg,False,2,dairy,341,15,3.4
+D2013,R081,Jeera Rice (Special),veg,True,0,,272,25,3.4
+D2014,R081,Kadai Paneer (Large),veg,False,3,dairy,409,25,4.8
+D2015,R081,Aloo Paratha (Regular),veg,False,2,gluten;dairy,409,12,3.1
+D2016,R081,Rogan Josh (Large),nonveg,False,4,,272,30,3.3
+D2017,R081,Kadai Paneer (Regular),veg,False,3,dairy,409,25,3.2
+D2018,R081,Rogan Josh (Regular),nonveg,False,4,,341,12,3.5
+D2019,R081,Rogan Josh (Combo),nonveg,False,3,,341,18,3.1
+D2020,R081,Butter Chicken (Special),nonveg,False,1,dairy,409,15,3.5
+D2021,R081,Rogan Josh (Special),nonveg,False,4,,272,18,4.6
+D2022,R081,Dal Makhani (Combo),veg,False,1,dairy,341,12,3.3
+D2023,R081,Paneer Butter Masala (Large),veg,True,2,dairy,341,30,3.8
+D2024,R081,Dal Makhani (Large),veg,False,0,dairy,409,15,4.8
+D2025,R081,Butter Chicken (Regular),nonveg,False,2,dairy,272,25,4.4
+D2026,R082,Masala Dosa,veg,False,2,,286,15,3.5
+D2027,R082,Medu Vada,veg,True,2,,228,30,3.0
+D2028,R082,Idli Sambar,veg,True,2,,286,15,3.2
+D2029,R082,Masala Dosa,veg,False,3,,343,18,3.5
+D2030,R082,Masala Dosa,veg,False,3,,286,25,3.2
+D2031,R082,Mysore Masala Dosa,veg,False,3,,286,20,4.0
+D2032,R082,Medu Vada,veg,True,2,,228,25,3.2
+D2033,R082,Medu Vada (Regular),veg,True,2,,228,12,3.5
+D2034,R082,Rava Upma (Large),veg,True,1,gluten;tree_nut,228,12,3.8
+D2035,R082,Rava Upma (Large),veg,True,1,gluten;tree_nut,228,10,4.6
+D2036,R082,Chettinad Chicken (Regular),nonveg,False,3,,286,30,3.7
+D2037,R082,Rava Upma (Special),veg,True,1,gluten;tree_nut,343,18,3.6
+D2038,R082,Chettinad Chicken (Combo),nonveg,False,4,,286,30,3.7
+D2039,R082,Lemon Rice (Combo),veg,True,1,peanut,228,18,4.8
+D2040,R082,Chettinad Chicken (Combo),nonveg,False,4,,286,18,3.9
+D2041,R082,Idli Sambar (Large),veg,True,1,,228,25,4.7
+D2042,R082,Mysore Masala Dosa (Large),veg,False,3,,228,20,3.5
+D2043,R082,Chettinad Chicken (Regular),nonveg,False,5,,228,10,3.7
+D2044,R082,Lemon Rice (Combo),veg,True,0,peanut,286,15,4.5
+D2045,R082,Masala Dosa (Combo),veg,False,2,,343,12,4.4
+D2046,R082,Lemon Rice (Special),veg,True,0,peanut,343,15,4.3
+D2047,R082,Mysore Masala Dosa (Regular),veg,False,4,,286,12,4.6
+D2048,R082,Idli Sambar (Large),veg,True,1,,286,15,4.1
+D2049,R082,Medu Vada (Large),veg,True,1,,286,20,3.2
+D2050,R082,Lemon Rice (Combo),veg,True,1,peanut,228,12,3.4
+D2051,R083,Schezwan Fried Rice,veg,False,4,soy,286,25,3.9
+D2052,R083,Veg Hakka Noodles,veg,False,2,gluten;soy,343,10,4.6
+D2053,R083,Veg Manchurian,veg,False,3,gluten;soy,286,10,4.4
+D2054,R083,Veg Hakka Noodles,veg,False,2,gluten;soy,343,10,3.0
+D2055,R083,Kung Pao Chicken,nonveg,False,4,peanut;soy,286,18,4.7
+D2056,R083,Schezwan Fried Rice,veg,False,5,soy,286,12,4.3
+D2057,R083,Chilli Paneer (Special),veg,False,4,dairy;soy,228,15,3.0
+D2058,R083,Schezwan Fried Rice (Large),veg,False,4,soy,228,30,4.1
+D2059,R083,Veg Hakka Noodles (Combo),veg,False,2,gluten;soy,286,25,4.8
+D2060,R083,Veg Hakka Noodles (Combo),veg,False,3,gluten;soy,286,12,4.2
+D2061,R083,Chilli Paneer (Combo),veg,False,4,dairy;soy,343,18,4.3
+D2062,R083,Chilli Paneer (Combo),veg,False,5,dairy;soy,286,15,3.2
+D2063,R083,Chilli Paneer (Regular),veg,False,5,dairy;soy,343,25,3.8
+D2064,R083,Egg Fried Rice (Combo),egg,False,3,egg;soy,343,18,4.1
+D2065,R083,Veg Manchurian (Special),veg,False,3,gluten;soy,286,12,3.2
+D2066,R083,Kung Pao Chicken (Combo),nonveg,False,4,peanut;soy,286,18,4.0
+D2067,R083,Kung Pao Chicken (Regular),nonveg,False,4,peanut;soy,343,25,4.3
+D2068,R083,Egg Fried Rice (Regular),egg,False,2,egg;soy,286,20,4.5
+D2069,R083,Kung Pao Chicken (Large),nonveg,False,3,peanut;soy,228,10,4.1
+D2070,R083,Veg Manchurian (Regular),veg,False,3,gluten;soy,343,18,3.1
+D2071,R083,Schezwan Fried Rice (Special),veg,False,5,soy,286,10,3.6
+D2072,R083,Veg Manchurian (Combo),veg,False,2,gluten;soy,343,15,4.9
+D2073,R083,Egg Fried Rice (Combo),egg,False,3,egg;soy,228,20,3.8
+D2074,R083,Egg Fried Rice (Combo),egg,False,3,egg;soy,286,25,3.3
+D2075,R083,Schezwan Fried Rice (Regular),veg,False,5,soy,228,20,3.5
+D2076,R084,Hyderabadi Chicken Biryani,nonveg,False,3,,277,30,3.3
+D2077,R084,Egg Biryani,egg,False,3,egg,184,20,4.4
+D2078,R084,Paneer Biryani,veg,False,4,dairy;tree_nut,277,15,3.0
+D2079,R084,Veg Dum Biryani,veg,False,3,tree_nut,231,25,3.2
+D2080,R084,Hyderabadi Chicken Biryani,nonveg,False,4,,231,12,4.2
+D2081,R084,Veg Dum Biryani (Combo),veg,False,3,tree_nut,277,12,4.2
+D2082,R084,Paneer Biryani (Special),veg,False,2,dairy;tree_nut,231,12,3.7
+D2083,R084,Mutton Biryani (Regular),nonveg,False,5,,184,25,4.8
+D2084,R084,Egg Biryani (Large),egg,False,3,egg,277,10,4.2
+D2085,R084,Mutton Biryani (Large),nonveg,False,4,,277,20,3.8
+D2086,R084,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,277,30,4.1
+D2087,R084,Mutton Biryani (Regular),nonveg,False,5,,231,20,4.9
+D2088,R084,Veg Dum Biryani (Special),veg,False,4,tree_nut,184,20,3.1
+D2089,R084,Hyderabadi Chicken Biryani (Combo),nonveg,False,4,,277,10,3.5
+D2090,R084,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,231,15,3.3
+D2091,R084,Mutton Biryani (Special),nonveg,False,5,,184,18,3.6
+D2092,R084,Egg Biryani (Special),egg,False,2,egg,277,25,4.3
+D2093,R084,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,231,30,3.1
+D2094,R084,Egg Biryani (Combo),egg,False,2,egg,277,30,3.3
+D2095,R084,Veg Dum Biryani (Regular),veg,False,4,tree_nut,231,20,4.7
+D2096,R084,Hyderabadi Chicken Biryani (Combo),nonveg,False,3,,184,15,3.4
+D2097,R084,Egg Biryani (Regular),egg,False,3,egg,231,25,3.5
+D2098,R084,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,277,15,4.6
+D2099,R084,Veg Dum Biryani (Regular),veg,False,2,tree_nut,277,10,3.4
+D2100,R084,Hyderabadi Chicken Biryani (Large),nonveg,False,4,,277,25,4.1
+D2101,R085,Masala Dosa,veg,False,2,,272,15,4.6
+D2102,R085,Idli Sambar,veg,True,0,,409,12,4.7
+D2103,R085,Lemon Rice,veg,True,0,peanut,272,18,3.8
+D2104,R085,Medu Vada,veg,True,1,,409,25,3.4
+D2105,R085,Lemon Rice,veg,True,2,peanut,409,15,3.0
+D2106,R085,Medu Vada,veg,True,1,,341,15,4.9
+D2107,R085,Rava Upma,veg,True,1,gluten;tree_nut,272,12,3.8
+D2108,R085,Rava Upma (Regular),veg,True,2,gluten;tree_nut,272,25,3.8
+D2109,R085,Medu Vada (Combo),veg,True,1,,272,25,4.4
+D2110,R085,Mysore Masala Dosa (Special),veg,False,4,,341,10,3.2
+D2111,R085,Mysore Masala Dosa (Regular),veg,False,4,,409,30,3.7
+D2112,R085,Idli Sambar (Regular),veg,True,2,,409,15,4.2
+D2113,R085,Masala Dosa (Regular),veg,False,2,,409,12,3.7
+D2114,R085,Mysore Masala Dosa (Regular),veg,False,4,,272,12,4.7
+D2115,R085,Rava Upma (Combo),veg,True,1,gluten;tree_nut,409,10,3.6
+D2116,R085,Lemon Rice (Large),veg,True,0,peanut,409,25,3.8
+D2117,R085,Rava Upma (Combo),veg,True,1,gluten;tree_nut,272,20,3.5
+D2118,R085,Masala Dosa (Large),veg,False,2,,272,12,4.8
+D2119,R085,Idli Sambar (Combo),veg,True,1,,341,20,3.3
+D2120,R085,Mysore Masala Dosa (Regular),veg,False,4,,341,20,4.5
+D2121,R085,Chettinad Chicken (Combo),nonveg,False,4,,409,12,3.4
+D2122,R085,Masala Dosa (Regular),veg,False,3,,341,25,4.6
+D2123,R085,Chettinad Chicken (Special),nonveg,False,5,,341,25,3.6
+D2124,R085,Medu Vada (Special),veg,True,2,,272,15,3.8
+D2125,R085,Idli Sambar (Combo),veg,True,1,,272,12,3.4
+D2126,R086,Quinoa Salad,veg,True,0,tree_nut,322,30,4.3
+D2127,R086,Sprouts Chaat,veg,True,2,,322,12,3.6
+D2128,R086,Grilled Chicken Bowl,nonveg,False,1,,322,18,4.1
+D2129,R086,Quinoa Salad,veg,True,0,tree_nut,483,15,3.6
+D2130,R086,Grilled Chicken Bowl,nonveg,False,1,,403,15,4.3
+D2131,R086,Sprouts Chaat (Combo),veg,True,3,,322,20,4.1
+D2132,R086,Millet Khichdi (Combo),veg,True,1,,483,30,4.2
+D2133,R086,Quinoa Salad (Large),veg,True,0,tree_nut,483,20,4.7
+D2134,R086,Sprouts Chaat (Special),veg,True,2,,483,20,4.9
+D2135,R086,Grilled Chicken Bowl (Special),nonveg,False,1,,322,18,3.4
+D2136,R086,Grilled Chicken Bowl (Combo),nonveg,False,2,,403,25,3.1
+D2137,R086,Sprouts Chaat (Combo),veg,True,1,,403,15,4.8
+D2138,R086,Paneer Tikka Salad (Regular),veg,False,3,dairy,483,12,3.8
+D2139,R086,Quinoa Salad (Combo),veg,True,0,tree_nut,483,30,3.3
+D2140,R086,Millet Khichdi (Special),veg,True,2,,322,30,4.6
+D2141,R086,Paneer Tikka Salad (Combo),veg,False,3,dairy,403,10,3.9
+D2142,R086,Paneer Tikka Salad (Large),veg,False,1,dairy,403,15,4.1
+D2143,R086,Millet Khichdi (Regular),veg,True,2,,322,20,4.5
+D2144,R086,Millet Khichdi (Regular),veg,True,2,,322,20,4.1
+D2145,R086,Paneer Tikka Salad (Large),veg,False,2,dairy,322,20,4.8
+D2146,R086,Quinoa Salad (Regular),veg,True,1,tree_nut,403,18,3.6
+D2147,R086,Sprouts Chaat (Regular),veg,True,1,,483,15,4.1
+D2148,R086,Grilled Chicken Bowl (Large),nonveg,False,1,,403,18,3.9
+D2149,R086,Quinoa Salad (Special),veg,True,0,tree_nut,403,25,4.6
+D2150,R086,Grilled Chicken Bowl (Combo),nonveg,False,1,,403,12,3.7
+D2151,R087,Rasmalai,veg,True,0,dairy;tree_nut,126,10,3.7
+D2152,R087,Chocolate Brownie,egg,False,0,egg;gluten;dairy,126,20,3.1
+D2153,R087,Gulab Jamun,veg,False,0,dairy;gluten,151,18,4.8
+D2154,R087,Rasmalai,veg,True,0,dairy;tree_nut,100,18,3.8
+D2155,R087,Peanut Chikki,veg,True,0,peanut,151,12,4.8
+D2156,R087,Fruit Custard (Special),veg,True,1,dairy,151,30,3.9
+D2157,R087,Fruit Custard (Large),veg,True,0,dairy,151,12,4.3
+D2158,R087,Gulab Jamun (Large),veg,False,0,dairy;gluten,100,20,3.7
+D2159,R087,Gulab Jamun (Regular),veg,False,0,dairy;gluten,151,18,4.9
+D2160,R087,Peanut Chikki (Large),veg,True,0,peanut,126,30,3.7
+D2161,R087,Peanut Chikki (Special),veg,True,1,peanut,100,12,3.9
+D2162,R087,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,100,20,4.6
+D2163,R087,Gulab Jamun (Special),veg,False,0,dairy;gluten,100,15,4.0
+D2164,R087,Rasmalai (Special),veg,True,0,dairy;tree_nut,100,20,3.7
+D2165,R087,Peanut Chikki (Special),veg,True,0,peanut,100,20,4.1
+D2166,R087,Chocolate Brownie (Combo),egg,False,1,egg;gluten;dairy,126,10,3.7
+D2167,R087,Rasmalai (Large),veg,True,0,dairy;tree_nut,100,15,4.3
+D2168,R087,Fruit Custard (Special),veg,True,0,dairy,126,18,3.9
+D2169,R087,Fruit Custard (Large),veg,True,0,dairy,126,12,3.3
+D2170,R087,Chocolate Brownie (Large),egg,False,1,egg;gluten;dairy,100,30,4.4
+D2171,R087,Rasmalai (Special),veg,True,0,dairy;tree_nut,151,30,3.5
+D2172,R087,Chocolate Brownie (Combo),egg,False,1,egg;gluten;dairy,100,15,3.6
+D2173,R087,Gulab Jamun (Large),veg,False,0,dairy;gluten,100,18,4.3
+D2174,R087,Rasmalai (Special),veg,True,1,dairy;tree_nut,151,10,3.8
+D2175,R087,Peanut Chikki (Special),veg,True,0,peanut,126,18,4.0
+D2176,R088,Crab Masala,nonveg,False,3,shellfish,478,18,4.1
+D2177,R088,Prawn Curry,nonveg,False,4,shellfish,319,18,4.6
+D2178,R088,Fish Fry,nonveg,False,3,,319,20,4.4
+D2179,R088,Fish Fry,nonveg,False,3,,399,15,3.0
+D2180,R088,Fish Fry (Combo),nonveg,False,4,,319,20,3.4
+D2181,R088,Veg Thali (Coastal) (Special),veg,False,1,dairy,478,15,3.9
+D2182,R088,Crab Masala (Large),nonveg,False,5,shellfish,399,10,4.2
+D2183,R088,Crab Masala (Regular),nonveg,False,4,shellfish,319,12,4.0
+D2184,R088,Veg Thali (Coastal) (Large),veg,False,3,dairy,478,30,3.7
+D2185,R088,Veg Thali (Coastal) (Special),veg,False,2,dairy,399,20,3.8
+D2186,R088,Prawn Curry (Large),nonveg,False,4,shellfish,399,12,3.4
+D2187,R088,Fish Fry (Combo),nonveg,False,2,,319,18,4.8
+D2188,R088,Prawn Curry (Special),nonveg,False,4,shellfish,319,12,4.0
+D2189,R088,Veg Thali (Coastal) (Combo),veg,False,2,dairy,319,30,4.1
+D2190,R088,Crab Masala (Special),nonveg,False,3,shellfish,319,20,4.6
+D2191,R088,Prawn Curry (Special),nonveg,False,4,shellfish,319,15,4.0
+D2192,R088,Crab Masala (Special),nonveg,False,3,shellfish,319,25,3.7
+D2193,R088,Prawn Curry (Large),nonveg,False,5,shellfish,319,10,4.2
+D2194,R088,Fish Fry (Regular),nonveg,False,2,,478,25,3.4
+D2195,R088,Fish Fry (Regular),nonveg,False,3,,478,18,3.4
+D2196,R088,Fish Fry (Regular),nonveg,False,2,,399,30,4.8
+D2197,R088,Veg Thali (Coastal) (Special),veg,False,3,dairy,478,18,3.1
+D2198,R088,Crab Masala (Special),nonveg,False,5,shellfish,399,10,4.7
+D2199,R088,Crab Masala (Special),nonveg,False,4,shellfish,478,18,4.8
+D2200,R088,Veg Thali (Coastal) (Regular),veg,False,1,dairy,478,20,4.4
+D2201,R089,Rogan Josh,nonveg,False,3,,341,30,3.8
+D2202,R089,Dal Makhani,veg,False,2,dairy,272,10,4.3
+D2203,R089,Dal Makhani,veg,False,0,dairy,409,10,4.2
+D2204,R089,Aloo Paratha,veg,False,2,gluten;dairy,409,20,3.5
+D2205,R089,Jeera Rice,veg,True,1,,341,25,4.9
+D2206,R089,Kadai Paneer,veg,False,3,dairy,409,12,4.3
+D2207,R089,Dal Makhani,veg,False,1,dairy,409,10,3.4
+D2208,R089,Jeera Rice,veg,True,0,,272,10,4.6
+D2209,R089,Chole Bhature (Combo),veg,False,4,gluten,341,20,4.7
+D2210,R089,Chole Bhature (Combo),veg,False,4,gluten,272,10,3.3
+D2211,R089,Butter Chicken (Combo),nonveg,False,3,dairy,272,30,3.2
+D2212,R089,Aloo Paratha (Special),veg,False,2,gluten;dairy,409,15,3.5
+D2213,R089,Kadai Paneer (Regular),veg,False,3,dairy,272,12,3.7
+D2214,R089,Kadai Paneer (Regular),veg,False,4,dairy,341,25,4.0
+D2215,R089,Rogan Josh (Special),nonveg,False,3,,341,12,4.6
+D2216,R089,Aloo Paratha (Large),veg,False,2,gluten;dairy,272,20,4.1
+D2217,R089,Butter Chicken (Special),nonveg,False,1,dairy,341,30,4.1
+D2218,R089,Paneer Butter Masala (Regular),veg,True,3,dairy,272,10,3.4
+D2219,R089,Chole Bhature (Combo),veg,False,4,gluten,409,10,4.3
+D2220,R089,Paneer Butter Masala (Regular),veg,True,2,dairy,341,12,4.4
+D2221,R089,Kadai Paneer (Combo),veg,False,3,dairy,341,10,3.4
+D2222,R089,Rogan Josh (Regular),nonveg,False,4,,272,20,4.2
+D2223,R089,Butter Chicken (Regular),nonveg,False,2,dairy,272,18,3.7
+D2224,R089,Jeera Rice (Combo),veg,True,1,,409,18,3.7
+D2225,R089,Paneer Butter Masala (Large),veg,True,1,dairy,409,20,3.1
+D2226,R090,Masala Dosa,veg,False,1,,409,15,4.8
+D2227,R090,Idli Sambar,veg,True,0,,272,10,4.6
+D2228,R090,Masala Dosa,veg,False,2,,272,30,3.9
+D2229,R090,Chettinad Chicken,nonveg,False,3,,272,25,3.7
+D2230,R090,Lemon Rice,veg,True,1,peanut,341,12,3.4
+D2231,R090,Mysore Masala Dosa,veg,False,5,,272,25,3.4
+D2232,R090,Medu Vada,veg,True,1,,341,30,4.5
+D2233,R090,Mysore Masala Dosa (Special),veg,False,3,,272,15,3.3
+D2234,R090,Lemon Rice (Combo),veg,True,2,peanut,272,15,4.8
+D2235,R090,Lemon Rice (Regular),veg,True,2,peanut,409,15,3.7
+D2236,R090,Chettinad Chicken (Special),nonveg,False,4,,272,18,4.2
+D2237,R090,Rava Upma (Special),veg,True,1,gluten;tree_nut,272,30,4.1
+D2238,R090,Medu Vada (Special),veg,True,2,,341,12,4.9
+D2239,R090,Lemon Rice (Large),veg,True,1,peanut,272,12,3.2
+D2240,R090,Chettinad Chicken (Special),nonveg,False,4,,341,10,3.5
+D2241,R090,Mysore Masala Dosa (Regular),veg,False,4,,409,18,3.8
+D2242,R090,Masala Dosa (Large),veg,False,1,,409,10,3.7
+D2243,R090,Rava Upma (Large),veg,True,0,gluten;tree_nut,409,25,4.0
+D2244,R090,Rava Upma (Regular),veg,True,1,gluten;tree_nut,409,30,4.5
+D2245,R090,Chettinad Chicken (Combo),nonveg,False,4,,272,30,4.0
+D2246,R090,Rava Upma (Large),veg,True,2,gluten;tree_nut,409,18,4.3
+D2247,R090,Mysore Masala Dosa (Special),veg,False,4,,272,30,3.8
+D2248,R090,Masala Dosa (Combo),veg,False,3,,409,25,3.5
+D2249,R090,Idli Sambar (Special),veg,True,1,,272,15,3.9
+D2250,R090,Medu Vada (Regular),veg,True,2,,409,18,3.2
+D2251,R091,Kung Pao Chicken,nonveg,False,3,peanut;soy,228,30,3.6
+D2252,R091,Kung Pao Chicken,nonveg,False,5,peanut;soy,343,20,4.2
+D2253,R091,Chilli Paneer,veg,False,4,dairy;soy,343,18,3.4
+D2254,R091,Chilli Paneer,veg,False,3,dairy;soy,228,10,4.7
+D2255,R091,Schezwan Fried Rice,veg,False,5,soy,228,18,4.8
+D2256,R091,Schezwan Fried Rice,veg,False,5,soy,286,15,3.6
+D2257,R091,Veg Manchurian (Regular),veg,False,3,gluten;soy,286,25,3.9
+D2258,R091,Veg Hakka Noodles (Large),veg,False,3,gluten;soy,228,10,3.5
+D2259,R091,Veg Hakka Noodles (Combo),veg,False,3,gluten;soy,286,18,3.6
+D2260,R091,Schezwan Fried Rice (Large),veg,False,5,soy,228,15,4.1
+D2261,R091,Kung Pao Chicken (Combo),nonveg,False,4,peanut;soy,286,25,3.7
+D2262,R091,Egg Fried Rice (Large),egg,False,1,egg;soy,228,10,4.8
+D2263,R091,Egg Fried Rice (Combo),egg,False,3,egg;soy,343,30,3.1
+D2264,R091,Egg Fried Rice (Regular),egg,False,3,egg;soy,343,12,3.5
+D2265,R091,Veg Manchurian (Large),veg,False,4,gluten;soy,286,15,4.5
+D2266,R091,Veg Hakka Noodles (Combo),veg,False,2,gluten;soy,343,12,4.3
+D2267,R091,Schezwan Fried Rice (Large),veg,False,5,soy,343,18,3.2
+D2268,R091,Veg Manchurian (Large),veg,False,3,gluten;soy,286,20,4.5
+D2269,R091,Chilli Paneer (Special),veg,False,3,dairy;soy,228,15,3.9
+D2270,R091,Kung Pao Chicken (Large),nonveg,False,4,peanut;soy,228,20,3.5
+D2271,R091,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,228,18,3.7
+D2272,R091,Veg Manchurian (Regular),veg,False,2,gluten;soy,343,15,3.3
+D2273,R091,Egg Fried Rice (Combo),egg,False,1,egg;soy,228,20,3.5
+D2274,R091,Chilli Paneer (Combo),veg,False,4,dairy;soy,343,18,4.2
+D2275,R091,Kung Pao Chicken (Large),nonveg,False,4,peanut;soy,228,15,3.0
+D2276,R092,Egg Fried Rice,egg,False,2,egg;soy,286,25,4.6
+D2277,R092,Veg Hakka Noodles,veg,False,2,gluten;soy,228,25,4.5
+D2278,R092,Veg Hakka Noodles,veg,False,2,gluten;soy,228,20,4.7
+D2279,R092,Chilli Paneer,veg,False,5,dairy;soy,228,12,4.7
+D2280,R092,Chilli Paneer,veg,False,5,dairy;soy,286,25,4.1
+D2281,R092,Veg Manchurian,veg,False,2,gluten;soy,228,12,4.7
+D2282,R092,Schezwan Fried Rice (Large),veg,False,4,soy,343,18,3.4
+D2283,R092,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,286,15,4.1
+D2284,R092,Egg Fried Rice (Combo),egg,False,3,egg;soy,228,30,4.1
+D2285,R092,Kung Pao Chicken (Large),nonveg,False,5,peanut;soy,228,15,3.3
+D2286,R092,Egg Fried Rice (Combo),egg,False,3,egg;soy,228,30,4.1
+D2287,R092,Veg Manchurian (Regular),veg,False,3,gluten;soy,228,25,4.9
+D2288,R092,Kung Pao Chicken (Combo),nonveg,False,4,peanut;soy,286,10,4.4
+D2289,R092,Schezwan Fried Rice (Regular),veg,False,5,soy,286,30,4.7
+D2290,R092,Schezwan Fried Rice (Special),veg,False,5,soy,286,30,4.5
+D2291,R092,Veg Manchurian (Combo),veg,False,2,gluten;soy,286,20,4.5
+D2292,R092,Kung Pao Chicken (Large),nonveg,False,4,peanut;soy,286,25,3.9
+D2293,R092,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,228,18,4.1
+D2294,R092,Veg Manchurian (Large),veg,False,3,gluten;soy,343,20,3.2
+D2295,R092,Chilli Paneer (Regular),veg,False,5,dairy;soy,286,15,4.4
+D2296,R092,Schezwan Fried Rice (Combo),veg,False,5,soy,286,18,3.5
+D2297,R092,Chilli Paneer (Special),veg,False,3,dairy;soy,228,12,3.4
+D2298,R092,Kung Pao Chicken (Regular),nonveg,False,5,peanut;soy,343,20,4.4
+D2299,R092,Egg Fried Rice (Large),egg,False,2,egg;soy,343,12,3.3
+D2300,R092,Egg Fried Rice (Large),egg,False,2,egg;soy,228,15,3.3
+D2301,R093,Pav Bhaji,veg,False,2,gluten;dairy,115,18,3.8
+D2302,R093,Chicken Kathi Roll,nonveg,False,2,gluten;egg,138,25,3.4
+D2303,R093,Vada Pav,veg,False,2,gluten;peanut,92,18,3.1
+D2304,R093,Dabeli,veg,False,1,peanut;gluten,92,12,3.2
+D2305,R093,Chicken Kathi Roll,nonveg,False,3,gluten;egg,92,12,4.2
+D2306,R093,Vada Pav,veg,False,4,gluten;peanut,92,20,3.5
+D2307,R093,Pani Puri (Special),veg,False,2,gluten,92,18,4.8
+D2308,R093,Pav Bhaji (Regular),veg,False,2,gluten;dairy,138,15,3.3
+D2309,R093,Dabeli (Combo),veg,False,3,peanut;gluten,138,20,3.0
+D2310,R093,Pani Puri (Special),veg,False,4,gluten,92,30,4.2
+D2311,R093,Pani Puri (Special),veg,False,4,gluten,115,20,4.2
+D2312,R093,Bhel Puri (Regular),veg,False,1,peanut,115,15,3.5
+D2313,R093,Chicken Kathi Roll (Regular),nonveg,False,3,gluten;egg,115,12,4.1
+D2314,R093,Chicken Kathi Roll (Combo),nonveg,False,3,gluten;egg,115,12,4.8
+D2315,R093,Bhel Puri (Regular),veg,False,3,peanut,92,30,3.6
+D2316,R093,Vada Pav (Special),veg,False,2,gluten;peanut,92,12,3.2
+D2317,R093,Dabeli (Combo),veg,False,1,peanut;gluten,115,10,3.7
+D2318,R093,Pav Bhaji (Regular),veg,False,2,gluten;dairy,92,10,3.5
+D2319,R093,Pani Puri (Combo),veg,False,4,gluten,92,18,3.9
+D2320,R093,Bhel Puri (Large),veg,False,2,peanut,138,15,4.7
+D2321,R093,Dabeli (Special),veg,False,1,peanut;gluten,138,12,3.5
+D2322,R093,Bhel Puri (Combo),veg,False,2,peanut,115,12,4.2
+D2323,R093,Vada Pav (Combo),veg,False,2,gluten;peanut,92,15,4.5
+D2324,R093,Pav Bhaji (Regular),veg,False,3,gluten;dairy,92,20,4.1
+D2325,R093,Pav Bhaji (Combo),veg,False,3,gluten;dairy,92,25,4.3
+D2326,R094,Sprouts Chaat,veg,True,2,,483,15,3.8
+D2327,R094,Millet Khichdi,veg,True,0,,403,30,3.4
+D2328,R094,Millet Khichdi,veg,True,1,,322,18,3.3
+D2329,R094,Millet Khichdi,veg,True,1,,322,15,4.9
+D2330,R094,Grilled Chicken Bowl,nonveg,False,1,,322,25,3.3
+D2331,R094,Paneer Tikka Salad (Special),veg,False,2,dairy,322,25,4.3
+D2332,R094,Grilled Chicken Bowl (Combo),nonveg,False,1,,322,20,4.4
+D2333,R094,Quinoa Salad (Combo),veg,True,0,tree_nut,322,20,4.1
+D2334,R094,Paneer Tikka Salad (Large),veg,False,3,dairy,322,30,4.7
+D2335,R094,Sprouts Chaat (Special),veg,True,2,,403,30,3.5
+D2336,R094,Paneer Tikka Salad (Regular),veg,False,2,dairy,483,12,3.5
+D2337,R094,Grilled Chicken Bowl (Combo),nonveg,False,0,,483,15,3.7
+D2338,R094,Grilled Chicken Bowl (Combo),nonveg,False,2,,403,12,3.8
+D2339,R094,Paneer Tikka Salad (Special),veg,False,2,dairy,483,30,3.2
+D2340,R094,Millet Khichdi (Large),veg,True,1,,322,10,3.9
+D2341,R094,Sprouts Chaat (Special),veg,True,2,,483,25,3.1
+D2342,R094,Quinoa Salad (Special),veg,True,0,tree_nut,403,18,4.6
+D2343,R094,Quinoa Salad (Regular),veg,True,0,tree_nut,483,18,3.4
+D2344,R094,Sprouts Chaat (Combo),veg,True,3,,483,18,3.2
+D2345,R094,Quinoa Salad (Regular),veg,True,0,tree_nut,322,18,3.5
+D2346,R094,Sprouts Chaat (Combo),veg,True,2,,403,30,4.2
+D2347,R094,Millet Khichdi (Large),veg,True,1,,403,15,4.3
+D2348,R094,Millet Khichdi (Combo),veg,True,2,,483,25,3.5
+D2349,R094,Millet Khichdi (Large),veg,True,1,,483,15,3.1
+D2350,R094,Grilled Chicken Bowl (Special),nonveg,False,1,,403,12,4.3
+D2351,R095,Gulab Jamun,veg,False,0,dairy;gluten,124,15,4.5
+D2352,R095,Fruit Custard,veg,True,1,dairy,187,10,4.2
+D2353,R095,Chocolate Brownie,egg,False,1,egg;gluten;dairy,187,20,4.8
+D2354,R095,Fruit Custard,veg,True,0,dairy,156,18,4.8
+D2355,R095,Gulab Jamun,veg,False,1,dairy;gluten,187,10,3.9
+D2356,R095,Fruit Custard (Regular),veg,True,1,dairy,124,10,4.0
+D2357,R095,Peanut Chikki (Special),veg,True,0,peanut,156,30,4.8
+D2358,R095,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,156,30,4.4
+D2359,R095,Fruit Custard (Combo),veg,True,0,dairy,124,20,3.6
+D2360,R095,Rasmalai (Combo),veg,True,1,dairy;tree_nut,187,18,3.4
+D2361,R095,Chocolate Brownie (Large),egg,False,1,egg;gluten;dairy,156,15,4.7
+D2362,R095,Rasmalai (Combo),veg,True,0,dairy;tree_nut,187,18,4.4
+D2363,R095,Peanut Chikki (Combo),veg,True,0,peanut,156,18,4.6
+D2364,R095,Peanut Chikki (Regular),veg,True,0,peanut,124,15,4.7
+D2365,R095,Peanut Chikki (Regular),veg,True,0,peanut,156,12,3.1
+D2366,R095,Rasmalai (Regular),veg,True,0,dairy;tree_nut,124,30,3.0
+D2367,R095,Chocolate Brownie (Combo),egg,False,1,egg;gluten;dairy,124,30,3.6
+D2368,R095,Rasmalai (Regular),veg,True,0,dairy;tree_nut,156,25,4.4
+D2369,R095,Gulab Jamun (Large),veg,False,0,dairy;gluten,156,12,4.8
+D2370,R095,Gulab Jamun (Special),veg,False,1,dairy;gluten,124,25,4.7
+D2371,R095,Gulab Jamun (Special),veg,False,0,dairy;gluten,124,18,3.7
+D2372,R095,Fruit Custard (Special),veg,True,0,dairy,187,20,4.0
+D2373,R095,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,156,18,4.5
+D2374,R095,Fruit Custard (Regular),veg,True,0,dairy,187,25,4.6
+D2375,R095,Gulab Jamun (Large),veg,False,0,dairy;gluten,156,18,3.8
+D2376,R096,Crab Masala,nonveg,False,4,shellfish,395,10,4.1
+D2377,R096,Crab Masala,nonveg,False,3,shellfish,494,30,3.2
+D2378,R096,Veg Thali (Coastal),veg,False,2,dairy,494,18,4.3
+D2379,R096,Crab Masala,nonveg,False,4,shellfish,494,20,4.0
+D2380,R096,Prawn Curry (Regular),nonveg,False,5,shellfish,395,25,4.6
+D2381,R096,Veg Thali (Coastal) (Combo),veg,False,2,dairy,494,30,3.7
+D2382,R096,Veg Thali (Coastal) (Large),veg,False,2,dairy,395,10,4.6
+D2383,R096,Fish Fry (Large),nonveg,False,2,,494,20,3.5
+D2384,R096,Crab Masala (Combo),nonveg,False,3,shellfish,592,10,3.6
+D2385,R096,Prawn Curry (Special),nonveg,False,3,shellfish,592,10,3.8
+D2386,R096,Fish Fry (Regular),nonveg,False,3,,395,30,3.6
+D2387,R096,Fish Fry (Special),nonveg,False,3,,592,20,3.5
+D2388,R096,Prawn Curry (Special),nonveg,False,5,shellfish,494,30,4.3
+D2389,R096,Prawn Curry (Large),nonveg,False,3,shellfish,395,30,3.7
+D2390,R096,Veg Thali (Coastal) (Large),veg,False,1,dairy,395,25,4.8
+D2391,R096,Fish Fry (Regular),nonveg,False,2,,592,12,3.4
+D2392,R096,Crab Masala (Large),nonveg,False,5,shellfish,395,25,4.3
+D2393,R096,Crab Masala (Regular),nonveg,False,5,shellfish,395,10,4.1
+D2394,R096,Veg Thali (Coastal) (Large),veg,False,2,dairy,395,15,3.3
+D2395,R096,Crab Masala (Large),nonveg,False,4,shellfish,494,18,4.0
+D2396,R096,Prawn Curry (Combo),nonveg,False,4,shellfish,592,10,4.1
+D2397,R096,Veg Thali (Coastal) (Regular),veg,False,2,dairy,592,18,4.7
+D2398,R096,Veg Thali (Coastal) (Large),veg,False,2,dairy,592,25,4.7
+D2399,R096,Fish Fry (Large),nonveg,False,2,,395,12,3.6
+D2400,R096,Crab Masala (Large),nonveg,False,4,shellfish,592,12,4.5
+D2401,R097,Chole Bhature,veg,False,3,gluten,228,25,4.4
+D2402,R097,Aloo Paratha,veg,False,2,gluten;dairy,343,15,4.4
+D2403,R097,Paneer Butter Masala,veg,True,2,dairy,286,25,3.7
+D2404,R097,Kadai Paneer,veg,False,3,dairy,228,20,3.9
+D2405,R097,Chole Bhature,veg,False,3,gluten,286,25,3.6
+D2406,R097,Aloo Paratha,veg,False,2,gluten;dairy,286,25,4.4
+D2407,R097,Kadai Paneer,veg,False,3,dairy,343,20,3.2
+D2408,R097,Chole Bhature,veg,False,2,gluten,228,30,4.0
+D2409,R097,Dal Makhani (Regular),veg,False,1,dairy,228,18,3.1
+D2410,R097,Aloo Paratha (Combo),veg,False,2,gluten;dairy,228,25,4.5
+D2411,R097,Butter Chicken (Combo),nonveg,False,1,dairy,343,20,3.5
+D2412,R097,Dal Makhani (Special),veg,False,2,dairy,286,15,3.2
+D2413,R097,Dal Makhani (Regular),veg,False,1,dairy,343,15,3.2
+D2414,R097,Dal Makhani (Regular),veg,False,2,dairy,286,30,3.7
+D2415,R097,Jeera Rice (Special),veg,True,1,,286,15,3.3
+D2416,R097,Jeera Rice (Combo),veg,True,0,,286,12,3.3
+D2417,R097,Aloo Paratha (Large),veg,False,1,gluten;dairy,228,20,4.2
+D2418,R097,Paneer Butter Masala (Combo),veg,True,2,dairy,343,18,3.7
+D2419,R097,Rogan Josh (Combo),nonveg,False,4,,228,18,3.3
+D2420,R097,Butter Chicken (Combo),nonveg,False,1,dairy,228,12,3.1
+D2421,R097,Chole Bhature (Special),veg,False,4,gluten,286,10,4.1
+D2422,R097,Butter Chicken (Special),nonveg,False,2,dairy,286,15,4.7
+D2423,R097,Paneer Butter Masala (Large),veg,True,2,dairy,286,15,4.2
+D2424,R097,Butter Chicken (Large),nonveg,False,2,dairy,286,18,4.5
+D2425,R097,Paneer Butter Masala (Regular),veg,True,3,dairy,228,18,3.7
+D2426,R098,Mysore Masala Dosa,veg,False,4,,231,20,3.4
+D2427,R098,Mysore Masala Dosa,veg,False,3,,231,20,4.4
+D2428,R098,Lemon Rice,veg,True,0,peanut,231,25,3.2
+D2429,R098,Idli Sambar,veg,True,1,,184,30,4.0
+D2430,R098,Lemon Rice,veg,True,1,peanut,231,25,3.3
+D2431,R098,Lemon Rice,veg,True,1,peanut,231,30,3.5
+D2432,R098,Mysore Masala Dosa,veg,False,3,,277,15,3.0
+D2433,R098,Masala Dosa (Large),veg,False,2,,184,18,3.3
+D2434,R098,Idli Sambar (Combo),veg,True,0,,231,10,4.6
+D2435,R098,Lemon Rice (Large),veg,True,1,peanut,277,10,3.8
+D2436,R098,Idli Sambar (Special),veg,True,2,,231,18,4.5
+D2437,R098,Chettinad Chicken (Large),nonveg,False,3,,184,20,3.7
+D2438,R098,Medu Vada (Combo),veg,True,2,,277,25,3.1
+D2439,R098,Medu Vada (Special),veg,True,1,,184,10,4.0
+D2440,R098,Rava Upma (Special),veg,True,2,gluten;tree_nut,277,25,3.7
+D2441,R098,Rava Upma (Special),veg,True,1,gluten;tree_nut,184,10,3.2
+D2442,R098,Chettinad Chicken (Special),nonveg,False,3,,277,30,4.1
+D2443,R098,Masala Dosa (Special),veg,False,2,,277,25,4.1
+D2444,R098,Masala Dosa (Large),veg,False,1,,231,25,4.8
+D2445,R098,Mysore Masala Dosa (Large),veg,False,4,,231,12,3.5
+D2446,R098,Masala Dosa (Special),veg,False,3,,184,15,3.7
+D2447,R098,Rava Upma (Large),veg,True,1,gluten;tree_nut,231,10,4.2
+D2448,R098,Medu Vada (Regular),veg,True,0,,184,15,3.0
+D2449,R098,Idli Sambar (Large),veg,True,0,,184,30,4.8
+D2450,R098,Chettinad Chicken (Large),nonveg,False,3,,184,30,3.0
+D2451,R099,Prawn Curry,nonveg,False,3,shellfish,589,12,4.8
+D2452,R099,Crab Masala,nonveg,False,4,shellfish,589,15,3.2
+D2453,R099,Crab Masala,nonveg,False,3,shellfish,471,15,4.7
+D2454,R099,Veg Thali (Coastal),veg,False,2,dairy,589,10,3.3
+D2455,R099,Prawn Curry (Large),nonveg,False,5,shellfish,589,10,4.4
+D2456,R099,Crab Masala (Combo),nonveg,False,5,shellfish,706,25,3.3
+D2457,R099,Prawn Curry (Special),nonveg,False,4,shellfish,471,15,3.6
+D2458,R099,Fish Fry (Large),nonveg,False,4,,471,18,4.2
+D2459,R099,Fish Fry (Regular),nonveg,False,2,,471,12,4.7
+D2460,R099,Veg Thali (Coastal) (Special),veg,False,1,dairy,706,10,3.9
+D2461,R099,Veg Thali (Coastal) (Combo),veg,False,2,dairy,471,18,4.7
+D2462,R099,Fish Fry (Regular),nonveg,False,3,,471,12,4.4
+D2463,R099,Crab Masala (Regular),nonveg,False,4,shellfish,471,15,3.9
+D2464,R099,Fish Fry (Large),nonveg,False,3,,589,15,4.3
+D2465,R099,Veg Thali (Coastal) (Combo),veg,False,2,dairy,471,25,3.4
+D2466,R099,Prawn Curry (Large),nonveg,False,5,shellfish,706,25,4.7
+D2467,R099,Prawn Curry (Regular),nonveg,False,4,shellfish,706,18,4.5
+D2468,R099,Crab Masala (Regular),nonveg,False,4,shellfish,471,18,3.5
+D2469,R099,Crab Masala (Regular),nonveg,False,4,shellfish,706,18,3.9
+D2470,R099,Veg Thali (Coastal) (Regular),veg,False,2,dairy,706,15,3.3
+D2471,R099,Prawn Curry (Combo),nonveg,False,4,shellfish,471,20,3.7
+D2472,R099,Crab Masala (Combo),nonveg,False,4,shellfish,706,12,4.8
+D2473,R099,Prawn Curry (Special),nonveg,False,5,shellfish,706,15,3.3
+D2474,R099,Fish Fry (Regular),nonveg,False,4,,706,30,3.7
+D2475,R099,Fish Fry (Regular),nonveg,False,3,,471,25,3.9
+D2476,R100,Egg Biryani,egg,False,3,egg,228,25,4.5
+D2477,R100,Veg Dum Biryani,veg,False,3,tree_nut,343,15,3.5
+D2478,R100,Veg Dum Biryani,veg,False,2,tree_nut,343,25,3.9
+D2479,R100,Paneer Biryani,veg,False,2,dairy;tree_nut,343,25,4.8
+D2480,R100,Mutton Biryani,nonveg,False,3,,228,12,3.9
+D2481,R100,Hyderabadi Chicken Biryani (Special),nonveg,False,4,,228,12,3.2
+D2482,R100,Mutton Biryani (Special),nonveg,False,3,,286,10,3.5
+D2483,R100,Veg Dum Biryani (Regular),veg,False,2,tree_nut,228,18,3.7
+D2484,R100,Veg Dum Biryani (Large),veg,False,3,tree_nut,228,10,4.3
+D2485,R100,Mutton Biryani (Special),nonveg,False,4,,286,20,4.1
+D2486,R100,Hyderabadi Chicken Biryani (Large),nonveg,False,4,,228,30,4.6
+D2487,R100,Paneer Biryani (Regular),veg,False,2,dairy;tree_nut,286,10,3.8
+D2488,R100,Mutton Biryani (Regular),nonveg,False,3,,286,25,3.0
+D2489,R100,Hyderabadi Chicken Biryani (Special),nonveg,False,5,,343,15,4.6
+D2490,R100,Hyderabadi Chicken Biryani (Large),nonveg,False,4,,228,18,4.6
+D2491,R100,Paneer Biryani (Combo),veg,False,2,dairy;tree_nut,286,18,4.5
+D2492,R100,Egg Biryani (Regular),egg,False,2,egg,286,12,3.6
+D2493,R100,Paneer Biryani (Special),veg,False,3,dairy;tree_nut,286,10,4.8
+D2494,R100,Egg Biryani (Special),egg,False,4,egg,343,15,3.4
+D2495,R100,Egg Biryani (Combo),egg,False,4,egg,343,30,3.1
+D2496,R100,Egg Biryani (Combo),egg,False,4,egg,343,30,4.2
+D2497,R100,Veg Dum Biryani (Combo),veg,False,4,tree_nut,286,15,4.9
+D2498,R100,Veg Dum Biryani (Large),veg,False,3,tree_nut,228,30,4.8
+D2499,R100,Paneer Biryani (Large),veg,False,2,dairy;tree_nut,228,25,4.3
+D2500,R100,Mutton Biryani (Special),nonveg,False,3,,343,10,4.2
+D2501,R101,Vada Pav,veg,False,3,gluten;peanut,138,15,3.1
+D2502,R101,Bhel Puri,veg,False,2,peanut,138,18,3.7
+D2503,R101,Dabeli,veg,False,1,peanut;gluten,115,20,4.3
+D2504,R101,Chicken Kathi Roll,nonveg,False,3,gluten;egg,92,20,3.8
+D2505,R101,Vada Pav,veg,False,2,gluten;peanut,92,30,4.9
+D2506,R101,Dabeli,veg,False,3,peanut;gluten,138,25,4.2
+D2507,R101,Pani Puri (Combo),veg,False,3,gluten,115,12,3.9
+D2508,R101,Pani Puri (Special),veg,False,3,gluten,92,25,4.2
+D2509,R101,Dabeli (Large),veg,False,3,peanut;gluten,115,10,4.8
+D2510,R101,Vada Pav (Special),veg,False,3,gluten;peanut,115,18,4.7
+D2511,R101,Chicken Kathi Roll (Large),nonveg,False,3,gluten;egg,138,12,4.0
+D2512,R101,Bhel Puri (Large),veg,False,3,peanut,115,15,4.5
+D2513,R101,Vada Pav (Regular),veg,False,4,gluten;peanut,92,12,4.3
+D2514,R101,Pav Bhaji (Special),veg,False,4,gluten;dairy,115,12,3.3
+D2515,R101,Chicken Kathi Roll (Regular),nonveg,False,4,gluten;egg,92,15,3.5
+D2516,R101,Bhel Puri (Special),veg,False,3,peanut,92,25,3.3
+D2517,R101,Pav Bhaji (Large),veg,False,3,gluten;dairy,92,12,3.9
+D2518,R101,Pani Puri (Combo),veg,False,3,gluten,115,12,3.2
+D2519,R101,Pav Bhaji (Special),veg,False,4,gluten;dairy,115,20,3.1
+D2520,R101,Pani Puri (Regular),veg,False,4,gluten,138,25,3.2
+D2521,R101,Dabeli (Special),veg,False,1,peanut;gluten,115,25,3.4
+D2522,R101,Pav Bhaji (Special),veg,False,2,gluten;dairy,138,30,3.7
+D2523,R101,Chicken Kathi Roll (Regular),nonveg,False,2,gluten;egg,138,25,3.6
+D2524,R101,Bhel Puri (Regular),veg,False,1,peanut,92,18,4.2
+D2525,R101,Vada Pav (Large),veg,False,3,gluten;peanut,92,10,3.2
+D2526,R102,Paneer Tikka Salad,veg,False,2,dairy,273,20,3.1
+D2527,R102,Millet Khichdi,veg,True,1,,327,30,4.7
+D2528,R102,Sprouts Chaat,veg,True,2,,327,15,4.7
+D2529,R102,Grilled Chicken Bowl,nonveg,False,2,,327,18,3.7
+D2530,R102,Millet Khichdi,veg,True,0,,327,18,3.2
+D2531,R102,Millet Khichdi (Combo),veg,True,0,,327,30,3.1
+D2532,R102,Sprouts Chaat (Regular),veg,True,2,,218,15,4.6
+D2533,R102,Paneer Tikka Salad (Special),veg,False,2,dairy,218,12,4.5
+D2534,R102,Paneer Tikka Salad (Special),veg,False,3,dairy,273,15,4.1
+D2535,R102,Paneer Tikka Salad (Combo),veg,False,3,dairy,218,10,3.8
+D2536,R102,Quinoa Salad (Combo),veg,True,1,tree_nut,218,20,4.1
+D2537,R102,Quinoa Salad (Special),veg,True,0,tree_nut,218,20,4.3
+D2538,R102,Quinoa Salad (Combo),veg,True,0,tree_nut,218,12,3.9
+D2539,R102,Grilled Chicken Bowl (Combo),nonveg,False,1,,327,18,4.8
+D2540,R102,Quinoa Salad (Regular),veg,True,0,tree_nut,273,15,4.3
+D2541,R102,Millet Khichdi (Special),veg,True,0,,218,30,4.3
+D2542,R102,Grilled Chicken Bowl (Large),nonveg,False,0,,327,30,3.7
+D2543,R102,Grilled Chicken Bowl (Large),nonveg,False,0,,327,30,4.2
+D2544,R102,Sprouts Chaat (Large),veg,True,2,,327,12,4.0
+D2545,R102,Sprouts Chaat (Combo),veg,True,2,,327,15,3.8
+D2546,R102,Paneer Tikka Salad (Large),veg,False,1,dairy,273,18,3.1
+D2547,R102,Millet Khichdi (Regular),veg,True,1,,273,25,3.9
+D2548,R102,Sprouts Chaat (Combo),veg,True,1,,273,30,3.3
+D2549,R102,Grilled Chicken Bowl (Combo),nonveg,False,1,,218,12,4.8
+D2550,R102,Millet Khichdi (Large),veg,True,0,,327,12,3.0
+D2551,R103,Chocolate Brownie,egg,False,0,egg;gluten;dairy,223,15,4.4
+D2552,R103,Peanut Chikki,veg,True,0,peanut,186,18,4.6
+D2553,R103,Gulab Jamun,veg,False,0,dairy;gluten,186,18,3.7
+D2554,R103,Gulab Jamun,veg,False,0,dairy;gluten,186,12,3.4
+D2555,R103,Rasmalai,veg,True,1,dairy;tree_nut,148,30,3.5
+D2556,R103,Rasmalai (Large),veg,True,0,dairy;tree_nut,148,10,4.9
+D2557,R103,Peanut Chikki (Combo),veg,True,0,peanut,223,12,3.5
+D2558,R103,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,148,10,3.9
+D2559,R103,Chocolate Brownie (Combo),egg,False,0,egg;gluten;dairy,223,10,3.2
+D2560,R103,Rasmalai (Regular),veg,True,1,dairy;tree_nut,223,30,4.1
+D2561,R103,Fruit Custard (Special),veg,True,0,dairy,148,12,3.0
+D2562,R103,Peanut Chikki (Regular),veg,True,0,peanut,148,18,3.4
+D2563,R103,Gulab Jamun (Combo),veg,False,1,dairy;gluten,223,10,3.4
+D2564,R103,Fruit Custard (Regular),veg,True,1,dairy,186,25,3.9
+D2565,R103,Fruit Custard (Regular),veg,True,0,dairy,148,15,4.4
+D2566,R103,Gulab Jamun (Combo),veg,False,1,dairy;gluten,223,12,4.5
+D2567,R103,Rasmalai (Regular),veg,True,0,dairy;tree_nut,223,30,4.3
+D2568,R103,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,223,30,3.7
+D2569,R103,Fruit Custard (Combo),veg,True,0,dairy,186,12,3.6
+D2570,R103,Peanut Chikki (Combo),veg,True,0,peanut,186,30,4.2
+D2571,R103,Chocolate Brownie (Large),egg,False,0,egg;gluten;dairy,186,18,3.5
+D2572,R103,Peanut Chikki (Combo),veg,True,0,peanut,223,18,3.3
+D2573,R103,Gulab Jamun (Combo),veg,False,0,dairy;gluten,186,10,3.5
+D2574,R103,Gulab Jamun (Regular),veg,False,1,dairy;gluten,223,25,3.7
+D2575,R103,Rasmalai (Combo),veg,True,0,dairy;tree_nut,186,12,3.5
+D2576,R104,Crab Masala,nonveg,False,3,shellfish,592,10,4.3
+D2577,R104,Crab Masala,nonveg,False,4,shellfish,494,25,4.6
+D2578,R104,Prawn Curry,nonveg,False,4,shellfish,494,18,3.7
+D2579,R104,Veg Thali (Coastal),veg,False,2,dairy,395,18,3.0
+D2580,R104,Prawn Curry (Regular),nonveg,False,4,shellfish,592,30,3.4
+D2581,R104,Crab Masala (Combo),nonveg,False,5,shellfish,592,12,4.9
+D2582,R104,Fish Fry (Combo),nonveg,False,4,,592,10,3.6
+D2583,R104,Fish Fry (Large),nonveg,False,3,,494,12,4.4
+D2584,R104,Prawn Curry (Special),nonveg,False,5,shellfish,592,25,4.4
+D2585,R104,Veg Thali (Coastal) (Special),veg,False,3,dairy,395,30,3.3
+D2586,R104,Veg Thali (Coastal) (Special),veg,False,1,dairy,494,20,4.6
+D2587,R104,Fish Fry (Combo),nonveg,False,3,,395,30,4.2
+D2588,R104,Fish Fry (Regular),nonveg,False,2,,494,18,3.3
+D2589,R104,Crab Masala (Special),nonveg,False,5,shellfish,494,30,3.6
+D2590,R104,Veg Thali (Coastal) (Regular),veg,False,3,dairy,592,10,3.8
+D2591,R104,Prawn Curry (Large),nonveg,False,5,shellfish,592,20,3.0
+D2592,R104,Crab Masala (Regular),nonveg,False,4,shellfish,395,10,3.5
+D2593,R104,Crab Masala (Regular),nonveg,False,5,shellfish,494,20,4.7
+D2594,R104,Prawn Curry (Regular),nonveg,False,4,shellfish,494,10,3.2
+D2595,R104,Veg Thali (Coastal) (Large),veg,False,3,dairy,395,12,4.7
+D2596,R104,Prawn Curry (Special),nonveg,False,3,shellfish,395,30,3.5
+D2597,R104,Crab Masala (Combo),nonveg,False,4,shellfish,395,12,4.7
+D2598,R104,Fish Fry (Combo),nonveg,False,3,,592,20,3.1
+D2599,R104,Fish Fry (Special),nonveg,False,3,,494,10,4.5
+D2600,R104,Prawn Curry (Combo),nonveg,False,5,shellfish,395,30,3.2
+D2601,R105,Rogan Josh,nonveg,False,2,,228,20,4.0
+D2602,R105,Dal Makhani,veg,False,1,dairy,343,10,3.7
+D2603,R105,Aloo Paratha,veg,False,3,gluten;dairy,343,12,4.0
+D2604,R105,Aloo Paratha,veg,False,2,gluten;dairy,343,20,4.1
+D2605,R105,Dal Makhani,veg,False,0,dairy,286,15,3.1
+D2606,R105,Rogan Josh,nonveg,False,3,,228,15,4.7
+D2607,R105,Chole Bhature,veg,False,3,gluten,286,15,3.2
+D2608,R105,Jeera Rice,veg,True,1,,228,18,3.4
+D2609,R105,Chole Bhature (Combo),veg,False,3,gluten,343,12,4.6
+D2610,R105,Rogan Josh (Large),nonveg,False,2,,343,12,4.1
+D2611,R105,Rogan Josh (Special),nonveg,False,3,,343,25,3.6
+D2612,R105,Paneer Butter Masala (Regular),veg,True,2,dairy,228,12,4.1
+D2613,R105,Paneer Butter Masala (Combo),veg,True,2,dairy,286,12,3.9
+D2614,R105,Chole Bhature (Large),veg,False,2,gluten,343,10,4.3
+D2615,R105,Kadai Paneer (Regular),veg,False,2,dairy,228,15,4.1
+D2616,R105,Butter Chicken (Combo),nonveg,False,2,dairy,343,30,4.2
+D2617,R105,Dal Makhani (Combo),veg,False,2,dairy,343,18,3.6
+D2618,R105,Aloo Paratha (Combo),veg,False,1,gluten;dairy,228,18,3.3
+D2619,R105,Jeera Rice (Special),veg,True,0,,228,30,3.5
+D2620,R105,Dal Makhani (Regular),veg,False,1,dairy,343,10,4.5
+D2621,R105,Paneer Butter Masala (Regular),veg,True,2,dairy,343,25,3.6
+D2622,R105,Kadai Paneer (Combo),veg,False,3,dairy,286,20,4.7
+D2623,R105,Jeera Rice (Large),veg,True,0,,228,12,4.8
+D2624,R105,Aloo Paratha (Special),veg,False,2,gluten;dairy,286,10,3.0
+D2625,R105,Butter Chicken (Large),nonveg,False,1,dairy,343,10,3.7
+D2626,R106,Grilled Chicken Bowl,nonveg,False,1,,322,12,3.1
+D2627,R106,Sprouts Chaat,veg,True,1,,322,30,4.4
+D2628,R106,Quinoa Salad,veg,True,1,tree_nut,322,25,3.2
+D2629,R106,Quinoa Salad,veg,True,0,tree_nut,483,10,4.8
+D2630,R106,Sprouts Chaat,veg,True,3,,322,15,3.1
+D2631,R106,Quinoa Salad (Regular),veg,True,0,tree_nut,322,20,3.2
+D2632,R106,Grilled Chicken Bowl (Combo),nonveg,False,1,,483,10,4.0
+D2633,R106,Sprouts Chaat (Large),veg,True,2,,483,15,3.3
+D2634,R106,Grilled Chicken Bowl (Large),nonveg,False,1,,403,10,3.2
+D2635,R106,Millet Khichdi (Combo),veg,True,2,,483,18,3.8
+D2636,R106,Grilled Chicken Bowl (Special),nonveg,False,1,,322,20,4.4
+D2637,R106,Paneer Tikka Salad (Large),veg,False,3,dairy,483,15,3.5
+D2638,R106,Sprouts Chaat (Regular),veg,True,2,,322,30,4.7
+D2639,R106,Millet Khichdi (Large),veg,True,1,,483,12,3.1
+D2640,R106,Millet Khichdi (Regular),veg,True,1,,403,20,3.6
+D2641,R106,Paneer Tikka Salad (Special),veg,False,2,dairy,322,12,4.5
+D2642,R106,Millet Khichdi (Large),veg,True,1,,483,18,3.1
+D2643,R106,Paneer Tikka Salad (Regular),veg,False,1,dairy,403,15,4.6
+D2644,R106,Quinoa Salad (Special),veg,True,0,tree_nut,483,18,3.2
+D2645,R106,Paneer Tikka Salad (Regular),veg,False,1,dairy,322,10,4.7
+D2646,R106,Grilled Chicken Bowl (Regular),nonveg,False,2,,322,15,4.4
+D2647,R106,Sprouts Chaat (Regular),veg,True,1,,322,12,4.8
+D2648,R106,Quinoa Salad (Regular),veg,True,0,tree_nut,483,18,3.1
+D2649,R106,Quinoa Salad (Regular),veg,True,1,tree_nut,483,15,3.0
+D2650,R106,Sprouts Chaat (Combo),veg,True,2,,403,12,4.4
+D2651,R107,Chilli Paneer,veg,False,5,dairy;soy,286,18,3.9
+D2652,R107,Egg Fried Rice,egg,False,1,egg;soy,228,18,4.3
+D2653,R107,Kung Pao Chicken,nonveg,False,3,peanut;soy,343,18,3.6
+D2654,R107,Veg Hakka Noodles,veg,False,1,gluten;soy,228,12,4.5
+D2655,R107,Egg Fried Rice,egg,False,2,egg;soy,343,12,3.5
+D2656,R107,Schezwan Fried Rice,veg,False,5,soy,343,15,3.2
+D2657,R107,Egg Fried Rice (Large),egg,False,1,egg;soy,343,25,4.1
+D2658,R107,Chilli Paneer (Special),veg,False,3,dairy;soy,343,12,3.1
+D2659,R107,Kung Pao Chicken (Regular),nonveg,False,4,peanut;soy,286,10,3.8
+D2660,R107,Schezwan Fried Rice (Special),veg,False,5,soy,343,25,3.2
+D2661,R107,Schezwan Fried Rice (Regular),veg,False,4,soy,228,10,3.5
+D2662,R107,Egg Fried Rice (Combo),egg,False,3,egg;soy,286,25,3.2
+D2663,R107,Chilli Paneer (Special),veg,False,3,dairy;soy,286,18,4.4
+D2664,R107,Veg Manchurian (Special),veg,False,3,gluten;soy,286,12,3.6
+D2665,R107,Veg Manchurian (Regular),veg,False,2,gluten;soy,343,12,3.4
+D2666,R107,Chilli Paneer (Regular),veg,False,3,dairy;soy,286,18,3.1
+D2667,R107,Veg Manchurian (Regular),veg,False,4,gluten;soy,343,25,3.4
+D2668,R107,Veg Hakka Noodles (Combo),veg,False,2,gluten;soy,343,15,4.3
+D2669,R107,Veg Hakka Noodles (Special),veg,False,3,gluten;soy,286,18,4.7
+D2670,R107,Kung Pao Chicken (Special),nonveg,False,4,peanut;soy,343,10,4.8
+D2671,R107,Veg Manchurian (Special),veg,False,2,gluten;soy,343,20,3.6
+D2672,R107,Schezwan Fried Rice (Large),veg,False,5,soy,228,30,3.7
+D2673,R107,Veg Hakka Noodles (Combo),veg,False,2,gluten;soy,343,18,4.1
+D2674,R107,Kung Pao Chicken (Special),nonveg,False,5,peanut;soy,343,30,4.2
+D2675,R107,Chilli Paneer (Large),veg,False,4,dairy;soy,286,20,4.8
+D2676,R108,Paneer Biryani,veg,False,3,dairy;tree_nut,228,10,4.1
+D2677,R108,Hyderabadi Chicken Biryani,nonveg,False,4,,228,15,4.1
+D2678,R108,Egg Biryani,egg,False,2,egg,286,20,4.6
+D2679,R108,Veg Dum Biryani,veg,False,4,tree_nut,343,12,3.0
+D2680,R108,Hyderabadi Chicken Biryani,nonveg,False,5,,343,20,4.1
+D2681,R108,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,343,20,3.7
+D2682,R108,Mutton Biryani (Large),nonveg,False,4,,228,12,3.7
+D2683,R108,Mutton Biryani (Regular),nonveg,False,5,,228,30,4.4
+D2684,R108,Paneer Biryani (Combo),veg,False,2,dairy;tree_nut,343,10,4.7
+D2685,R108,Veg Dum Biryani (Large),veg,False,3,tree_nut,228,30,3.6
+D2686,R108,Veg Dum Biryani (Combo),veg,False,4,tree_nut,228,25,4.0
+D2687,R108,Egg Biryani (Regular),egg,False,3,egg,286,20,4.8
+D2688,R108,Mutton Biryani (Large),nonveg,False,4,,343,20,3.3
+D2689,R108,Paneer Biryani (Regular),veg,False,3,dairy;tree_nut,286,25,3.2
+D2690,R108,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,286,20,3.5
+D2691,R108,Egg Biryani (Regular),egg,False,3,egg,286,10,4.4
+D2692,R108,Mutton Biryani (Large),nonveg,False,3,,343,25,4.1
+D2693,R108,Egg Biryani (Special),egg,False,3,egg,343,20,4.4
+D2694,R108,Veg Dum Biryani (Large),veg,False,2,tree_nut,343,30,4.7
+D2695,R108,Hyderabadi Chicken Biryani (Regular),nonveg,False,5,,286,20,4.2
+D2696,R108,Paneer Biryani (Large),veg,False,4,dairy;tree_nut,228,15,3.2
+D2697,R108,Hyderabadi Chicken Biryani (Large),nonveg,False,5,,228,10,4.8
+D2698,R108,Egg Biryani (Special),egg,False,4,egg,286,10,3.5
+D2699,R108,Veg Dum Biryani (Regular),veg,False,3,tree_nut,286,10,4.5
+D2700,R108,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,228,30,3.1
+D2701,R109,Bhel Puri,veg,False,2,peanut,92,10,3.9
+D2702,R109,Chicken Kathi Roll,nonveg,False,3,gluten;egg,138,20,4.1
+D2703,R109,Bhel Puri,veg,False,3,peanut,138,15,4.5
+D2704,R109,Vada Pav,veg,False,4,gluten;peanut,138,30,3.3
+D2705,R109,Chicken Kathi Roll,nonveg,False,3,gluten;egg,115,15,4.7
+D2706,R109,Chicken Kathi Roll,nonveg,False,3,gluten;egg,115,20,3.0
+D2707,R109,Pani Puri (Regular),veg,False,3,gluten,92,12,4.0
+D2708,R109,Dabeli (Regular),veg,False,3,peanut;gluten,115,10,3.0
+D2709,R109,Chicken Kathi Roll (Regular),nonveg,False,4,gluten;egg,92,20,4.7
+D2710,R109,Pav Bhaji (Special),veg,False,3,gluten;dairy,138,18,3.5
+D2711,R109,Dabeli (Combo),veg,False,3,peanut;gluten,92,15,4.1
+D2712,R109,Vada Pav (Large),veg,False,3,gluten;peanut,92,12,4.3
+D2713,R109,Vada Pav (Combo),veg,False,2,gluten;peanut,115,18,4.7
+D2714,R109,Pav Bhaji (Large),veg,False,3,gluten;dairy,92,25,3.9
+D2715,R109,Bhel Puri (Combo),veg,False,1,peanut,115,20,3.8
+D2716,R109,Pav Bhaji (Special),veg,False,3,gluten;dairy,138,25,4.8
+D2717,R109,Vada Pav (Combo),veg,False,3,gluten;peanut,92,20,3.3
+D2718,R109,Dabeli (Large),veg,False,2,peanut;gluten,92,10,4.9
+D2719,R109,Pani Puri (Combo),veg,False,3,gluten,138,30,3.5
+D2720,R109,Pani Puri (Large),veg,False,2,gluten,92,20,4.1
+D2721,R109,Pani Puri (Special),veg,False,2,gluten,92,15,4.7
+D2722,R109,Dabeli (Regular),veg,False,3,peanut;gluten,92,18,4.4
+D2723,R109,Bhel Puri (Large),veg,False,2,peanut,92,20,3.9
+D2724,R109,Pav Bhaji (Regular),veg,False,3,gluten;dairy,92,18,4.0
+D2725,R109,Bhel Puri (Combo),veg,False,2,peanut,92,12,3.5
+D2726,R110,Paneer Tikka Salad,veg,False,2,dairy,405,12,3.8
+D2727,R110,Paneer Tikka Salad,veg,False,2,dairy,270,10,4.8
+D2728,R110,Sprouts Chaat,veg,True,3,,405,30,4.8
+D2729,R110,Sprouts Chaat,veg,True,2,,338,10,3.1
+D2730,R110,Millet Khichdi,veg,True,2,,338,30,4.7
+D2731,R110,Millet Khichdi (Combo),veg,True,1,,270,20,4.0
+D2732,R110,Quinoa Salad (Combo),veg,True,0,tree_nut,270,15,4.4
+D2733,R110,Sprouts Chaat (Combo),veg,True,2,,405,12,4.0
+D2734,R110,Quinoa Salad (Regular),veg,True,0,tree_nut,338,20,3.3
+D2735,R110,Paneer Tikka Salad (Regular),veg,False,2,dairy,338,15,3.1
+D2736,R110,Quinoa Salad (Special),veg,True,0,tree_nut,405,30,3.0
+D2737,R110,Grilled Chicken Bowl (Combo),nonveg,False,0,,270,20,4.7
+D2738,R110,Grilled Chicken Bowl (Combo),nonveg,False,1,,405,25,4.7
+D2739,R110,Paneer Tikka Salad (Combo),veg,False,2,dairy,405,12,3.7
+D2740,R110,Millet Khichdi (Special),veg,True,0,,405,10,3.6
+D2741,R110,Grilled Chicken Bowl (Special),nonveg,False,2,,405,12,3.9
+D2742,R110,Sprouts Chaat (Regular),veg,True,2,,338,25,3.4
+D2743,R110,Grilled Chicken Bowl (Regular),nonveg,False,1,,405,15,3.3
+D2744,R110,Quinoa Salad (Combo),veg,True,0,tree_nut,338,15,3.7
+D2745,R110,Millet Khichdi (Large),veg,True,2,,338,10,4.4
+D2746,R110,Paneer Tikka Salad (Special),veg,False,2,dairy,338,25,4.2
+D2747,R110,Paneer Tikka Salad (Combo),veg,False,2,dairy,270,18,3.4
+D2748,R110,Sprouts Chaat (Combo),veg,True,2,,338,25,3.1
+D2749,R110,Sprouts Chaat (Regular),veg,True,1,,338,10,4.2
+D2750,R110,Millet Khichdi (Large),veg,True,0,,338,18,3.1
+D2751,R111,Chocolate Brownie,egg,False,0,egg;gluten;dairy,151,25,3.5
+D2752,R111,Rasmalai,veg,True,0,dairy;tree_nut,151,20,4.3
+D2753,R111,Gulab Jamun,veg,False,0,dairy;gluten,100,30,3.4
+D2754,R111,Peanut Chikki,veg,True,0,peanut,126,12,3.3
+D2755,R111,Gulab Jamun,veg,False,0,dairy;gluten,151,15,3.9
+D2756,R111,Fruit Custard (Special),veg,True,1,dairy,151,15,4.1
+D2757,R111,Rasmalai (Combo),veg,True,0,dairy;tree_nut,126,30,3.4
+D2758,R111,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,151,30,4.0
+D2759,R111,Fruit Custard (Large),veg,True,0,dairy,100,18,4.3
+D2760,R111,Gulab Jamun (Large),veg,False,1,dairy;gluten,126,20,4.8
+D2761,R111,Rasmalai (Large),veg,True,1,dairy;tree_nut,151,20,3.7
+D2762,R111,Gulab Jamun (Special),veg,False,0,dairy;gluten,151,10,3.1
+D2763,R111,Peanut Chikki (Large),veg,True,0,peanut,100,15,3.2
+D2764,R111,Fruit Custard (Large),veg,True,0,dairy,100,30,3.2
+D2765,R111,Chocolate Brownie (Special),egg,False,1,egg;gluten;dairy,126,12,4.4
+D2766,R111,Fruit Custard (Large),veg,True,1,dairy,126,12,4.5
+D2767,R111,Peanut Chikki (Combo),veg,True,0,peanut,126,15,3.1
+D2768,R111,Chocolate Brownie (Special),egg,False,1,egg;gluten;dairy,100,15,3.2
+D2769,R111,Peanut Chikki (Regular),veg,True,0,peanut,126,20,3.6
+D2770,R111,Rasmalai (Large),veg,True,0,dairy;tree_nut,126,30,3.3
+D2771,R111,Chocolate Brownie (Special),egg,False,1,egg;gluten;dairy,100,18,3.6
+D2772,R111,Rasmalai (Regular),veg,True,0,dairy;tree_nut,126,10,3.7
+D2773,R111,Gulab Jamun (Combo),veg,False,0,dairy;gluten,100,30,4.9
+D2774,R111,Peanut Chikki (Regular),veg,True,0,peanut,151,25,3.4
+D2775,R111,Gulab Jamun (Combo),veg,False,0,dairy;gluten,100,25,4.1
+D2776,R112,Veg Thali (Coastal),veg,False,1,dairy,494,20,3.7
+D2777,R112,Prawn Curry,nonveg,False,3,shellfish,592,30,3.4
+D2778,R112,Crab Masala,nonveg,False,4,shellfish,494,15,3.2
+D2779,R112,Veg Thali (Coastal),veg,False,1,dairy,592,15,3.0
+D2780,R112,Veg Thali (Coastal) (Combo),veg,False,2,dairy,592,20,3.6
+D2781,R112,Prawn Curry (Large),nonveg,False,4,shellfish,395,30,3.1
+D2782,R112,Fish Fry (Combo),nonveg,False,3,,494,10,4.6
+D2783,R112,Crab Masala (Combo),nonveg,False,5,shellfish,395,18,4.4
+D2784,R112,Fish Fry (Large),nonveg,False,3,,494,25,4.1
+D2785,R112,Crab Masala (Large),nonveg,False,4,shellfish,395,18,4.7
+D2786,R112,Veg Thali (Coastal) (Large),veg,False,3,dairy,494,20,4.4
+D2787,R112,Prawn Curry (Special),nonveg,False,4,shellfish,592,12,4.7
+D2788,R112,Crab Masala (Large),nonveg,False,4,shellfish,494,12,3.2
+D2789,R112,Prawn Curry (Regular),nonveg,False,4,shellfish,592,25,4.1
+D2790,R112,Fish Fry (Combo),nonveg,False,4,,592,25,4.1
+D2791,R112,Fish Fry (Regular),nonveg,False,3,,395,25,3.8
+D2792,R112,Veg Thali (Coastal) (Large),veg,False,2,dairy,494,18,3.2
+D2793,R112,Prawn Curry (Combo),nonveg,False,4,shellfish,494,30,4.8
+D2794,R112,Crab Masala (Large),nonveg,False,4,shellfish,592,10,4.0
+D2795,R112,Veg Thali (Coastal) (Special),veg,False,2,dairy,494,30,4.6
+D2796,R112,Veg Thali (Coastal) (Combo),veg,False,3,dairy,592,30,3.2
+D2797,R112,Prawn Curry (Regular),nonveg,False,4,shellfish,395,10,4.7
+D2798,R112,Fish Fry (Regular),nonveg,False,3,,494,20,4.1
+D2799,R112,Crab Masala (Regular),nonveg,False,3,shellfish,395,10,4.4
+D2800,R112,Fish Fry (Regular),nonveg,False,3,,494,15,4.7
+D2801,R113,Aloo Paratha,veg,False,1,gluten;dairy,286,25,3.8
+D2802,R113,Paneer Butter Masala,veg,True,2,dairy,343,12,3.4
+D2803,R113,Dal Makhani,veg,False,0,dairy,343,30,4.5
+D2804,R113,Rogan Josh,nonveg,False,3,,343,20,3.2
+D2805,R113,Kadai Paneer,veg,False,2,dairy,343,30,3.8
+D2806,R113,Jeera Rice,veg,True,0,,343,30,3.3
+D2807,R113,Butter Chicken,nonveg,False,2,dairy,343,10,4.6
+D2808,R113,Aloo Paratha,veg,False,3,gluten;dairy,286,30,4.0
+D2809,R113,Butter Chicken (Combo),nonveg,False,2,dairy,228,20,4.4
+D2810,R113,Aloo Paratha (Special),veg,False,2,gluten;dairy,228,18,3.6
+D2811,R113,Kadai Paneer (Combo),veg,False,4,dairy,228,18,4.4
+D2812,R113,Kadai Paneer (Special),veg,False,3,dairy,343,25,4.1
+D2813,R113,Aloo Paratha (Large),veg,False,1,gluten;dairy,343,25,4.7
+D2814,R113,Dal Makhani (Large),veg,False,1,dairy,286,10,4.5
+D2815,R113,Paneer Butter Masala (Combo),veg,True,3,dairy,228,10,4.7
+D2816,R113,Chole Bhature (Combo),veg,False,3,gluten,286,30,4.5
+D2817,R113,Butter Chicken (Special),nonveg,False,1,dairy,286,15,4.7
+D2818,R113,Butter Chicken (Large),nonveg,False,2,dairy,228,30,4.6
+D2819,R113,Jeera Rice (Large),veg,True,0,,286,25,4.1
+D2820,R113,Rogan Josh (Combo),nonveg,False,2,,343,15,4.7
+D2821,R113,Jeera Rice (Combo),veg,True,0,,343,20,4.2
+D2822,R113,Paneer Butter Masala (Combo),veg,True,3,dairy,228,15,4.5
+D2823,R113,Jeera Rice (Special),veg,True,0,,343,20,3.3
+D2824,R113,Chole Bhature (Large),veg,False,2,gluten,228,25,4.7
+D2825,R113,Kadai Paneer (Combo),veg,False,4,dairy,343,30,4.6
+D2826,R114,Masala Dosa,veg,False,2,,343,30,3.6
+D2827,R114,Masala Dosa,veg,False,2,,286,25,4.6
+D2828,R114,Rava Upma,veg,True,1,gluten;tree_nut,228,12,3.5
+D2829,R114,Idli Sambar,veg,True,1,,286,10,3.3
+D2830,R114,Lemon Rice,veg,True,1,peanut,228,30,4.8
+D2831,R114,Lemon Rice,veg,True,0,peanut,343,30,4.1
+D2832,R114,Mysore Masala Dosa,veg,False,3,,343,18,4.3
+D2833,R114,Mysore Masala Dosa (Regular),veg,False,3,,343,10,3.0
+D2834,R114,Medu Vada (Combo),veg,True,1,,286,12,3.4
+D2835,R114,Chettinad Chicken (Combo),nonveg,False,5,,228,18,3.5
+D2836,R114,Mysore Masala Dosa (Regular),veg,False,3,,286,30,4.2
+D2837,R114,Medu Vada (Special),veg,True,1,,228,20,4.4
+D2838,R114,Idli Sambar (Combo),veg,True,1,,343,20,3.1
+D2839,R114,Lemon Rice (Combo),veg,True,1,peanut,286,25,3.3
+D2840,R114,Masala Dosa (Large),veg,False,3,,286,12,4.8
+D2841,R114,Idli Sambar (Combo),veg,True,1,,286,12,4.1
+D2842,R114,Rava Upma (Special),veg,True,0,gluten;tree_nut,343,18,3.1
+D2843,R114,Mysore Masala Dosa (Large),veg,False,4,,343,30,4.3
+D2844,R114,Lemon Rice (Large),veg,True,1,peanut,286,15,3.2
+D2845,R114,Rava Upma (Combo),veg,True,1,gluten;tree_nut,343,15,3.8
+D2846,R114,Chettinad Chicken (Combo),nonveg,False,5,,228,10,3.5
+D2847,R114,Medu Vada (Regular),veg,True,1,,286,10,3.9
+D2848,R114,Chettinad Chicken (Large),nonveg,False,5,,343,18,3.5
+D2849,R114,Medu Vada (Regular),veg,True,1,,286,30,3.7
+D2850,R114,Chettinad Chicken (Special),nonveg,False,4,,228,18,3.9
+D2851,R115,Veg Manchurian,veg,False,3,gluten;soy,409,18,4.6
+D2852,R115,Kung Pao Chicken,nonveg,False,3,peanut;soy,341,25,3.3
+D2853,R115,Schezwan Fried Rice,veg,False,5,soy,409,10,4.2
+D2854,R115,Egg Fried Rice,egg,False,1,egg;soy,272,20,4.5
+D2855,R115,Kung Pao Chicken,nonveg,False,5,peanut;soy,409,20,4.4
+D2856,R115,Veg Manchurian,veg,False,3,gluten;soy,409,18,3.3
+D2857,R115,Schezwan Fried Rice (Regular),veg,False,5,soy,272,25,3.5
+D2858,R115,Schezwan Fried Rice (Regular),veg,False,5,soy,409,15,4.5
+D2859,R115,Veg Hakka Noodles (Special),veg,False,2,gluten;soy,272,10,4.2
+D2860,R115,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,409,30,4.4
+D2861,R115,Schezwan Fried Rice (Large),veg,False,5,soy,409,15,4.2
+D2862,R115,Egg Fried Rice (Special),egg,False,1,egg;soy,409,18,3.6
+D2863,R115,Kung Pao Chicken (Combo),nonveg,False,5,peanut;soy,409,20,3.1
+D2864,R115,Egg Fried Rice (Special),egg,False,1,egg;soy,272,30,4.4
+D2865,R115,Veg Hakka Noodles (Regular),veg,False,2,gluten;soy,409,18,3.4
+D2866,R115,Egg Fried Rice (Special),egg,False,1,egg;soy,341,12,3.2
+D2867,R115,Chilli Paneer (Large),veg,False,3,dairy;soy,272,18,4.1
+D2868,R115,Veg Manchurian (Special),veg,False,2,gluten;soy,341,20,3.6
+D2869,R115,Veg Manchurian (Regular),veg,False,3,gluten;soy,341,10,4.0
+D2870,R115,Kung Pao Chicken (Large),nonveg,False,4,peanut;soy,341,25,4.3
+D2871,R115,Chilli Paneer (Regular),veg,False,4,dairy;soy,272,12,3.2
+D2872,R115,Chilli Paneer (Combo),veg,False,4,dairy;soy,272,15,3.4
+D2873,R115,Chilli Paneer (Special),veg,False,4,dairy;soy,341,25,3.2
+D2874,R115,Veg Hakka Noodles (Combo),veg,False,3,gluten;soy,272,25,4.7
+D2875,R115,Veg Manchurian (Large),veg,False,3,gluten;soy,272,20,4.4
+D2876,R116,Mutton Biryani,nonveg,False,4,,343,20,3.0
+D2877,R116,Egg Biryani,egg,False,4,egg,343,15,4.4
+D2878,R116,Egg Biryani,egg,False,2,egg,286,30,3.9
+D2879,R116,Hyderabadi Chicken Biryani,nonveg,False,4,,286,12,4.0
+D2880,R116,Hyderabadi Chicken Biryani,nonveg,False,4,,343,30,3.9
+D2881,R116,Veg Dum Biryani (Regular),veg,False,3,tree_nut,228,25,3.7
+D2882,R116,Mutton Biryani (Special),nonveg,False,4,,286,25,4.6
+D2883,R116,Egg Biryani (Large),egg,False,2,egg,286,25,3.0
+D2884,R116,Veg Dum Biryani (Combo),veg,False,3,tree_nut,286,18,4.8
+D2885,R116,Egg Biryani (Regular),egg,False,2,egg,286,30,4.6
+D2886,R116,Veg Dum Biryani (Combo),veg,False,2,tree_nut,228,18,4.9
+D2887,R116,Paneer Biryani (Combo),veg,False,3,dairy;tree_nut,228,12,3.9
+D2888,R116,Hyderabadi Chicken Biryani (Combo),nonveg,False,4,,228,18,3.7
+D2889,R116,Paneer Biryani (Large),veg,False,3,dairy;tree_nut,286,30,4.2
+D2890,R116,Paneer Biryani (Special),veg,False,4,dairy;tree_nut,286,15,3.5
+D2891,R116,Veg Dum Biryani (Combo),veg,False,4,tree_nut,228,20,3.2
+D2892,R116,Mutton Biryani (Regular),nonveg,False,5,,286,20,4.0
+D2893,R116,Mutton Biryani (Combo),nonveg,False,5,,286,12,3.5
+D2894,R116,Paneer Biryani (Special),veg,False,3,dairy;tree_nut,343,18,3.9
+D2895,R116,Hyderabadi Chicken Biryani (Special),nonveg,False,3,,286,30,3.3
+D2896,R116,Mutton Biryani (Large),nonveg,False,4,,228,20,4.7
+D2897,R116,Egg Biryani (Regular),egg,False,3,egg,343,15,3.5
+D2898,R116,Egg Biryani (Special),egg,False,3,egg,228,25,4.8
+D2899,R116,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,286,30,4.9
+D2900,R116,Hyderabadi Chicken Biryani (Regular),nonveg,False,4,,286,15,4.1
+D2901,R117,Pani Puri,veg,False,4,gluten,114,15,4.9
+D2902,R117,Pav Bhaji,veg,False,2,gluten;dairy,143,10,4.0
+D2903,R117,Bhel Puri,veg,False,1,peanut,171,20,4.3
+D2904,R117,Dabeli,veg,False,3,peanut;gluten,143,18,3.5
+D2905,R117,Pav Bhaji,veg,False,3,gluten;dairy,171,30,4.0
+D2906,R117,Vada Pav,veg,False,4,gluten;peanut,171,25,4.4
+D2907,R117,Bhel Puri (Combo),veg,False,3,peanut,143,30,3.6
+D2908,R117,Chicken Kathi Roll (Combo),nonveg,False,4,gluten;egg,114,15,4.4
+D2909,R117,Chicken Kathi Roll (Regular),nonveg,False,3,gluten;egg,171,10,4.4
+D2910,R117,Pav Bhaji (Combo),veg,False,3,gluten;dairy,114,12,4.9
+D2911,R117,Vada Pav (Combo),veg,False,2,gluten;peanut,171,12,3.3
+D2912,R117,Dabeli (Large),veg,False,2,peanut;gluten,143,12,4.6
+D2913,R117,Pani Puri (Regular),veg,False,3,gluten,171,10,4.3
+D2914,R117,Bhel Puri (Special),veg,False,2,peanut,143,30,3.9
+D2915,R117,Bhel Puri (Large),veg,False,2,peanut,143,10,4.2
+D2916,R117,Vada Pav (Regular),veg,False,2,gluten;peanut,143,15,3.2
+D2917,R117,Pani Puri (Combo),veg,False,4,gluten,143,12,3.9
+D2918,R117,Chicken Kathi Roll (Special),nonveg,False,3,gluten;egg,171,12,4.5
+D2919,R117,Pani Puri (Combo),veg,False,3,gluten,114,20,4.5
+D2920,R117,Dabeli (Combo),veg,False,3,peanut;gluten,171,18,3.5
+D2921,R117,Dabeli (Large),veg,False,3,peanut;gluten,143,20,3.1
+D2922,R117,Vada Pav (Combo),veg,False,4,gluten;peanut,171,30,4.0
+D2923,R117,Chicken Kathi Roll (Special),nonveg,False,2,gluten;egg,143,25,3.2
+D2924,R117,Pav Bhaji (Combo),veg,False,2,gluten;dairy,114,15,3.5
+D2925,R117,Pani Puri (Special),veg,False,2,gluten,114,10,4.3
+D2926,R118,Sprouts Chaat,veg,True,2,,338,12,3.4
+D2927,R118,Paneer Tikka Salad,veg,False,1,dairy,405,10,4.3
+D2928,R118,Millet Khichdi,veg,True,1,,405,15,4.7
+D2929,R118,Paneer Tikka Salad,veg,False,3,dairy,338,20,3.3
+D2930,R118,Millet Khichdi,veg,True,1,,270,30,3.2
+D2931,R118,Grilled Chicken Bowl (Regular),nonveg,False,1,,338,15,4.9
+D2932,R118,Quinoa Salad (Special),veg,True,0,tree_nut,270,18,3.5
+D2933,R118,Paneer Tikka Salad (Special),veg,False,1,dairy,270,10,3.3
+D2934,R118,Sprouts Chaat (Combo),veg,True,3,,338,10,4.5
+D2935,R118,Millet Khichdi (Regular),veg,True,1,,405,25,3.3
+D2936,R118,Grilled Chicken Bowl (Regular),nonveg,False,2,,270,12,3.4
+D2937,R118,Quinoa Salad (Regular),veg,True,0,tree_nut,338,15,4.2
+D2938,R118,Sprouts Chaat (Special),veg,True,2,,405,20,4.6
+D2939,R118,Millet Khichdi (Regular),veg,True,0,,270,18,3.9
+D2940,R118,Quinoa Salad (Large),veg,True,0,tree_nut,338,15,4.2
+D2941,R118,Quinoa Salad (Special),veg,True,0,tree_nut,405,25,4.7
+D2942,R118,Paneer Tikka Salad (Special),veg,False,1,dairy,338,10,3.6
+D2943,R118,Grilled Chicken Bowl (Large),nonveg,False,1,,270,12,3.4
+D2944,R118,Sprouts Chaat (Special),veg,True,3,,405,12,3.0
+D2945,R118,Grilled Chicken Bowl (Special),nonveg,False,1,,405,25,3.2
+D2946,R118,Sprouts Chaat (Regular),veg,True,3,,270,15,3.7
+D2947,R118,Paneer Tikka Salad (Large),veg,False,2,dairy,405,25,3.2
+D2948,R118,Millet Khichdi (Regular),veg,True,1,,270,25,3.7
+D2949,R118,Paneer Tikka Salad (Regular),veg,False,2,dairy,405,30,3.7
+D2950,R118,Millet Khichdi (Combo),veg,True,1,,338,18,3.0
+D2951,R119,Chocolate Brownie,egg,False,1,egg;gluten;dairy,187,18,3.2
+D2952,R119,Gulab Jamun,veg,False,0,dairy;gluten,124,20,3.7
+D2953,R119,Chocolate Brownie,egg,False,1,egg;gluten;dairy,124,10,3.2
+D2954,R119,Gulab Jamun,veg,False,1,dairy;gluten,156,12,4.5
+D2955,R119,Rasmalai,veg,True,1,dairy;tree_nut,156,25,4.5
+D2956,R119,Chocolate Brownie (Special),egg,False,1,egg;gluten;dairy,187,20,4.5
+D2957,R119,Peanut Chikki (Large),veg,True,0,peanut,156,15,3.6
+D2958,R119,Rasmalai (Large),veg,True,1,dairy;tree_nut,124,15,4.3
+D2959,R119,Fruit Custard (Special),veg,True,0,dairy,124,10,4.6
+D2960,R119,Peanut Chikki (Regular),veg,True,0,peanut,124,30,3.1
+D2961,R119,Rasmalai (Special),veg,True,0,dairy;tree_nut,156,18,3.9
+D2962,R119,Fruit Custard (Combo),veg,True,0,dairy,187,10,4.1
+D2963,R119,Gulab Jamun (Regular),veg,False,1,dairy;gluten,156,12,4.6
+D2964,R119,Gulab Jamun (Combo),veg,False,0,dairy;gluten,187,12,3.6
+D2965,R119,Peanut Chikki (Special),veg,True,0,peanut,187,12,3.3
+D2966,R119,Rasmalai (Large),veg,True,0,dairy;tree_nut,187,12,3.4
+D2967,R119,Chocolate Brownie (Special),egg,False,0,egg;gluten;dairy,156,15,3.6
+D2968,R119,Fruit Custard (Combo),veg,True,0,dairy,124,10,4.0
+D2969,R119,Fruit Custard (Combo),veg,True,0,dairy,156,12,3.6
+D2970,R119,Peanut Chikki (Combo),veg,True,0,peanut,124,25,3.9
+D2971,R119,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,156,15,4.8
+D2972,R119,Gulab Jamun (Combo),veg,False,0,dairy;gluten,124,20,3.8
+D2973,R119,Chocolate Brownie (Regular),egg,False,0,egg;gluten;dairy,187,30,4.7
+D2974,R119,Gulab Jamun (Combo),veg,False,0,dairy;gluten,156,20,4.1
+D2975,R119,Rasmalai (Large),veg,True,0,dairy;tree_nut,187,30,4.4
+D2976,R120,Chilli Paneer,veg,False,4,dairy;soy,231,25,3.4
+D2977,R120,Chilli Paneer,veg,False,4,dairy;soy,184,10,3.1
+D2978,R120,Veg Hakka Noodles,veg,False,3,gluten;soy,231,15,4.8
+D2979,R120,Kung Pao Chicken,nonveg,False,5,peanut;soy,231,15,3.6
+D2980,R120,Chilli Paneer,veg,False,4,dairy;soy,231,20,4.2
+D2981,R120,Veg Manchurian,veg,False,4,gluten;soy,277,30,4.3
+D2982,R120,Veg Manchurian (Special),veg,False,4,gluten;soy,277,20,4.2
+D2983,R120,Veg Manchurian (Large),veg,False,4,gluten;soy,277,12,3.9
+D2984,R120,Schezwan Fried Rice (Large),veg,False,5,soy,277,18,4.4
+D2985,R120,Chilli Paneer (Special),veg,False,4,dairy;soy,184,20,4.4
+D2986,R120,Egg Fried Rice (Regular),egg,False,2,egg;soy,231,30,3.9
+D2987,R120,Veg Hakka Noodles (Combo),veg,False,1,gluten;soy,277,25,4.5
+D2988,R120,Veg Hakka Noodles (Combo),veg,False,2,gluten;soy,231,10,4.8
+D2989,R120,Schezwan Fried Rice (Combo),veg,False,5,soy,184,15,4.8
+D2990,R120,Egg Fried Rice (Combo),egg,False,2,egg;soy,184,18,3.8
+D2991,R120,Kung Pao Chicken (Large),nonveg,False,4,peanut;soy,184,30,4.6
+D2992,R120,Egg Fried Rice (Regular),egg,False,2,egg;soy,277,10,4.1
+D2993,R120,Egg Fried Rice (Combo),egg,False,1,egg;soy,277,20,4.5
+D2994,R120,Veg Manchurian (Large),veg,False,2,gluten;soy,231,15,4.5
+D2995,R120,Veg Hakka Noodles (Combo),veg,False,2,gluten;soy,231,15,3.2
+D2996,R120,Kung Pao Chicken (Special),nonveg,False,4,peanut;soy,184,15,4.7
+D2997,R120,Kung Pao Chicken (Regular),nonveg,False,5,peanut;soy,277,25,3.6
+D2998,R120,Schezwan Fried Rice (Regular),veg,False,5,soy,277,20,4.5
+D2999,R120,Schezwan Fried Rice (Special),veg,False,5,soy,231,20,4.2
+D3000,R120,Chilli Paneer (Special),veg,False,4,dairy;soy,184,12,4.4

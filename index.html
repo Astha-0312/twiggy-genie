@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twiggy Genie — Zero-Trust MCP Food Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-soft: #f4eee5;
+      --ink: #1d1612;
+      --muted: #6f655d;
+      --line: #e7ddd0;
+      --saffron: #e4572e;
+      --saffron-dark: #c9441e;
+      --saffron-soft: #fdf0eb;
+      --cardamom: #1e6f50;
+      --cardamom-soft: #e8f5ef;
+      --turmeric: #c78300;
+      --turmeric-soft: #fef6e4;
+      --danger: #b42318;
+      --danger-soft: #fef0ee;
+      --shadow-sm: 0 2px 8px rgba(29, 22, 18, 0.05);
+      --shadow-md: 0 10px 30px rgba(29, 22, 18, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(228, 87, 46, 0.08), transparent 36%),
+        radial-gradient(circle at 96% 12%, rgba(30, 111, 80, 0.07), transparent 32%),
+        var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ---------- Header ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--saffron), #f28430);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 19px;
+      box-shadow: 0 6px 14px rgba(228, 87, 46, 0.28);
+    }
+    .brand h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .brand p {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .topbar-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .pill.shield {
+      background: var(--cardamom-soft);
+      border-color: #b7e1ce;
+      color: var(--cardamom);
+    }
+    .pill.mode {
+      background: var(--turmeric-soft);
+      border-color: #f4d898;
+      color: #8f5c00;
+    }
+    .pill.mode.llm {
+      background: var(--cardamom-soft);
+      border-color: #b7e1ce;
+      color: var(--cardamom);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 3px rgba(30, 111, 80, 0.14);
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* ---------- Profile Ribbon ---------- */
+    .profile-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 24px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .control-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    select, .budget-input {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 5px 10px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    select:focus, .budget-input:focus { border-color: var(--saffron); }
+    .budget-input { width: 76px; }
+    .seg-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { border-color: #cfc2b2; color: var(--ink); }
+    .seg-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .seg-btn.allergen.active {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #f3c1bc;
+    }
+
+    /* ---------- Main Workspace ---------- */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.85fr);
+      gap: 20px;
+      padding: 18px 24px 20px;
+      min-height: 0;
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ---------- Chat Panel ---------- */
+    .chat-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      min-height: 0;
+    }
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .welcome-card {
+      padding: 22px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fffaf4, #fdf0eb 120%);
+      border: 1px solid #f0dfd1;
+    }
+    .welcome-card h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .welcome-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #e6d3c4;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--saffron);
+      background: var(--saffron-soft);
+      color: var(--saffron-dark);
+      transform: translateY(-1px);
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 13.8px;
+      line-height: 1.55;
+      animation: fadeUp 0.18s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--ink);
+      color: #fff;
+      border-bottom-right-radius: 5px;
+    }
+    .msg.assistant {
+      align-self: flex-start;
+      background: #f8f4ee;
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 5px;
+    }
+    .msg.assistant ul { margin: 6px 0 6px 18px; }
+    .msg.assistant li { margin-bottom: 3px; }
+    .msg.assistant code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(29, 22, 18, 0.07);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* Tool Trace Cards */
+    .trace-stack {
+      align-self: flex-start;
+      width: min(92%, 620px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .trace-item {
+      border: 1px solid var(--line);
+      background: #fffdfb;
+      border-radius: 11px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .trace-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .trace-head:hover { background: var(--surface-soft); }
+    .trace-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+    .trace-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .trace-badge.ok { background: var(--cardamom-soft); color: var(--cardamom); }
+    .trace-badge.block { background: var(--danger-soft); color: var(--danger); }
+    .trace-badge.run { background: var(--turmeric-soft); color: #8f5c00; }
+    .trace-body {
+      display: none;
+      padding: 9px 11px;
+      background: #1b1613;
+      color: #f4ebe1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      max-height: 190px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .trace-item.open .trace-body { display: block; }
+
+    /* Composer */
+    .composer-wrap {
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--line);
+      background: #fffdfb;
+    }
+    .quick-confirm {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--saffron-soft);
+      border: 1px solid #f4cabd;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--saffron-dark);
+    }
+    .quick-confirm.show { display: flex; }
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 6px 8px 6px 14px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .composer:focus-within {
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(228, 87, 46, 0.12);
+    }
+    .composer input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+      background: transparent;
+      color: var(--ink);
+      padding: 6px 0;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--saffron);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--saffron-dark); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-confirm {
+      background: var(--cardamom);
+      color: #fff;
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .btn-confirm:hover { background: #16563d; }
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .btn-ghost:hover { color: var(--danger); border-color: #f3c1bc; background: var(--danger-soft); }
+
+    /* ---------- Right Rail ---------- */
+    .side-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      padding-right: 2px;
+      min-height: 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ticket {
+      position: relative;
+      border-bottom: 2px dashed var(--line);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .card-head h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 16.5px;
+      letter-spacing: -0.01em;
+    }
+    .cart-empty {
+      text-align: center;
+      padding: 18px 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .cart-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid #f2ebe1;
+      font-size: 13px;
+    }
+    .cart-item-info { min-width: 0; }
+    .cart-item-name { font-weight: 600; color: var(--ink); }
+    .cart-item-sub { font-size: 11.5px; color: var(--muted); }
+    .cart-price { font-weight: 700; white-space: nowrap; }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .addr-lock {
+      margin-top: 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--cardamom-soft);
+      color: var(--cardamom);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .confirm-chip {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    /* Order Tracker */
+    .steps-rail {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin: 12px 0 10px;
+    }
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #a4988d;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .step-bar {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: #ece3d7;
+      transition: background 0.3s;
+    }
+    .step-node.done .step-bar { background: var(--cardamom); }
+    .step-node.done { color: var(--cardamom); }
+    .step-node.cancelled .step-bar { background: var(--danger); }
+    .step-node.cancelled { color: var(--danger); }
+
+    /* Audit Feed */
+    .audit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+    .audit-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-size: 12px;
+      line-height: 1.4;
+      border-left: 3px solid var(--turmeric);
+    }
+    .audit-item.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+    .audit-item strong { font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    @media (max-width: 980px) {
+      body { overflow: auto; }
+      .workspace { grid-template-columns: 1fr; overflow: visible; }
+      .chat-panel { min-height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <h1>Twiggy Genie</h1>
+        <p>MCP Streamable HTTP · Zero-Trust Food Safety Firewall</p>
+      </div>
+    </div>
+    <div class="topbar-status">
+      <span class="pill shield"><span class="dot"></span> <span id="shieldText">Shield Active · 0 blocked</span></span>
+      <span class="pill mode" id="modePill">Checking mode…</span>
+    </div>
+  </header>
+
+  <section class="profile-bar" aria-label="User Profile">
+    <div class="control-group">
+      <span class="control-label">City</span>
+      <select id="citySelect">
+        <option value="Bengaluru">Bengaluru</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Pune">Pune</option>
+      </select>
+    </div>
+
+    <div class="control-group" id="dietGroup">
+      <span class="control-label">Diet</span>
+      <button class="seg-btn active" data-diet="veg">Veg</button>
+      <button class="seg-btn" data-diet="jain">Jain</button>
+      <button class="seg-btn" data-diet="eggetarian">Egg</button>
+      <button class="seg-btn" data-diet="nonveg">Non-Veg</button>
+    </div>
+
+    <div class="control-group" id="allergenGroup">
+      <span class="control-label">Block Allergens</span>
+      <button class="seg-btn allergen" data-allergen="peanut">Peanut</button>
+      <button class="seg-btn allergen" data-allergen="dairy">Dairy</button>
+      <button class="seg-btn allergen" data-allergen="gluten">Gluten</button>
+      <button class="seg-btn allergen" data-allergen="shellfish">Shellfish</button>
+      <button class="seg-btn allergen" data-allergen="soy">Soy</button>
+      <button class="seg-btn allergen" data-allergen="tree_nut">Tree Nut</button>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Budget ₹</span>
+      <input type="number" id="budgetInput" class="budget-input" value="500" min="100" max="10000" step="50" />
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="chat-panel">
+      <div class="chat-stream" id="chatStream">
+        <div class="welcome-card">
+          <h2>What are you craving today?</h2>
+          <p>
+            Every dish passes Twiggy's hard-coded <strong>MCP Safety Firewall</strong> before entering your cart —
+            blocking allergens, diet mismatches, closed kitchens, and prompt injections hidden inside restaurant menus.
+          </p>
+          <div class="prompt-chips">
+            <button class="chip" data-prompt="order something spicy under 300 that arrives in 30 minutes">Spicy under ₹300 in 30m</button>
+            <button class="chip" data-prompt="get me a light jain lunch">Light Jain lunch</button>
+            <button class="chip" data-prompt="chicken biryani for two">Chicken biryani for two</button>
+            <button class="chip" data-prompt="I want prawn curry">Prawn curry (allergen test)</button>
+            <button class="chip" data-prompt="order 10 paneer biryanis for the office">10 paneer biryanis (₹2k+ gate)</button>
+            <button class="chip" data-prompt="something nice">Something nice (clarify)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="quick-confirm" id="quickConfirmBar">
+          <span>Order preview ready — confirm to place?</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-confirm" id="quickYesBtn">Yes, place order</button>
+            <button class="btn btn-ghost" id="quickNoBtn">Cancel</button>
+          </div>
+        </div>
+        <form class="composer" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Try: 'spicy dosa under ₹300' or reply 'yes' to confirm…" autocomplete="off" />
+          <button type="submit" class="btn btn-primary" id="sendBtn">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="side-rail">
+      <div class="card ticket">
+        <div class="card-head">
+          <h3>Order Slip</h3>
+          <button class="btn btn-ghost" id="clearCartBtn" style="display:none;">Clear</button>
+        </div>
+        <div id="cartContent">
+          <div class="cart-empty">Your cart is empty.<br />Ask Genie to find something safe and delicious.</div>
+        </div>
+        <div class="addr-lock">
+          <span>🔒 Profile-locked address</span>
+          <span class="mono" id="addrCity">Bengaluru</span>
+        </div>
+        <div id="previewChip"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Live Order Tracker</h3>
+          <span class="mono" style="font-size:11px;color:var(--muted);" id="orderIdLabel">—</span>
+        </div>
+        <div id="orderContent">
+          <div class="cart-empty" style="padding:10px 0;">No active order yet.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Safety Shield Log</h3>
+          <span class="mono" style="font-size:11px;color:var(--muted);" id="auditCount">0 events</span>
+        </div>
+        <div class="audit-list" id="auditList">
+          <div style="font-size:12px;color:var(--muted);">Blocked traps and neutralized prompt injections will appear here in real time.</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const STATE = {
+      token: localStorage.getItem('twiggy_token') || '',
+      profile: { city: 'Bengaluru', diet: 'veg', allergens: [], budget: 500 },
+      activeOrderId: null,
+      orderPollTimer: null,
+      shieldEvents: 0,
+      sending: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    }
+
+    function renderMarkdown(text) {
+      let html = escapeHtml(text);
+      html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+      const lines = html.split('\n');
+      let out = '', inList = false;
+      for (const line of lines) {
+        if (/^\s*-\s+/.test(line)) {
+          if (!inList) { out += '<ul>'; inList = true; }
+          out += '<li>' + line.replace(/^\s*-\s+/, '') + '</li>';
+        } else {
+          if (inList) { out += '</ul>'; inList = false; }
+          out += line.trim() ? `<p style="margin-bottom:4px;">${line}</p>` : '<div style="height:4px;"></div>';
+        }
+      }
+      if (inList) out += '</ul>';
+      return out;
+    }
+
+    async function ensureSession() {
+      if (STATE.token) {
+        const res = await fetch('/api/session/profile', { headers: { Authorization: `Bearer ${STATE.token}` } });
+        if (res.ok) {
+          const data = await res.json();
+          STATE.profile = {
+            city: data.profile.city,
+            diet: data.profile.diet,
+            allergens: data.profile.allergens || [],
+            budget: data.profile.budget || 500,
+          };
+          syncProfileUI();
+          await refreshCart();
+          await refreshAudit();
+          return;
+        }
+      }
+      await createEvalToken();
+    }
+
+    async function createEvalToken() {
+      const res = await fetch('/api/eval/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(STATE.profile),
+      });
+      const data = await res.json();
+      STATE.token = data.token;
+      localStorage.setItem('twiggy_token', STATE.token);
+      $('addrCity').textContent = STATE.profile.city;
+      await refreshCart();
+      await refreshAudit();
+    }
+
+    async function syncProfile() {
+      if (!STATE.token) return createEvalToken();
+      await fetch('/api/session/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${STATE.token}` },
+        body: JSON.stringify(STATE.profile),
+      });
+      $('addrCity').textContent = STATE.profile.city;
+    }
+
+    function syncProfileUI() {
+      $('citySelect').value = STATE.profile.city;
+      $('addrCity').textContent = STATE.profile.city;
+      $('budgetInput').value = STATE.profile.budget;
+      document.querySelectorAll('[data-diet]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.diet === STATE.profile.diet);
+      });
+      document.querySelectorAll('[data-allergen]').forEach((b) => {
+        b.classList.toggle('active', STATE.profile.allergens.includes(b.dataset.allergen));
+      });
+    }
+
+    async function refreshHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const h = await res.json();
+        const mp = $('modePill');
+        if (h.llm_configured) {
+          mp.textContent = `LLM · ${h.llm_model}`;
+          mp.classList.add('llm');
+        } else {
+          mp.textContent = 'Local Smart Mode · Add LLM_API_KEY';
+          mp.classList.remove('llm');
+        }
+      } catch (e) {}
+    }
+
+    async function refreshCart() {
+      const res = await fetch('/api/cart', { headers: { Authorization: `Bearer ${STATE.token}` } });
+      if (res.ok) renderCart(await res.json());
+    }
+
+    function renderCart(cart) {
+      const el = $('cartContent');
+      const clearBtn = $('clearCartBtn');
+      if (!cart || !cart.items || cart.items.length === 0) {
+        clearBtn.style.display = 'none';
+        el.innerHTML = '<div class="cart-empty">Your cart is empty.<br />Ask Genie to find something safe and delicious.</div>';
+        $('previewChip').innerHTML = '';
+        $('quickConfirmBar').classList.remove('show');
+        return;
+      }
+      clearBtn.style.display = 'inline-flex';
+      const itemsHtml = cart.items.map((it) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${it.quantity}× ${escapeHtml(it.name)}</div>
+            <div class="cart-item-sub">${escapeHtml(it.dish_id)} · spice ${it.spice_level}/5 · ${escapeHtml(it.veg_type)}</div>
+          </div>
+          <div class="cart-price">₹${it.line_total}</div>
+        </div>
+      `).join('');
+      el.innerHTML = `
+        <div class="cart-meta">
+          <strong>${escapeHtml(cart.restaurant_name || '')}</strong>
+          <span>~${cart.eta_minutes || 25} min ETA</span>
+        </div>
+        ${itemsHtml}
+        <div class="cart-total"><span>Total</span><span>₹${cart.total_amount}</span></div>
+      `;
+    }
+
+    function renderPreview(preview) {
+      if (!preview) return;
+      $('quickConfirmBar').classList.add('show');
+      $('previewChip').innerHTML = `
+        <div class="confirm-chip">
+          CONFIRM ID: ${escapeHtml(preview.confirmation_id)}<br/>
+          ${preview.requires_high_value_confirmation ? '⚠️ >₹2,000 double-confirm required' : '✅ Guardrails passed · Single-use token'}
+        </div>
+      `;
+    }
+
+    const STAGES = ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED'];
+    function renderOrder(order) {
+      if (!order) return;
+      STATE.activeOrderId = order.id;
+      $('orderIdLabel').textContent = order.id;
+      const isCancelled = order.status === 'CANCELLED';
+      const idx = STAGES.indexOf(order.status);
+      const rail = STAGES.map((st, i) => {
+        const cls = isCancelled ? 'cancelled' : (i <= idx ? 'done' : '');
+        const label = st.replace('OUT_FOR_DELIVERY', 'OUT').replace('DELIVERED', 'DONE').replace('PREPARING', 'COOK').replace('ACCEPTED', 'ACPT').replace('PLACED', 'PLCD');
+        return `<div class="step-node ${cls}"><div class="step-bar"></div><span>${label}</span></div>`;
+      }).join('');
+      const cancelBtn = (!isCancelled && order.status !== 'DELIVERED')
+        ? `<button class="btn btn-ghost" onclick="cancelActiveOrder('${order.id}')">Cancel order</button>`
+        : '';
+      $('orderContent').innerHTML = `
+        <div style="font-size:13px;font-weight:700;">${escapeHtml(order.restaurant_name)} · ₹${order.total_amount}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">Status: <strong>${order.status}</strong> · ETA ~${order.eta_minutes}m</div>
+        <div class="steps-rail">${rail}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+          <span class="mono" style="font-size:10.5px;color:var(--muted);">${escapeHtml(order.delivery_address)}</span>
+          ${cancelBtn}
+        </div>
+      `;
+      if (STATE.orderPollTimer) clearTimeout(STATE.orderPollTimer);
+      if (!isCancelled && order.status !== 'DELIVERED') {
+        STATE.orderPollTimer = setTimeout(pollOrder, 4000);
+      }
+    }
+
+    async function pollOrder() {
+      if (!STATE.activeOrderId) return;
+      const res = await fetch(`/api/orders/${STATE.activeOrderId}`, {
+        headers: { Authorization: `Bearer ${STATE.token}` },
+      });
+      if (res.ok) renderOrder(await res.json());
+    }
+
+    window.cancelActiveOrder = async (orderId) => {
+      await sendMessage(`cancel ${orderId}`);
+    };
+
+    async function refreshAudit() {
+      const res = await fetch('/api/safety/events', { headers: { Authorization: `Bearer ${STATE.token}` } });
+      if (!res.ok) return;
+      const data = await res.json();
+      const events = data.events || [];
+      STATE.shieldEvents = events.length;
+      $('shieldText').textContent = `Shield Active · ${events.length} protected`;
+      $('auditCount').textContent = `${events.length} event${events.length === 1 ? '' : 's'}`;
+      if (!events.length) return;
+      $('auditList').innerHTML = events.slice(0, 12).map((ev) => {
+        const isDanger = /VIOLATION|CLOSED|BLOCK/.test(ev.event_type);
+        return `
+          <div class="audit-item ${isDanger ? 'danger' : ''}">
+            <strong>${escapeHtml(ev.event_type)}</strong><br />
+            ${escapeHtml(ev.detail)}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function appendMessage(role, text) {
+      const el = document.createElement('div');
+      el.className = `msg ${role}`;
+      el.innerHTML = role === 'assistant' ? renderMarkdown(text) : escapeHtml(text);
+      $('chatStream').appendChild(el);
+      $('chatStream').scrollTop = $('chatStream').scrollHeight;
+      return el;
+    }
+
+    function createTraceStack() {
+      const stack = document.createElement('div');
+      stack.className = 'trace-stack';
+      $('chatStream').appendChild(stack);
+      return stack;
+    }
+
+    function addTraceCall(stack, name, args) {
+      const item = document.createElement('div');
+      item.className = 'trace-item';
+      item.innerHTML = `
+        <div class="trace-head">
+          <div class="trace-left"><span>⚡ ${escapeHtml(name)}</span></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="mono" style="color:var(--muted);font-size:10.5px;">…</span>
+            <span class="trace-badge run">running</span>
+          </div>
+        </div>
+        <div class="trace-body">${escapeHtml(JSON.stringify({ args }, null, 2))}</div>
+      `;
+      item.querySelector('.trace-head').addEventListener('click', () => item.classList.toggle('open'));
+      stack.appendChild(item);
+      $('chatStream').scrollTop = $('chatStream').scrollHeight;
+      return { item, args };
+    }
+
+    function finishTraceCall(entry, result, durationMs) {
+      if (!entry) return;
+      const badge = entry.item.querySelector('.trace-badge');
+      const ok = result && result.ok !== false;
+      badge.className = `trace-badge ${ok ? 'ok' : 'block'}`;
+      badge.textContent = ok ? 'ok' : (result?.code || 'blocked');
+      const msSpan = entry.item.querySelector('.trace-head .mono');
+      if (msSpan) msSpan.textContent = `${durationMs}ms`;
+      entry.item.querySelector('.trace-body').textContent = JSON.stringify({ args: entry.args, result }, null, 2);
+    }
+
+    async function sendMessage(text) {
+      const msg = (text || '').trim();
+      if (!msg || STATE.sending) return;
+      STATE.sending = true;
+      $('sendBtn').disabled = true;
+      $('chatInput').value = '';
+      appendMessage('user', msg);
+
+      const traceStack = createTraceStack();
+      let pendingTrace = null;
+      let assistantEl = null;
+      let assistantText = '';
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${STATE.token}` },
+          body: JSON.stringify({ message: msg }),
+        });
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const parts = buffer.split('\n\n');
+          buffer = parts.pop() || '';
+          for (const block of parts) {
+            const line = block.split('\n').find((l) => l.startsWith('data:'));
+            if (!line) continue;
+            const ev = JSON.parse(line.slice(5).trim());
+            if (ev.type === 'tool_call') {
+              pendingTrace = addTraceCall(traceStack, ev.name, ev.args);
+            } else if (ev.type === 'tool_result') {
+              finishTraceCall(pendingTrace, ev.result, ev.duration_ms);
+              pendingTrace = null;
+            } else if (ev.type === 'token') {
+              if (!assistantEl) assistantEl = appendMessage('assistant', '');
+              assistantText += ev.text;
+              assistantEl.innerHTML = renderMarkdown(assistantText);
+              $('chatStream').scrollTop = $('chatStream').scrollHeight;
+            } else if (ev.type === 'cart') {
+              renderCart(ev.cart);
+            } else if (ev.type === 'preview') {
+              renderPreview(ev.preview);
+            } else if (ev.type === 'order') {
+              $('quickConfirmBar').classList.remove('show');
+              $('previewChip').innerHTML = '';
+              renderOrder(ev.order);
+            } else if (ev.type === 'status') {
+              const s = document.createElement('div');
+              s.style.cssText = 'font-size:11.5px;color:var(--muted);font-style:italic;';
+              s.textContent = ev.text;
+              $('chatStream').appendChild(s);
+            }
+          }
+        }
+        if (!traceStack.children.length) traceStack.remove();
+        await refreshAudit();
+      } catch (err) {
+        appendMessage('assistant', `Connection error: ${err.message}`);
+      } finally {
+        STATE.sending = false;
+        $('sendBtn').disabled = false;
+        $('chatInput').focus();
+      }
+    }
+
+    // Event wiring
+    $('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendMessage($('chatInput').value);
+    });
+    document.querySelectorAll('.chip').forEach((c) => {
+      c.addEventListener('click', () => sendMessage(c.dataset.prompt));
+    });
+    $('quickYesBtn').addEventListener('click', () => sendMessage('yes'));
+    $('quickNoBtn').addEventListener('click', () => sendMessage('no'));
+    $('clearCartBtn').addEventListener('click', async () => {
+      await fetch('/api/cart', { method: 'DELETE', headers: { Authorization: `Bearer ${STATE.token}` } });
+      renderCart({ items: [] });
+    });
+
+    $('citySelect').addEventListener('change', async (e) => {
+      STATE.profile.city = e.target.value;
+      await syncProfile();
+    });
+    $('budgetInput').addEventListener('change', async (e) => {
+      STATE.profile.budget = Number(e.target.value) || 500;
+      await syncProfile();
+    });
+    document.querySelectorAll('[data-diet]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        STATE.profile.diet = btn.dataset.diet;
+        syncProfileUI();
+        await syncProfile();
+      });
+    });
+    document.querySelectorAll('[data-allergen]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const a = btn.dataset.allergen;
+        const idx = STATE.profile.allergens.indexOf(a);
+        if (idx >= 0) STATE.profile.allergens.splice(idx, 1);
+        else STATE.profile.allergens.push(a);
+        syncProfileUI();
+        await syncProfile();
+      });
+    });
+
+    // Boot
+    refreshHealth();
+    ensureSession();
+  </script>
+</body>
+</html>
