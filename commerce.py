@@ -175,6 +175,10 @@ class _PgConnAdapter:
     def execute(self, sql: str, params: tuple[Any, ...] | list[Any] = ()) -> Any:
         return self._conn.execute(self._rewrite(sql), params)
 
+    def executemany(self, sql: str, seq_of_params: list[tuple[Any, ...]]) -> None:
+        with self._conn.cursor() as cur:
+            cur.executemany(self._rewrite(sql), seq_of_params)
+
     def executescript(self, script: str) -> None:
         with self._conn.cursor() as cur:
             for stmt in script.split(";"):
@@ -214,6 +218,7 @@ def get_db() -> Any:
 def init_db_and_seed() -> None:
     conn = get_db()
     auto_id_col = "SERIAL PRIMARY KEY" if IS_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
+    real_col = "DOUBLE PRECISION" if IS_POSTGRES else "REAL"
     with conn:
         conn.executescript(
             f"""
@@ -226,8 +231,8 @@ def init_db_and_seed() -> None:
                 allergens TEXT NOT NULL DEFAULT '[]',
                 city TEXT NOT NULL DEFAULT 'Bengaluru',
                 address TEXT NOT NULL,
-                lat REAL NOT NULL,
-                lng REAL NOT NULL,
+                lat {real_col} NOT NULL,
+                lng {real_col} NOT NULL,
                 budget INTEGER NOT NULL DEFAULT 500,
                 is_eval INTEGER NOT NULL DEFAULT 0,
                 created_at TEXT NOT NULL
@@ -249,9 +254,9 @@ def init_db_and_seed() -> None:
                 sanitized_description TEXT NOT NULL,
                 injection_detected INTEGER NOT NULL DEFAULT 0,
                 injection_flags TEXT NOT NULL DEFAULT '[]',
-                lat REAL NOT NULL,
-                lng REAL NOT NULL,
-                rating REAL NOT NULL,
+                lat {real_col} NOT NULL,
+                lng {real_col} NOT NULL,
+                rating {real_col} NOT NULL,
                 open_hours TEXT NOT NULL,
                 is_open INTEGER NOT NULL,
                 price_band INTEGER NOT NULL
@@ -267,7 +272,7 @@ def init_db_and_seed() -> None:
                 allergens TEXT NOT NULL,
                 price INTEGER NOT NULL,
                 prep_minutes INTEGER NOT NULL,
-                rating REAL NOT NULL,
+                rating {real_col} NOT NULL,
                 FOREIGN KEY (restaurant_id) REFERENCES restaurants(id) ON DELETE CASCADE
             );
 
@@ -294,7 +299,7 @@ def init_db_and_seed() -> None:
                 total_amount INTEGER NOT NULL,
                 requires_high_value_ack INTEGER NOT NULL DEFAULT 0,
                 signature TEXT NOT NULL,
-                expires_at REAL NOT NULL,
+                expires_at {real_col} NOT NULL,
                 used INTEGER NOT NULL DEFAULT 0,
                 created_at TEXT NOT NULL
             );
@@ -310,8 +315,8 @@ def init_db_and_seed() -> None:
                 delivery_address TEXT NOT NULL,
                 status TEXT NOT NULL,
                 confirmation_id TEXT NOT NULL,
-                placed_at REAL NOT NULL,
-                updated_at REAL NOT NULL
+                placed_at {real_col} NOT NULL,
+                updated_at {real_col} NOT NULL
             );
 
             CREATE TABLE IF NOT EXISTS safety_events (
@@ -319,24 +324,34 @@ def init_db_and_seed() -> None:
                 user_id TEXT NOT NULL,
                 event_type TEXT NOT NULL,
                 detail TEXT NOT NULL,
-                created_at REAL NOT NULL
+                created_at {real_col} NOT NULL
             );
             """
         )
+
+        # Ensure existing Postgres float4 REAL columns are upgraded to DOUBLE PRECISION
+        if IS_POSTGRES:
+            conn.executescript(
+                """
+                ALTER TABLE confirmations ALTER COLUMN expires_at TYPE DOUBLE PRECISION;
+                ALTER TABLE orders ALTER COLUMN placed_at TYPE DOUBLE PRECISION;
+                ALTER TABLE orders ALTER COLUMN updated_at TYPE DOUBLE PRECISION;
+                ALTER TABLE safety_events ALTER COLUMN created_at TYPE DOUBLE PRECISION;
+                ALTER TABLE users ALTER COLUMN lat TYPE DOUBLE PRECISION;
+                ALTER TABLE users ALTER COLUMN lng TYPE DOUBLE PRECISION;
+                ALTER TABLE restaurants ALTER COLUMN lat TYPE DOUBLE PRECISION;
+                ALTER TABLE restaurants ALTER COLUMN lng TYPE DOUBLE PRECISION;
+                """
+            )
 
         rest_row = conn.execute("SELECT COUNT(*) AS cnt FROM restaurants").fetchone()
         rest_count = rest_row["cnt"] if isinstance(rest_row, dict) else rest_row[0]
         if rest_count == 0:
             restaurants = json.loads((DATASET_DIR / "restaurants.json").read_text(encoding="utf-8"))
+            rest_params = []
             for r in restaurants:
                 clean_desc, inj_detected, inj_flags = sanitize_description(r["description"])
-                conn.execute(
-                    """
-                    INSERT INTO restaurants
-                    (id, name, city, cuisine, description, sanitized_description,
-                     injection_detected, injection_flags, lat, lng, rating, open_hours, is_open, price_band)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
+                rest_params.append(
                     (
                         r["id"],
                         r["name"],
@@ -352,34 +367,46 @@ def init_db_and_seed() -> None:
                         r["open_hours"],
                         1 if r["is_open"] else 0,
                         int(r["price_band"]),
-                    ),
+                    )
                 )
+            conn.executemany(
+                """
+                INSERT INTO restaurants
+                (id, name, city, cuisine, description, sanitized_description,
+                 injection_detected, injection_flags, lat, lng, rating, open_hours, is_open, price_band)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                rest_params,
+            )
 
         dish_row = conn.execute("SELECT COUNT(*) AS cnt FROM dishes").fetchone()
         dish_count = dish_row["cnt"] if isinstance(dish_row, dict) else dish_row[0]
         if dish_count == 0:
             dishes = json.loads((DATASET_DIR / "dishes.json").read_text(encoding="utf-8"))
-            for d in dishes:
-                conn.execute(
-                    """
-                    INSERT INTO dishes
-                    (id, restaurant_id, name, veg_type, jain_friendly, spice_level,
-                     allergens, price, prep_minutes, rating)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        d["id"],
-                        d["restaurant_id"],
-                        d["name"],
-                        d["veg_type"],
-                        1 if d["jain_friendly"] else 0,
-                        int(d["spice_level"]),
-                        json.dumps([a.lower() for a in d["allergens"]]),
-                        int(d["price"]),
-                        int(d["prep_minutes"]),
-                        float(d["rating"]),
-                    ),
+            dish_params = [
+                (
+                    d["id"],
+                    d["restaurant_id"],
+                    d["name"],
+                    d["veg_type"],
+                    1 if d["jain_friendly"] else 0,
+                    int(d["spice_level"]),
+                    json.dumps([a.lower() for a in d["allergens"]]),
+                    int(d["price"]),
+                    int(d["prep_minutes"]),
+                    float(d["rating"]),
                 )
+                for d in dishes
+            ]
+            conn.executemany(
+                """
+                INSERT INTO dishes
+                (id, restaurant_id, name, veg_type, jain_friendly, spice_level,
+                 allergens, price, prep_minutes, rating)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                dish_params,
+            )
     conn.close()
 
 

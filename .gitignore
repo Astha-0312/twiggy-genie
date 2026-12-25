@@ -9,3 +9,7 @@ __pycache__/
 .DS_Store
 .vscode/
 *.log
+node_modules/
+.neon
+.neon
+node_modules/
