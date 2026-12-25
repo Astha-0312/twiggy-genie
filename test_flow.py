@@ -22,6 +22,7 @@ Tests:
 from __future__ import annotations
 
 import json
+import secrets
 import sys
 import httpx
 
@@ -207,9 +208,18 @@ def main() -> None:
         assert nv_cart["items"] == [], f"ISOLATION FAILURE: second user saw items {nv_cart['items']}"
         print("  [PASS] Per-user cart isolation verified")
 
-        # 11. Valid preview_order -> place_order -> track_order -> cancel_order
+        # 11. Valid preview_order (with Step 4 Safety Receipt) -> place_order -> track_order -> cancel_order
         prev = veg.call_tool("preview_order")
         assert prev["ok"] and prev["confirmation_id"].startswith("cnf_")
+        check_keys = {c["key"] for c in prev.get("safety_checks", [])}
+        assert {"allergy", "diet", "budget", "restaurant_open"}.issubset(check_keys), f"Missing safety checks: {check_keys}"
+        assert prev.get("hidden_dishes_count", 0) > 0, f"Expected hidden dishes for veg+peanut user: {prev}"
+        receipt = prev.get("safety_receipt", {})
+        assert receipt.get("hidden_by_allergen", {}).get("peanut", 0) > 0, f"Expected peanut hidden count: {receipt}"
+        print(
+            f"  [PASS] Safety Receipt verified: {prev['hidden_dishes_count']} hidden "
+            f"(peanut blocked: {receipt['hidden_by_allergen']['peanut']}, diet blocked: {receipt['hidden_by_diet']})"
+        )
         placed = veg.call_tool("place_order", {"confirmation_id": prev["confirmation_id"]})
         assert placed["ok"], f"place_order failed: {placed}"
         order_id = placed["order"]["id"]
@@ -237,7 +247,73 @@ def main() -> None:
         assert hv_ok["ok"]
         print(f"  [PASS] High-value (> ₹2,000) double-confirmation enforced ({hv_prev['total_amount']})")
 
-    print("\nALL STEP 1 CHECKS PASSED!")
+        # 13. Step 3 REST routes + veg_only search + two real accounts isolated
+        tag = secrets.token_hex(4)
+        email_a = f"alice_{tag}@example.com"
+        email_b = f"bob_{tag}@example.com"
+
+        sa = client.post(f"{BASE_URL}/api/signup", json={
+            "name": "Alice", "email": email_a, "password": "password123",
+            "diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500,
+        })
+        assert sa.status_code == 200, sa.text
+        tok_a = sa.json()["token"]
+        hdr_a = {"Authorization": f"Bearer {tok_a}"}
+
+        # Duplicate signup rejected
+        dup = client.post(f"{BASE_URL}/api/signup", json={
+            "name": "Alice2", "email": email_a, "password": "password123",
+        })
+        assert dup.status_code == 409
+
+        # Wrong password rejected
+        bad_login = client.post(f"{BASE_URL}/api/login", json={"email": email_a, "password": "wrongpassword"})
+        assert bad_login.status_code == 401
+
+        # Good login works
+        la = client.post(f"{BASE_URL}/api/login", json={"email": email_a, "password": "password123"})
+        assert la.status_code == 200 and la.json()["profile"]["email"] == email_a
+
+        sb = client.post(f"{BASE_URL}/api/signup", json={
+            "name": "Bob", "email": email_b, "password": "password123",
+            "diet": "nonveg", "allergens": [], "city": "Bengaluru", "budget": 800,
+        })
+        assert sb.status_code == 200, sb.text
+        hdr_b = {"Authorization": f"Bearer {sb.json()['token']}"}
+
+        # GET /api/restaurants with veg_only=true
+        rest_res = client.get(f"{BASE_URL}/api/restaurants?city=Bengaluru&veg_only=true", headers=hdr_a)
+        assert rest_res.status_code == 200
+        rest_data = rest_res.json()
+        assert rest_data["veg_only"] is True and rest_data["count"] > 0
+
+        # GET /api/restaurants/{id}/menu
+        menu_res = client.get(f"{BASE_URL}/api/restaurants/R001/menu?veg_only=true", headers=hdr_a)
+        assert menu_res.status_code == 200
+        menu_dishes = menu_res.json()["dishes"]
+        assert all(d["veg_type"] == "veg" for d in menu_dishes)
+
+        # POST /api/cart blocks unsafe dish for Alice (veg), allows for Bob (nonveg)
+        blocked_cart = client.post(f"{BASE_URL}/api/cart", headers=hdr_a, json={"dish_id": "D0002", "quantity": 1})
+        assert blocked_cart.status_code == 400
+        add_a = client.post(f"{BASE_URL}/api/cart", headers=hdr_a, json={"dish_id": "D0001", "quantity": 1})
+        assert add_a.status_code == 200
+        add_b = client.post(f"{BASE_URL}/api/cart", headers=hdr_b, json={"dish_id": "D0002", "quantity": 2})
+        assert add_b.status_code == 200
+
+        # Two accounts see separate carts
+        cart_a = client.get(f"{BASE_URL}/api/cart", headers=hdr_a).json()
+        cart_b = client.get(f"{BASE_URL}/api/cart", headers=hdr_b).json()
+        assert [i["dish_id"] for i in cart_a["items"]] == ["D0001"]
+        assert [i["dish_id"] for i in cart_b["items"]] == ["D0002"]
+
+        # GET /api/orders returns empty for Alice, 1 order for nv eval user
+        orders_a = client.get(f"{BASE_URL}/api/orders", headers=hdr_a).json()
+        orders_nv = client.get(f"{BASE_URL}/api/orders", headers={"Authorization": f"Bearer {nonveg_token}"}).json()
+        assert orders_a["count"] == 0 and orders_nv["count"] >= 1
+        print("  [PASS] Step 3 REST routes, veg_only filter, signup/login, and two-account cart/order isolation verified")
+
+    print("\nALL STEP 1 + STEP 3 CHECKS PASSED!")
 
 
 if __name__ == "__main__":
