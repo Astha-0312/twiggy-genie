@@ -939,6 +939,7 @@
           <span class="diet-dot" id="dietDot"></span>
           <span id="chipLabel">Bengaluru · Veg</span>
         </button>
+        <button class="btn btn-outline btn-sm" id="authNavBtn" style="border-radius:999px;padding:7px 14px;white-space:nowrap;">Sign in / Sign up</button>
         <button class="cart-btn" id="openCartBtn">
           <span>Cart</span>
           <span class="cart-badge" id="cartBadge">0</span>
@@ -1343,8 +1344,16 @@
       if (p.email) {
         $('signedInBanner').style.display = 'flex';
         $('signedInEmailText').textContent = `Signed in as ${p.name || p.email}`;
+        $('authNavBtn').textContent = `👤 ${p.name || p.email.split('@')[0]}`;
+        $('authNavBtn').style.background = 'var(--green-soft)';
+        $('authNavBtn').style.borderColor = '#b7e1ce';
+        $('authNavBtn').style.color = 'var(--green)';
       } else {
         $('signedInBanner').style.display = 'none';
+        $('authNavBtn').textContent = 'Sign in / Sign up';
+        $('authNavBtn').style.background = '';
+        $('authNavBtn').style.borderColor = '';
+        $('authNavBtn').style.color = '';
       }
     }
 
@@ -1782,10 +1791,13 @@
       const orders = data.orders || [];
       STATE.ordersLoaded = true;
       if (!orders.length) {
+        const signinCta = STATE.profile.email
+          ? ''
+          : `<button class="btn btn-outline" style="margin-top:14px;margin-left:8px;" onclick="openProfileModal('login')">Sign in for history</button>`;
         $('ordersList').innerHTML = `<div class="empty-state">
           <h3>No orders yet</h3>
-          <p>When you place an order, live kitchen updates will appear here.</p>
-          <button class="btn btn-primary" style="margin-top:14px;" onclick="switchView('discover')">Explore kitchens</button>
+          <p>${STATE.profile.email ? 'When you place an order, live kitchen updates will appear here.' : 'Sign in or create an account to save your order history, preferences, and usuals.'}</p>
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="switchView('discover')">Explore kitchens</button>${signinCta}
         </div>`;
         return;
       }
@@ -1870,6 +1882,7 @@
       $('profileModal').classList.add('open');
     };
     $('profileChip').addEventListener('click', () => openProfileModal('profile'));
+    $('authNavBtn').addEventListener('click', () => openProfileModal(STATE.profile.email ? 'profile' : 'login'));
     $('closeModalBtn').addEventListener('click', () => $('profileModal').classList.remove('open'));
     $('profileModal').addEventListener('click', (e) => { if (e.target === $('profileModal')) $('profileModal').classList.remove('open'); });
     document.querySelectorAll('[data-mtab]').forEach((b) => b.addEventListener('click', () => setModalTab(b.dataset.mtab)));
