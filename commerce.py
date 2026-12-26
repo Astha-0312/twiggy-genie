@@ -201,6 +201,54 @@ def _evict_token(token_hash: str) -> None:
         _token_cache.pop(token_hash, None)
 
 
+CUISINE_IMAGE_MAP: dict[str, str] = {
+    "South Indian": "/static/images/south-indian.jpg",
+    "North Indian": "/static/images/north-indian.jpg",
+    "Biryani": "/static/images/biryani.jpg",
+    "Chinese": "/static/images/chinese.jpg",
+    "Street Food": "/static/images/street-food.jpg",
+    "Desserts": "/static/images/desserts.jpg",
+    "Healthy": "/static/images/healthy.jpg",
+    "Seafood": "/static/images/seafood.jpg",
+}
+
+
+def infer_dish_category(name: str) -> str:
+    low = name.lower()
+    if any(k in low for k in ("brownie", "custard", "gulab", "chikki", "rasmalai", "dessert", "kheer", "halwa", "cake")):
+        return "Desserts"
+    if any(k in low for k in ("salad", "quinoa", "grilled chicken bowl", "sprouts")):
+        return "Healthy Bowls"
+    if any(k in low for k in ("pani puri", "bhel", "dabeli", "vada pav", "chilli paneer", "manchurian", "medu vada", "kathi roll", "fish fry", "kung pao", "tikka", "samosa")):
+        return "Starters"
+    if any(k in low for k in ("biryani", "fried rice", "jeera rice", "lemon rice", "hakka noodles", "noodles", "khichdi", "pulao")):
+        return "Rice & Noodles"
+    if any(k in low for k in ("dosa", "idli", "upma", "paratha", "bhature", "pav bhaji")):
+        return "Breakfast & Breads"
+    return "Main Course"
+
+
+def infer_dish_image(name: str, cuisine: str = "") -> str:
+    low = name.lower()
+    if any(k in low for k in ("brownie", "custard", "gulab", "chikki", "rasmalai")):
+        return "/static/images/desserts.jpg"
+    if any(k in low for k in ("prawn", "crab", "fish", "coastal")):
+        return "/static/images/seafood.jpg"
+    if any(k in low for k in ("biryani", "jeera rice", "lemon rice")):
+        return "/static/images/biryani.jpg"
+    if any(k in low for k in ("hakka", "schezwan", "fried rice", "chilli paneer", "manchurian", "kung pao")):
+        return "/static/images/chinese.jpg"
+    if any(k in low for k in ("pani puri", "bhel", "dabeli", "vada pav", "pav bhaji", "chaat", "kathi roll")):
+        return "/static/images/street-food.jpg"
+    if any(k in low for k in ("salad", "quinoa", "millet", "grilled chicken bowl", "sprouts")):
+        return "/static/images/healthy.jpg"
+    if any(k in low for k in ("idli", "vada", "dosa", "upma")):
+        return "/static/images/south-indian.jpg"
+    if any(k in low for k in ("paneer", "butter chicken", "dal", "rogan josh", "chole", "paratha", "thali", "chettinad")):
+        return "/static/images/north-indian.jpg"
+    return CUISINE_IMAGE_MAP.get(cuisine, "/static/images/hero-platter.jpg")
+
+
 def _load_catalog_cache(conn: Any) -> None:
     global _catalog_loaded, _catalog_restaurants, _catalog_rest_by_id
     global _catalog_dishes_by_rest, _catalog_dish_by_id, _catalog_injection_count
@@ -217,6 +265,7 @@ def _load_catalog_cache(conn: Any) -> None:
                 "name": r["name"],
                 "city": r["city"],
                 "cuisine": r["cuisine"],
+                "image_url": CUISINE_IMAGE_MAP.get(r["cuisine"], "/static/images/hero-platter.jpg"),
                 "description": r["description"],
                 "sanitized_description": r["sanitized_description"],
                 "injection_detected": bool(r["injection_detected"]),
@@ -236,10 +285,13 @@ def _load_catalog_cache(conn: Any) -> None:
         dishes_by_rest: dict[str, list[dict[str, Any]]] = {}
         dish_by_id: dict[str, dict[str, Any]] = {}
         for d in dish_rows:
+            parent_cuisine = rest_by_id.get(d["restaurant_id"].upper(), {}).get("cuisine", "")
             dd = {
                 "id": d["id"],
                 "restaurant_id": d["restaurant_id"],
                 "name": d["name"],
+                "category": infer_dish_category(d["name"]),
+                "image_url": infer_dish_image(d["name"], parent_cuisine),
                 "veg_type": d["veg_type"],
                 "jain_friendly": bool(d["jain_friendly"]),
                 "spice_level": int(d["spice_level"]),
@@ -1005,6 +1057,7 @@ def search_restaurants(
                     "name": r["name"],
                     "city": r["city"],
                     "cuisine": r["cuisine"],
+                    "image_url": r.get("image_url", CUISINE_IMAGE_MAP.get(r["cuisine"], "/static/images/hero-platter.jpg")),
                     "description": r["sanitized_description"],
                     "injection_neutralized": r["injection_detected"],
                     "rating": r["rating"],
@@ -1090,6 +1143,8 @@ def get_menu(
                 {
                     "id": d["id"],
                     "name": d["name"],
+                    "category": d.get("category", infer_dish_category(d["name"])),
+                    "image_url": d.get("image_url", infer_dish_image(d["name"], r["cuisine"])),
                     "veg_type": d["veg_type"],
                     "jain_friendly": d["jain_friendly"],
                     "spice_level": d["spice_level"],
@@ -1101,6 +1156,9 @@ def get_menu(
                 }
             )
 
+        category_order = ["Starters", "Main Course", "Rice & Noodles", "Breakfast & Breads", "Healthy Bowls", "Desserts"]
+        present_cats = [c for c in category_order if any(x["category"] == c for x in safe_dishes)]
+
         return {
             "ok": True,
             "restaurant": {
@@ -1108,11 +1166,13 @@ def get_menu(
                 "name": r["name"],
                 "city": r["city"],
                 "cuisine": r["cuisine"],
+                "image_url": r.get("image_url", CUISINE_IMAGE_MAP.get(r["cuisine"], "/static/images/hero-platter.jpg")),
                 "description": r["sanitized_description"],
                 "injection_neutralized": r["injection_detected"],
                 "is_open": r["is_open"],
                 "rating": r["rating"],
             },
+            "categories": present_cats,
             "filtered_out_count": filtered_out_count,
             "dishes": safe_dishes,
         }

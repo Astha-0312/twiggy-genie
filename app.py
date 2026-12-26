@@ -21,6 +21,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from mcp.server import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BaseModel, Field
@@ -234,7 +235,9 @@ async def mcp_auth_middleware(request: Request, call_next):
         finally:
             _current_user_id.reset(token_var)
     response = await call_next(request)
-    if path in ("/", "/break", "/break.html") or path.startswith("/api/"):
+    if path.startswith("/static/"):
+        response.headers["Cache-Control"] = "public, max-age=86400"
+    elif path in ("/", "/break", "/break.html") or path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
         response.headers["Pragma"] = "no-cache"
         response.headers["Expires"] = "0"
@@ -770,6 +773,11 @@ async def chat_stream(
 
     return StreamingResponse(event_gen(), media_type="text/event-stream")
 
+
+# Mount static food photography assets before root MCP mount
+STATIC_DIR = BASE_DIR / "static"
+STATIC_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 # Mount official MCP Streamable HTTP app at root so `/mcp` serves directly without redirects
 app.mount("/", mcp_asgi_app)

@@ -192,16 +192,105 @@
     /* ---------------- Hero ---------------- */
     .hero {
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       border-radius: 28px;
-      padding: 44px 40px 38px;
+      padding: 36px 38px;
       background:
-        radial-gradient(circle at 86% 18%, rgba(229, 77, 46, 0.18), transparent 42%),
-        radial-gradient(circle at 12% 90%, rgba(29, 111, 82, 0.14), transparent 38%),
-        linear-gradient(135deg, #fffdf9 0%, #fff4ec 100%);
+        radial-gradient(circle at 84% 24%, rgba(229, 77, 46, 0.16), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(29, 111, 82, 0.12), transparent 38%),
+        linear-gradient(135deg, #fffdf9 0%, #fff3e9 100%);
       border: 1px solid #f0dfd1;
       box-shadow: var(--shadow-sm);
       margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-copy { position: relative; z-index: 2; }
+    .platter-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 0.86;
+      max-width: 440px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+    .platter-ring {
+      position: relative;
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(145deg, #fffaf4, #f5dec9);
+      box-shadow: 0 24px 48px rgba(133, 66, 26, 0.16), inset 0 0 0 1px rgba(255,255,255,0.9);
+    }
+    .platter-center-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+    .platter-stage:hover .platter-center-img { transform: rotate(3deg) scale(1.03); }
+    .platter-item {
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 26px rgba(28, 22, 19, 0.16);
+      cursor: pointer;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.2s;
+      background: #fff;
+      z-index: 4;
+      padding: 0;
+      overflow: visible;
+    }
+    .platter-item img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .platter-item .p-tip {
+      position: absolute;
+      left: 50%;
+      bottom: -30px;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--ink);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    }
+    .platter-item:hover {
+      transform: scale(1.32) translateY(-10px);
+      box-shadow: 0 22px 38px rgba(229, 77, 46, 0.28);
+      border-color: var(--accent);
+      z-index: 20;
+    }
+    .platter-item:hover .p-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .pi-1 { top: -4%; left: 10%; }
+    .pi-2 { top: 2%; right: 4%; }
+    .pi-3 { bottom: 6%; left: 0%; }
+    .pi-4 { bottom: -4%; right: 10%; }
+    .pi-5 { top: 44%; right: -4%; width: 78px; height: 78px; }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+      .platter-stage { max-width: 300px; margin-top: 8px; }
+      .platter-item { width: 66px; height: 66px; }
+      .pi-5 { width: 58px; height: 58px; }
     }
     .hero-eyebrow {
       display: inline-flex;
@@ -372,25 +461,60 @@
       border-color: #dfd2c1;
     }
     .rest-art {
-      height: 132px;
-      padding: 16px;
+      height: 162px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       overflow: hidden;
+      background: #f0e8dd;
     }
-    .rest-emoji {
-      font-size: 54px;
-      line-height: 1;
+    .rest-photo {
       position: absolute;
-      right: 14px;
-      bottom: 8px;
-      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.14));
-      transition: transform 0.28s var(--ease);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease);
     }
-    .rest-card:hover .rest-emoji { transform: scale(1.08) rotate(-4deg); }
-    .art-badges { display: flex; justify-content: space-between; align-items: center; }
+    .rest-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,14,10,0.34) 0%, rgba(20,14,10,0.02) 48%, rgba(20,14,10,0.42) 100%);
+      pointer-events: none;
+    }
+    .rest-card:hover .rest-photo { transform: scale(1.07); }
+    .art-badges { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
+    .hover-hint {
+      position: relative;
+      z-index: 2;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.88);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.2s var(--ease);
+    }
+    .rest-card:hover .hover-hint { opacity: 1; transform: translateY(0); }
+    .hover-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #f79c3e);
+      z-index: 3;
+    }
+    .hover-progress.filling {
+      width: 100%;
+      transition: width 2s linear;
+    }
     .eta-badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -450,10 +574,67 @@
       100% { background-position: -200% 0; }
     }
 
-    /* ---------------- Genie Chat View ---------------- */
+    /* ---------------- Genie 3-Column Stage ---------------- */
+    .genie-stage {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr) 235px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .genie-stage { grid-template-columns: 1fr; }
+      .genie-rail { display: none; }
+    }
+    .genie-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 84px;
+    }
+    .rail-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding-left: 2px;
+    }
+    .crave-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.2s;
+    }
+    .crave-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: var(--shadow-sm);
+      border-color: #e6c6b8;
+    }
+    .crave-card img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s var(--ease);
+    }
+    .crave-card:hover img { transform: scale(1.08); }
+    .crave-info { padding: 9px 11px 10px; }
+    .crave-info strong { font-size: 13px; display: block; color: var(--ink); }
+    .crave-info span { font-size: 11.5px; color: var(--accent); font-weight: 700; }
+    .mini-cart-card {
+      background: linear-gradient(145deg, #fffdfb, #fff4ec);
+      border: 1px solid #f0dfd1;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+    .mini-cart-card h4 { font-family: 'Fraunces', Georgia, serif; font-size: 16px; margin-bottom: 4px; }
     .genie-shell {
-      max-width: 820px;
-      margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 26px;
@@ -461,8 +642,131 @@
       display: flex;
       flex-direction: column;
       height: calc(100vh - 138px);
-      min-height: 520px;
+      min-height: 540px;
       overflow: hidden;
+    }
+
+    /* ---------------- 60% Screen Quick-Menu Hover Modal ---------------- */
+    .quick-modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(24, 18, 14, 0.5);
+      backdrop-filter: blur(6px);
+    }
+    .quick-modal-wrap.open { display: grid; }
+    .quick-modal {
+      width: min(64vw, 940px);
+      height: min(68vh, 660px);
+      background: var(--surface);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      animation: popIn 0.24s var(--ease);
+    }
+    @media (max-width: 900px) {
+      .quick-modal { width: 94vw; height: 82vh; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .qm-hero {
+      position: relative;
+      height: 145px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .qm-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .qm-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,14,10,0.22), rgba(20,14,10,0.78));
+    }
+    .qm-hero-inner {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: #fff;
+    }
+    .qm-hero h3 { font-family: 'Fraunces', Georgia, serif; font-size: 26px; letter-spacing: -0.02em; }
+    .qm-cats {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--line);
+      background: #fffdfb;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .qm-cats::-webkit-scrollbar { display: none; }
+    .qm-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 22px 22px;
+    }
+    .qm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) { .qm-grid { grid-template-columns: 1fr; } }
+    .qm-dish {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffdfb;
+      transition: transform 0.18s var(--ease), border-color 0.18s;
+    }
+    .qm-dish:hover { transform: translateY(-2px); border-color: #dfcab8; }
+    .dish-thumb {
+      width: 70px;
+      height: 70px;
+      border-radius: 13px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--soft);
+    }
+    .dish-thumb-sm {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--soft);
+    }
+    .cat-heading {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 16.5px;
+      color: var(--ink);
+      margin: 14px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .cat-heading:first-child { margin-top: 2px; }
+    .qm-foot {
+      padding: 12px 22px;
+      border-top: 1px solid var(--line);
+      background: #fffdfb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
     }
     .genie-head {
       padding: 18px 22px;
@@ -952,21 +1256,50 @@
     <!-- ========== DISCOVER VIEW ========== -->
     <section class="view active" id="view-discover">
       <div class="hero">
-        <span class="hero-eyebrow">🌿 Personalized to your diet &amp; allergies</span>
-        <h1>Craving something delicious today?</h1>
-        <p>
-          Explore hand-picked kitchens near you or tell Genie what you're in the mood for — every dish is checked against your preferences automatically.
-        </p>
-        <form class="hero-search" id="heroSearchForm">
-          <input id="heroSearchInput" type="text" placeholder="Try “spicy veg under ₹300 in 30 mins” or “light jain lunch”…" />
-          <button type="button" class="icon-btn" id="heroMicBtn" title="Speak your order">🎤</button>
-          <button type="submit" class="btn btn-primary">Ask Genie</button>
-        </form>
-        <div class="hero-quick">
-          <button class="quick-pill" data-ask="order something spicy under 300 that arrives in 30 minutes">🌶️ Spicy under ₹300</button>
-          <button class="quick-pill" data-ask="get me a light jain lunch">🥗 Light Jain meal</button>
-          <button class="quick-pill" data-ask="tikha veg 300 ke andar">🇮🇳 Hinglish: Tikha veg</button>
-          <button class="quick-pill" data-ask="what is my usual?">↺ My usual</button>
+        <div class="hero-copy">
+          <span class="hero-eyebrow">🌿 Personalized to your diet &amp; allergies</span>
+          <h1>Craving something delicious today?</h1>
+          <p>
+            Explore hand-picked kitchens near you or tell Genie what you're in the mood for — every dish is checked against your preferences automatically.
+          </p>
+          <form class="hero-search" id="heroSearchForm">
+            <input id="heroSearchInput" type="text" placeholder="Try “spicy veg under ₹300 in 30 mins” or “light jain lunch”…" />
+            <button type="button" class="icon-btn" id="heroMicBtn" title="Speak your order">🎤</button>
+            <button type="submit" class="btn btn-primary">Ask Genie</button>
+          </form>
+          <div class="hero-quick">
+            <button class="quick-pill" data-ask="order something spicy under 300 that arrives in 30 minutes">🌶️ Spicy under ₹300</button>
+            <button class="quick-pill" data-ask="get me a light jain lunch">🥗 Light Jain meal</button>
+            <button class="quick-pill" data-ask="tikha veg 300 ke andar">🇮🇳 Hinglish: Tikha veg</button>
+            <button class="quick-pill" data-ask="what is my usual?">↺ My usual</button>
+          </div>
+        </div>
+
+        <!-- Interactive Royal Food Platter -->
+        <div class="platter-stage" aria-label="Featured Indian food platter">
+          <div class="platter-ring">
+            <img class="platter-center-img" src="/static/images/hero-platter.jpg" alt="Royal Indian Thali Platter" />
+          </div>
+          <button class="platter-item pi-1" data-ask="order crispy masala dosa" title="Masala Dosa">
+            <img src="/static/images/south-indian.jpg" alt="Masala Dosa" />
+            <span class="p-tip">Masala Dosa →</span>
+          </button>
+          <button class="platter-item pi-2" data-ask="biryani under 350" title="Hyderabadi Biryani">
+            <img src="/static/images/biryani.jpg" alt="Hyderabadi Biryani" />
+            <span class="p-tip">Biryani →</span>
+          </button>
+          <button class="platter-item pi-3" data-ask="spicy paneer dish under 350" title="Kadai Paneer">
+            <img src="/static/images/north-indian.jpg" alt="Kadai Paneer" />
+            <span class="p-tip">Kadai Paneer →</span>
+          </button>
+          <button class="platter-item pi-4" data-ask="a dessert under 150" title="Gulab Jamun">
+            <img src="/static/images/desserts.jpg" alt="Gulab Jamun" />
+            <span class="p-tip">Gulab Jamun →</span>
+          </button>
+          <button class="platter-item pi-5" data-ask="street food chaat under 250" title="Street Food Chaat">
+            <img src="/static/images/street-food.jpg" alt="Chaat" />
+            <span class="p-tip">Chaat →</span>
+          </button>
         </div>
       </div>
 
@@ -1005,40 +1338,82 @@
 
     <!-- ========== ASK GENIE VIEW ========== -->
     <section class="view" id="view-genie">
-      <div class="genie-shell">
-        <div class="genie-head">
-          <div class="genie-title">
-            <div class="genie-avatar">✨</div>
-            <div>
-              <h2>Genie, your food concierge</h2>
-              <p id="genieSub">Tailored to Bengaluru · Veg</p>
+      <div class="genie-stage">
+        <!-- Left Rail: Trending Cravings -->
+        <aside class="genie-rail" aria-label="Trending cravings">
+          <span class="rail-title">Trending Cravings</span>
+          <div class="crave-card" data-ask="biryani under 350">
+            <img src="/static/images/biryani.jpg" alt="Hyderabadi Biryani" />
+            <div class="crave-info"><strong>Royal Biryani</strong><span>Order via Genie →</span></div>
+          </div>
+          <div class="crave-card" data-ask="crispy masala dosa">
+            <img src="/static/images/south-indian.jpg" alt="Masala Dosa" />
+            <div class="crave-info"><strong>Masala Dosa</strong><span>South Indian favorite →</span></div>
+          </div>
+          <div class="crave-card" data-ask="street food chaat under 250">
+            <img src="/static/images/street-food.jpg" alt="Chaat Platter" />
+            <div class="crave-info"><strong>Evening Chaat</strong><span>Crispy &amp; tangy →</span></div>
+          </div>
+        </aside>
+
+        <!-- Center Chat Concierge -->
+        <div class="genie-shell">
+          <div class="genie-head">
+            <div class="genie-title">
+              <div class="genie-avatar">✨</div>
+              <div>
+                <h2>Genie, your food concierge</h2>
+                <p id="genieSub">Tailored to Bengaluru · Veg</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="icon-btn" id="speakerBtn" title="Toggle voice replies">🔇</button>
+              <button class="btn btn-outline btn-sm" onclick="openProfileModal('profile')">Preferences</button>
             </div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="icon-btn" id="speakerBtn" title="Toggle voice replies">🔇</button>
-            <button class="btn btn-outline btn-sm" onclick="openProfileModal('profile')">Preferences</button>
+
+          <div class="chat-feed" id="chatFeed">
+            <div class="bubble bot">
+              Hey! Tell me what you feel like eating — in English or Hinglish — and I'll find safe, tasty options and show you a summary before ordering.
+            </div>
+            <div class="hero-quick" style="margin-top:-4px;">
+              <button class="quick-pill" data-ask="order something spicy under 300 that arrives in 30 minutes">Spicy under ₹300</button>
+              <button class="quick-pill" data-ask="chicken biryani for two">Biryani for two</button>
+              <button class="quick-pill" data-ask="a dessert under 150">Sweet treat under ₹150</button>
+              <button class="quick-pill" data-ask="what is my usual?">My usual</button>
+            </div>
+          </div>
+
+          <div class="chat-composer">
+            <form class="composer-box" id="chatForm">
+              <button type="button" class="icon-btn" id="micBtn" title="Speak your order">🎤</button>
+              <input id="chatInput" type="text" placeholder="Message Genie… e.g. “mild dinner under ₹350” or “haan kar do”" autocomplete="off" />
+              <button type="submit" class="btn btn-primary btn-sm" id="sendBtn">Send</button>
+            </form>
           </div>
         </div>
 
-        <div class="chat-feed" id="chatFeed">
-          <div class="bubble bot">
-            Hey! Tell me what you feel like eating — in English or Hinglish — and I'll find safe, tasty options and show you a summary before ordering.
+        <!-- Right Rail: Fresh & Sweet + Live Cart -->
+        <aside class="genie-rail" aria-label="Quick picks and cart">
+          <div class="mini-cart-card">
+            <h4>Your Cart</h4>
+            <p id="miniCartText" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">0 items · ₹0</p>
+            <button class="btn btn-primary btn-sm" style="width:100%;" onclick="openCartDrawer()">Review &amp; Checkout</button>
           </div>
-          <div class="hero-quick" style="margin-top:-4px;">
-            <button class="quick-pill" data-ask="order something spicy under 300 that arrives in 30 minutes">Spicy under ₹300</button>
-            <button class="quick-pill" data-ask="chicken biryani for two">Biryani for two</button>
-            <button class="quick-pill" data-ask="a dessert under 150">Sweet treat under ₹150</button>
-            <button class="quick-pill" data-ask="what is my usual?">My usual</button>
+          <span class="rail-title">Fresh &amp; Sweet Picks</span>
+          <div class="crave-card" data-ask="healthy salad bowl under 350">
+            <img src="/static/images/healthy.jpg" alt="Healthy Grain Bowl" />
+            <div class="crave-info"><strong>Healthy Bowls</strong><span>Light &amp; wholesome →</span></div>
           </div>
-        </div>
-
-        <div class="chat-composer">
-          <form class="composer-box" id="chatForm">
-            <button type="button" class="icon-btn" id="micBtn" title="Speak your order">🎤</button>
-            <input id="chatInput" type="text" placeholder="Message Genie… e.g. “mild dinner under ₹350” or “haan kar do”" autocomplete="off" />
-            <button type="submit" class="btn btn-primary btn-sm" id="sendBtn">Send</button>
-          </form>
-        </div>
+          <div class="crave-card" data-ask="a dessert under 150">
+            <img src="/static/images/desserts.jpg" alt="Gulab Jamun" />
+            <div class="crave-info"><strong>Sweet Cravings</strong><span>Under ₹150 →</span></div>
+          </div>
+          <div class="crave-card" data-ask="spicy chinese noodles under 300">
+            <img src="/static/images/chinese.jpg" alt="Hakka Noodles" />
+            <div class="crave-info"><strong>Indo-Chinese</strong><span>Hot from the wok →</span></div>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -1058,6 +1433,31 @@
     Twiggy · Fresh food across Bengaluru, Mumbai, Delhi, Hyderabad, Chennai &amp; Pune ·
     <a href="/break.html">Safety Lab</a>
   </footer>
+
+  <!-- 60% Screen Quick-Menu Hover Popup -->
+  <div class="quick-modal-wrap" id="quickMenuWrap" role="dialog" aria-modal="true" aria-label="Quick Menu Preview">
+    <div class="quick-modal" id="quickMenuModal">
+      <div class="qm-hero">
+        <img id="qmHeroImg" src="/static/images/hero-platter.jpg" alt="" />
+        <div class="qm-hero-inner">
+          <div>
+            <h3 id="qmTitle">Kitchen Menu</h3>
+            <p id="qmMeta" style="font-size:13px;opacity:0.92;margin-top:3px;"></p>
+          </div>
+          <button class="icon-btn" style="background:rgba(255,255,255,0.92);border:none;" onclick="closeQuickMenu()" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="qm-cats" id="qmCats"></div>
+      <div class="qm-body" id="qmBody"></div>
+      <div class="qm-foot">
+        <span id="qmCartSummary" style="font-size:13.5px;font-weight:700;color:var(--ink);">0 items · ₹0</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="closeQuickMenu()">Keep browsing</button>
+          <button class="btn btn-primary btn-sm" onclick="closeQuickMenu();openCartDrawer();">View cart &amp; checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ========== BACKDROP + DRAWERS ========== -->
   <div class="backdrop" id="backdrop"></div>
@@ -1357,7 +1757,155 @@
       }
     }
 
-    // ---------------- Discover Restaurants (instant client-side filtering!) ----------------
+    const CUISINE_IMG = {
+      'South Indian': '/static/images/south-indian.jpg',
+      'North Indian': '/static/images/north-indian.jpg',
+      'Biryani': '/static/images/biryani.jpg',
+      'Chinese': '/static/images/chinese.jpg',
+      'Street Food': '/static/images/street-food.jpg',
+      'Desserts': '/static/images/desserts.jpg',
+      'Healthy': '/static/images/healthy.jpg',
+      'Seafood': '/static/images/seafood.jpg',
+    };
+    let hoverTimer = null;
+    let quickMenuRestId = null;
+    let quickMenuData = null;
+    let quickMenuCat = 'All';
+    const menuCache = {};
+
+    function cancelCardHover(el) {
+      if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
+      const bar = el && el.querySelector('.hover-progress');
+      if (bar) {
+        bar.classList.remove('filling');
+        bar.style.width = '0%';
+      }
+    }
+
+    function startCardHover(el, restId) {
+      cancelCardHover(el);
+      const bar = el.querySelector('.hover-progress');
+      if (bar) {
+        void bar.offsetWidth;
+        bar.classList.add('filling');
+      }
+      hoverTimer = setTimeout(() => {
+        cancelCardHover(el);
+        openQuickMenu(restId);
+      }, 2000);
+    }
+
+    async function fetchMenuData(restId) {
+      const key = `${restId}|${STATE.profile.diet}|${(STATE.profile.allergens || []).join(',')}|${STATE.filters.vegOnly}`;
+      if (menuCache[key]) return menuCache[key];
+      const params = new URLSearchParams();
+      if (STATE.filters.vegOnly) params.set('veg_only', 'true');
+      const res = await fetch(`/api/restaurants/${encodeURIComponent(restId)}/menu?${params}`, { headers: authHeaders() });
+      if (!res.ok) return null;
+      const data = await res.json();
+      menuCache[key] = data;
+      return data;
+    }
+
+    function syncCartSummaries() {
+      const cnt = STATE.cart.item_count || 0;
+      const tot = STATE.cart.total_amount || 0;
+      $('cartBadge').textContent = cnt;
+      if ($('miniCartText')) $('miniCartText').textContent = `${cnt} item${cnt === 1 ? '' : 's'} · ₹${tot}`;
+      if ($('qmCartSummary')) $('qmCartSummary').textContent = `${cnt} item${cnt === 1 ? '' : 's'} · ₹${tot}`;
+      syncMenuFooter();
+    }
+
+    window.closeQuickMenu = function () {
+      $('quickMenuWrap').classList.remove('open');
+      quickMenuRestId = null;
+    };
+    $('quickMenuWrap').addEventListener('click', (e) => {
+      if (e.target === $('quickMenuWrap')) closeQuickMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeQuickMenu(); closeDrawers(); }
+    });
+
+    window.openQuickMenu = async function (restId) {
+      quickMenuRestId = restId;
+      quickMenuCat = 'All';
+      $('qmTitle').textContent = 'Loading menu…';
+      $('qmMeta').textContent = '';
+      $('qmCats').innerHTML = '';
+      $('qmBody').innerHTML = '<div class="qm-grid"><div class="skeleton" style="height:100px;"></div><div class="skeleton" style="height:100px;"></div></div>';
+      syncCartSummaries();
+      $('quickMenuWrap').classList.add('open');
+
+      const data = await fetchMenuData(restId);
+      if (!data || quickMenuRestId !== restId) return;
+      quickMenuData = data;
+      const r = data.restaurant;
+      $('qmHeroImg').src = r.image_url || CUISINE_IMG[r.cuisine] || '/static/images/hero-platter.jpg';
+      $('qmTitle').textContent = r.name;
+      $('qmMeta').textContent = `${r.cuisine} · ★ ${Number(r.rating).toFixed(1)} · ${r.is_open ? 'Open now' : 'Closed'}${data.filtered_out_count > 0 ? ` · ${data.filtered_out_count} hidden for your diet/allergies` : ''}`;
+      renderQuickMenuBody();
+    };
+
+    window.setQuickCat = function (cat) {
+      quickMenuCat = cat;
+      renderQuickMenuBody();
+    };
+
+    function renderQuickMenuBody() {
+      if (!quickMenuData) return;
+      const cats = ['All', ...(quickMenuData.categories || [])];
+      $('qmCats').innerHTML = cats.map((c) =>
+        `<button class="pill-btn ${quickMenuCat === c ? 'active' : ''}" onclick="setQuickCat('${esc(c)}')">${esc(c)}</button>`
+      ).join('');
+
+      const dishes = (quickMenuData.dishes || []).filter((d) => quickMenuCat === 'All' || d.category === quickMenuCat);
+      if (!dishes.length) {
+        $('qmBody').innerHTML = `<div class="empty-state"><h3>No dishes in this category</h3><p>Try another category tab above.</p></div>`;
+        return;
+      }
+
+      const qtyMap = Object.fromEntries((STATE.cart.items || []).map((i) => [i.dish_id, i.quantity]));
+      const renderDishCard = (d) => {
+        const qty = qtyMap[d.id] || 0;
+        const spice = d.spice_level > 0 ? '🌶️'.repeat(Math.min(3, Math.ceil(d.spice_level / 2))) : 'Mild';
+        const jainTag = d.jain_friendly ? ' · Jain' : '';
+        const action = qty > 0
+          ? `<div class="stepper-btn">
+               <button onclick="updateCart('${esc(d.id)}', ${qty - 1}, true)">−</button>
+               <span>${qty}</span>
+               <button onclick="updateCart('${esc(d.id)}', ${qty + 1}, true)">+</button>
+             </div>`
+          : `<button class="btn btn-outline btn-sm" style="color:var(--accent);border-color:#f2cabf;" onclick="updateCart('${esc(d.id)}', 1, false)">Add</button>`;
+        const img = d.image_url || CUISINE_IMG[quickMenuData.restaurant.cuisine] || '/static/images/hero-platter.jpg';
+        return `
+          <div class="qm-dish">
+            <img class="dish-thumb" src="${esc(img)}" alt="${esc(d.name)}" loading="lazy" />
+            <div style="flex:1;min-width:0;">
+              <div class="dish-name" style="font-size:13.5px;"><span class="veg-mark ${esc(d.veg_type)}"></span>${esc(d.name)}</div>
+              <div class="dish-sub">${spice}${jainTag} · ~${d.eta_minutes}m · ★ ${Number(d.rating).toFixed(1)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                <strong style="font-size:13.5px;">₹${d.price}</strong>
+                ${action}
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      if (quickMenuCat === 'All' && (quickMenuData.categories || []).length > 1) {
+        $('qmBody').innerHTML = quickMenuData.categories.map((cat) => {
+          const group = dishes.filter((d) => d.category === cat);
+          if (!group.length) return '';
+          return `<div class="cat-heading">${esc(cat)}</div><div class="qm-grid">${group.map(renderDishCard).join('')}</div>`;
+        }).join('');
+      } else {
+        $('qmBody').innerHTML = `<div class="qm-grid">${dishes.map(renderDishCard).join('')}</div>`;
+      }
+      syncCartSummaries();
+    }
+
+    // ---------------- Discover Restaurants (real photos + 2s hover preview!) ----------------
     function renderRestaurants() {
       const grid = $('restaurantGrid');
       const list = STATE.allRestaurants.filter((r) => {
@@ -1376,16 +1924,21 @@
       }
 
       grid.innerHTML = list.map((r) => {
-        const art = CUISINE_ART[r.cuisine] || { grad: 'linear-gradient(135deg,#f3ede4,#e7d8c5)', emoji: '🍽️' };
+        const photo = r.image_url || CUISINE_IMG[r.cuisine] || '/static/images/hero-platter.jpg';
         const priceDots = '₹'.repeat(Math.max(1, Math.min(4, r.price_band || 2)));
         return `
-          <article class="rest-card" onclick="openMenu('${esc(r.id)}')">
-            <div class="rest-art" style="background:${art.grad};">
+          <article class="rest-card"
+            onmouseenter="startCardHover(this, '${esc(r.id)}')"
+            onmouseleave="cancelCardHover(this)"
+            onclick="cancelCardHover(this); openMenu('${esc(r.id)}')">
+            <div class="rest-art">
+              <img class="rest-photo" src="${esc(photo)}" alt="${esc(r.cuisine)} food from ${esc(r.name)}" loading="lazy" />
               <div class="art-badges">
                 <span class="eta-badge">~${r.eta_minutes} min</span>
                 <span class="rating-badge">★ ${Number(r.rating).toFixed(1)}</span>
               </div>
-              <div class="rest-emoji">${art.emoji}</div>
+              <span class="hover-hint">Hold 2s for quick menu</span>
+              <div class="hover-progress"></div>
             </div>
             <div class="rest-body">
               <div class="rest-name">${esc(r.name)}</div>
@@ -1436,7 +1989,7 @@
       renderRestaurants();
     });
 
-    // ---------------- Restaurant Menu Drawer ----------------
+    // ---------------- Restaurant Menu Drawer (categorized + dish photos!) ----------------
     window.openMenu = async function (restId) {
       STATE.activeMenuRestId = restId;
       $('menuTitle').textContent = 'Loading menu…';
@@ -1445,11 +1998,8 @@
       $('menuFoot').style.display = 'none';
       openDrawer('menuDrawer');
 
-      const params = new URLSearchParams();
-      if (STATE.filters.vegOnly) params.set('veg_only', 'true');
-      const res = await fetch(`/api/restaurants/${encodeURIComponent(restId)}/menu?${params}`, { headers: authHeaders() });
-      if (!res.ok) { $('menuBody').innerHTML = '<p style="color:var(--muted);">Menu unavailable right now.</p>'; return; }
-      const data = await res.json();
+      const data = await fetchMenuData(restId);
+      if (!data) { $('menuBody').innerHTML = '<p style="color:var(--muted);">Menu unavailable right now.</p>'; return; }
       const r = data.restaurant;
       $('menuTitle').textContent = r.name;
       $('menuMeta').textContent = `${r.cuisine} · ★ ${Number(r.rating).toFixed(1)} · ${r.is_open ? 'Open now' : 'Currently closed'}`;
@@ -1465,10 +2015,11 @@
       }
 
       const qtyMap = Object.fromEntries((STATE.cart.items || []).map((i) => [i.dish_id, i.quantity]));
-      const rows = dishes.map((d) => {
+      const renderRow = (d) => {
         const qty = qtyMap[d.id] || 0;
         const spice = d.spice_level > 0 ? '🌶️'.repeat(Math.min(3, Math.ceil(d.spice_level / 2))) : 'Mild';
         const jainTag = d.jain_friendly ? ' · Jain' : '';
+        const img = d.image_url || CUISINE_IMG[r.cuisine] || '/static/images/hero-platter.jpg';
         const action = qty > 0
           ? `<div class="stepper-btn">
                <button onclick="updateCart('${esc(d.id)}', ${qty - 1}, true)">−</button>
@@ -1478,16 +2029,27 @@
           : `<button class="btn btn-outline btn-sm" style="color:var(--accent);border-color:#f2cabf;" onclick="updateCart('${esc(d.id)}', 1, false)">Add</button>`;
         return `
           <div class="dish-row">
-            <div>
-              <div class="dish-name"><span class="veg-mark ${esc(d.veg_type)}"></span>${esc(d.name)}</div>
-              <div class="dish-sub">${spice}${jainTag} · ~${d.eta_minutes} min · ★ ${Number(d.rating).toFixed(1)}</div>
-              <div class="dish-price">₹${d.price}</div>
+            <div style="display:flex;gap:11px;align-items:center;min-width:0;flex:1;">
+              <img class="dish-thumb-sm" src="${esc(img)}" alt="${esc(d.name)}" loading="lazy" />
+              <div style="min-width:0;">
+                <div class="dish-name"><span class="veg-mark ${esc(d.veg_type)}"></span>${esc(d.name)}</div>
+                <div class="dish-sub">${spice}${jainTag} · ~${d.eta_minutes} min · ★ ${Number(d.rating).toFixed(1)}</div>
+                <div class="dish-price">₹${d.price}</div>
+              </div>
             </div>
             ${action}
           </div>
         `;
+      };
+
+      const cats = data.categories || ['Menu'];
+      const grouped = cats.map((cat) => {
+        const group = data.categories ? dishes.filter((d) => d.category === cat) : dishes;
+        if (!group.length) return '';
+        return `<div class="cat-heading">${esc(cat)}</div>${group.map(renderRow).join('')}`;
       }).join('');
-      $('menuBody').innerHTML = `${note}<div style="margin-top:8px;">${rows}</div>`;
+
+      $('menuBody').innerHTML = `${note}<div style="margin-top:8px;">${grouped}</div>`;
       syncMenuFooter();
     };
 
@@ -1502,8 +2064,7 @@
       const res = await fetch('/api/cart', { headers: authHeaders() });
       if (!res.ok) return;
       STATE.cart = await res.json();
-      $('cartBadge').textContent = STATE.cart.item_count || 0;
-      syncMenuFooter();
+      syncCartSummaries();
       if ($('cartDrawer').classList.contains('open')) renderCartDrawer();
     }
 
@@ -1521,9 +2082,9 @@
       STATE.cart = data.cart;
       STATE.preview = null;
       STATE.highValAcked = false;
-      $('cartBadge').textContent = STATE.cart.item_count || 0;
+      syncCartSummaries();
       toast(quantity > 0 ? `Updated ${data.added_dish}` : 'Removed from cart', 'ok');
-      syncMenuFooter();
+      if ($('quickMenuWrap').classList.contains('open')) renderQuickMenuBody();
       if ($('menuDrawer').classList.contains('open') && STATE.activeMenuRestId) openMenu(STATE.activeMenuRestId);
       if ($('cartDrawer').classList.contains('open')) renderCartDrawer();
     };
@@ -1533,8 +2094,7 @@
       STATE.cart = { items: [], item_count: 0, total_amount: 0 };
       STATE.preview = null;
       STATE.highValAcked = false;
-      $('cartBadge').textContent = '0';
-      syncMenuFooter();
+      syncCartSummaries();
       renderCartDrawer();
     };
 
@@ -1953,6 +2513,7 @@
       const data = await res.json();
       if (!res.ok) return showModalErr(data.detail || 'Could not save preferences');
       STATE.preview = null;
+      Object.keys(menuCache).forEach((k) => delete menuCache[k]);
       applyProfile(data.profile);
       await Promise.all([loadRestaurants(), refreshCart()]);
       showModalOk('Preferences saved!');
@@ -2023,6 +2584,7 @@
       STATE.preview = null;
       STATE.ordersLoaded = false;
       STATE.restaurantsLoadedKey = '';
+      Object.keys(menuCache).forEach((k) => delete menuCache[k]);
       $('chatFeed').innerHTML = `<div class="bubble bot">Hey! Tell me what you feel like eating — in English or Hinglish — and I'll find safe, tasty options and show you a summary before ordering.</div>`;
     }
 
