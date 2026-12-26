@@ -26,7 +26,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BaseModel, Field
 
 import commerce
-from genie import run_genie_turn
+from genie import CONVERSATIONS, PENDING_CONFIRM, run_genie_turn
 
 load_dotenv()
 
@@ -220,7 +220,8 @@ app.add_middleware(GZipMiddleware, minimum_size=500)
 
 @app.middleware("http")
 async def mcp_auth_middleware(request: Request, call_next):
-    if request.url.path == "/mcp" or request.url.path.startswith("/mcp/"):
+    path = request.url.path
+    if path == "/mcp" or path.startswith("/mcp/"):
         uid = commerce.resolve_user_from_token(_extract_bearer(request.headers.get("authorization")))
         if not uid:
             return JSONResponse(
@@ -232,7 +233,12 @@ async def mcp_auth_middleware(request: Request, call_next):
             return await call_next(request)
         finally:
             _current_user_id.reset(token_var)
-    return await call_next(request)
+    response = await call_next(request)
+    if path in ("/", "/break", "/break.html") or path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
 
 
 # ---------------- Request Models ----------------
@@ -356,6 +362,10 @@ def login_route(body: LoginRequest):
 @app.post("/api/logout")
 def logout_route(authorization: str | None = Header(default=None)):
     raw = _extract_bearer(authorization)
+    uid = commerce.resolve_user_from_token(raw)
+    if uid:
+        CONVERSATIONS.pop(uid, None)
+        PENDING_CONFIRM.pop(uid, None)
     commerce.revoke_token(raw)
     return {"ok": True}
 

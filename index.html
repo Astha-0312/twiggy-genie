@@ -1243,8 +1243,11 @@
     const STAGES = ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED'];
     const STAGE_LABELS = { PLACED: 'Placed', ACCEPTED: 'Accepted', PREPARING: 'Cooking', OUT_FOR_DELIVERY: 'On the way', DELIVERED: 'Delivered' };
 
+    // Wipe any legacy shared localStorage token so every new tab starts completely fresh
+    try { localStorage.removeItem('twiggy_token'); } catch (e) {}
+
     const STATE = {
-      token: localStorage.getItem('twiggy_token') || '',
+      token: sessionStorage.getItem('twiggy_token') || '',
       profile: { name: '', email: '', city: 'Bengaluru', diet: 'veg', allergens: [], budget: 500, address: '' },
       cart: { items: [], item_count: 0, total_amount: 0 },
       preview: null,
@@ -1325,7 +1328,7 @@
       });
       const data = await res.json();
       STATE.token = data.token;
-      localStorage.setItem('twiggy_token', STATE.token);
+      sessionStorage.setItem('twiggy_token', STATE.token);
       applyProfile(data.profile);
       await Promise.all([loadRestaurants(), refreshCart(), loadOrders()]);
     }
@@ -1924,7 +1927,7 @@
       const data = await res.json();
       if (!res.ok) return showModalErr(data.detail || 'Incorrect email or password');
       STATE.token = data.token;
-      localStorage.setItem('twiggy_token', STATE.token);
+      sessionStorage.setItem('twiggy_token', STATE.token);
       resetChat();
       applyProfile(data.profile);
       await Promise.all([loadRestaurants(), refreshCart(), loadOrders()]);
@@ -1953,7 +1956,7 @@
       const data = await res.json();
       if (!res.ok) return showModalErr(data.detail || 'Could not create account');
       STATE.token = data.token;
-      localStorage.setItem('twiggy_token', STATE.token);
+      sessionStorage.setItem('twiggy_token', STATE.token);
       resetChat();
       applyProfile(data.profile);
       await Promise.all([loadRestaurants(), refreshCart(), loadOrders()]);
@@ -1965,7 +1968,7 @@
     $('logoutBtn').addEventListener('click', async () => {
       await fetch('/api/logout', { method: 'POST', headers: authHeaders() });
       STATE.token = '';
-      localStorage.removeItem('twiggy_token');
+      sessionStorage.removeItem('twiggy_token');
       resetChat();
       await createGuestSession();
       $('profileModal').classList.remove('open');
