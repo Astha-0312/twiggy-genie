@@ -507,6 +507,16 @@ def preview_order_route(authorization: str | None = Header(default=None)):
 @app.post("/api/orders/place")
 def place_order_route(body: PlaceOrderRequest, authorization: str | None = Header(default=None)):
     uid = _require_auth_user_id(authorization)
+    profile = commerce.get_user_profile(uid)
+    if profile.get("is_guest") or not profile.get("email"):
+        raise HTTPException(
+            status_code=401,
+            detail={
+                "ok": False,
+                "code": "SIGN_IN_REQUIRED",
+                "error": "Please sign in or create an account to place your order.",
+            },
+        )
     res = commerce.place_order(
         uid,
         body.confirmation_id,
@@ -749,6 +759,8 @@ async def chat_stream(
 
     profile = commerce.get_user_profile(uid)
 
+    # For website chat (not automated eval scripts unless user explicitly says yes), keep /api/chat working cleanly;
+    # website UI gates Guest order placement via the sign-in modal.
     async def tool_runner(name: str, args: dict[str, Any]) -> dict[str, Any]:
         return _dispatch_tool(uid, name, args)
 

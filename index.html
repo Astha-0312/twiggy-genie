@@ -1602,12 +1602,20 @@
 
       if (!STATE.preview) {
         $('cartFoot').innerHTML = `<button class="btn btn-primary" style="width:100%;" onclick="runCheckoutPreview()">Review order · ₹${c.total_amount}</button>`;
+      } else if (!STATE.profile.email) {
+        $('cartFoot').innerHTML = `<button class="btn btn-primary" style="width:100%;" onclick="promptSignInToOrder()">Sign in to place order · ₹${c.total_amount}</button>`;
       } else if (STATE.preview.requires_high_value_confirmation && !STATE.highValAcked) {
         $('cartFoot').innerHTML = `<button class="btn btn-primary" style="width:100%;background:var(--amber);" onclick="ackHighValue()">Confirm large order (₹${c.total_amount})</button>`;
       } else {
         $('cartFoot').innerHTML = `<button class="btn btn-green" style="width:100%;" onclick="placeOrderNow()">Place order · ₹${c.total_amount}</button>`;
       }
     }
+
+    window.promptSignInToOrder = function () {
+      toast('Please sign in or create an account to place your order', 'err');
+      openProfileModal('login');
+      showModalErr('Sign in or create an account to place your order.');
+    };
 
     window.runCheckoutPreview = async function () {
       const res = await fetch('/api/orders/preview', { method: 'POST', headers: authHeaders() });
@@ -1626,6 +1634,10 @@
     };
     window.placeOrderNow = async function () {
       if (!STATE.preview) return;
+      if (!STATE.profile.email) {
+        promptSignInToOrder();
+        return;
+      }
       const res = await fetch('/api/orders/place', {
         method: 'POST',
         headers: authHeaders({ 'Content-Type': 'application/json' }),
@@ -1635,6 +1647,10 @@
         }),
       });
       const data = await res.json();
+      if (res.status === 401) {
+        promptSignInToOrder();
+        return;
+      }
       if (!res.ok) {
         toast((data.detail && data.detail.error) || 'Could not place order', 'err');
         return;
@@ -1671,6 +1687,17 @@
     async function sendToGenie(raw) {
       const msg = (raw || '').trim();
       if (!msg || STATE.sending) return;
+
+      // Require sign-in before placing an order from the website
+      const confirmRe = /^\s*(yes|yep|yeah|yup|confirm|confirmed|place\s+(?:the\s+)?order|go\s+ahead|order\s+it|proceed|do\s+it|yes\s+confirm|ok\s+order|sure|haan\s+kar\s+do|ha\s+kar\s+do|haanji|haan\s+ji|haan|order\s+kar\s+do|kar\s+do|bhej\s+do|theek\s+hai\s+kar\s+do|pakka|chalega)\b[\s!.,]*$/i;
+      if (!STATE.profile.email && STATE.preview && confirmRe.test(msg)) {
+        appendBubble('user', msg);
+        appendBubble('bot', 'Please **sign in** or **create an account** first to place your order.');
+        $('chatInput').value = '';
+        promptSignInToOrder();
+        return;
+      }
+
       STATE.sending = true;
       $('sendBtn').disabled = true;
       $('chatInput').value = '';
@@ -1759,7 +1786,9 @@
           ${hvTag}
         </div>
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-green btn-sm" style="flex:1;" onclick="sendToGenie('yes')">Place order · ₹${p.total_amount}</button>
+          ${STATE.profile.email
+            ? `<button class="btn btn-green btn-sm" style="flex:1;" onclick="sendToGenie('yes')">Place order · ₹${p.total_amount}</button>`
+            : `<button class="btn btn-primary btn-sm" style="flex:1;" onclick="promptSignInToOrder()">Sign in to place order · ₹${p.total_amount}</button>`}
           <button class="btn btn-outline btn-sm" onclick="openCartDrawer()">Edit cart</button>
         </div>
       `;
