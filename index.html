@@ -513,7 +513,7 @@
     }
     .hover-progress.filling {
       width: 100%;
-      transition: width 2s linear;
+      transition: width 1s linear;
     }
     .eta-badge {
       padding: 4px 10px;
@@ -659,8 +659,8 @@
     }
     .quick-modal-wrap.open { display: grid; }
     .quick-modal {
-      width: min(64vw, 940px);
-      height: min(68vh, 660px);
+      width: min(82vw, 1180px);
+      height: min(82vh, 780px);
       background: var(--surface);
       border-radius: 26px;
       overflow: hidden;
@@ -670,7 +670,7 @@
       animation: popIn 0.24s var(--ease);
     }
     @media (max-width: 900px) {
-      .quick-modal { width: 94vw; height: 82vh; }
+      .quick-modal { width: 95vw; height: 88vh; }
     }
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.94) translateY(10px); }
@@ -678,7 +678,7 @@
     }
     .qm-hero {
       position: relative;
-      height: 145px;
+      height: 175px;
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -718,15 +718,16 @@
     }
     .qm-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
+    @media (max-width: 1080px) { .qm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 720px) { .qm-grid { grid-template-columns: 1fr; } }
     .qm-dish {
       display: flex;
-      gap: 12px;
+      gap: 13px;
       align-items: center;
-      padding: 10px;
+      padding: 12px;
       border: 1px solid var(--line);
       border-radius: 16px;
       background: #fffdfb;
@@ -734,9 +735,9 @@
     }
     .qm-dish:hover { transform: translateY(-2px); border-color: #dfcab8; }
     .dish-thumb {
-      width: 70px;
-      height: 70px;
-      border-radius: 13px;
+      width: 84px;
+      height: 84px;
+      border-radius: 14px;
       object-fit: cover;
       flex-shrink: 0;
       background: var(--soft);
@@ -1792,7 +1793,7 @@
       hoverTimer = setTimeout(() => {
         cancelCardHover(el);
         openQuickMenu(restId);
-      }, 2000);
+      }, 1000);
     }
 
     async function fetchMenuData(restId) {
@@ -1937,7 +1938,7 @@
                 <span class="eta-badge">~${r.eta_minutes} min</span>
                 <span class="rating-badge">★ ${Number(r.rating).toFixed(1)}</span>
               </div>
-              <span class="hover-hint">Hold 2s for quick menu</span>
+              <span class="hover-hint">Hold 1s for quick menu</span>
               <div class="hover-progress"></div>
             </div>
             <div class="rest-body">
