@@ -1251,6 +1251,9 @@
       highValAcked: false,
       filters: { cuisine: '', vegOnly: false, under300: false },
       activeMenuRestId: null,
+      allRestaurants: [],
+      restaurantsLoadedKey: '',
+      ordersLoaded: false,
       eventSources: {},
       sending: false,
     };
@@ -1294,8 +1297,8 @@
     window.switchView = function (view) {
       document.querySelectorAll('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.view === view));
       document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
-      if (view === 'orders') loadOrders();
-      if (view === 'discover') loadRestaurants();
+      if (view === 'orders' && !STATE.ordersLoaded) loadOrders();
+      if (view === 'discover' && !STATE.allRestaurants.length) loadRestaurants();
       if (view === 'genie') $('chatInput').focus();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -1342,18 +1345,14 @@
       }
     }
 
-    // ---------------- Discover Restaurants ----------------
-    async function loadRestaurants() {
+    // ---------------- Discover Restaurants (instant client-side filtering!) ----------------
+    function renderRestaurants() {
       const grid = $('restaurantGrid');
-      const params = new URLSearchParams({ city: STATE.profile.city, open_only: 'true', limit: '24' });
-      if (STATE.filters.cuisine) params.set('cuisine', STATE.filters.cuisine);
-      if (STATE.filters.vegOnly) params.set('veg_only', 'true');
-      if (STATE.filters.under300) params.set('max_price', '300');
-
-      const res = await fetch(`/api/restaurants?${params}`, { headers: authHeaders() });
-      if (!res.ok) return;
-      const data = await res.json();
-      const list = data.restaurants || [];
+      const list = STATE.allRestaurants.filter((r) => {
+        if (STATE.filters.cuisine && r.cuisine !== STATE.filters.cuisine) return false;
+        if (STATE.filters.under300 && r.min_dish_price > 300) return false;
+        return true;
+      });
       $('restaurantsCount').textContent = `${list.length} open now`;
 
       if (!list.length) {
@@ -1389,23 +1388,40 @@
       }).join('');
     }
 
+    async function loadRestaurants(force = false) {
+      const key = `${STATE.profile.city}|${STATE.profile.diet}|${(STATE.profile.allergens || []).join(',')}|${STATE.filters.vegOnly}`;
+      if (!force && STATE.restaurantsLoadedKey === key && STATE.allRestaurants.length) {
+        renderRestaurants();
+        return;
+      }
+      const params = new URLSearchParams({ city: STATE.profile.city, open_only: 'true', limit: '30' });
+      if (STATE.filters.vegOnly) params.set('veg_only', 'true');
+
+      const res = await fetch(`/api/restaurants?${params}`, { headers: authHeaders() });
+      if (!res.ok) return;
+      const data = await res.json();
+      STATE.allRestaurants = data.restaurants || [];
+      STATE.restaurantsLoadedKey = key;
+      renderRestaurants();
+    }
+
     document.querySelectorAll('#cuisineStrip .pill-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#cuisineStrip .pill-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         STATE.filters.cuisine = btn.dataset.cuisine;
-        loadRestaurants();
+        renderRestaurants();
       });
     });
     $('vegToggle').addEventListener('click', () => {
       STATE.filters.vegOnly = !STATE.filters.vegOnly;
       $('vegToggle').classList.toggle('active', STATE.filters.vegOnly);
-      loadRestaurants();
+      loadRestaurants(true);
     });
     $('under300Toggle').addEventListener('click', () => {
       STATE.filters.under300 = !STATE.filters.under300;
       $('under300Toggle').classList.toggle('active', STATE.filters.under300);
-      loadRestaurants();
+      renderRestaurants();
     });
 
     // ---------------- Restaurant Menu Drawer ----------------
@@ -1613,6 +1629,7 @@
       }
       STATE.preview = null;
       STATE.highValAcked = false;
+      STATE.ordersLoaded = false;
       await refreshCart();
       closeDrawers();
       toast('Order placed! We’ll keep you updated.', 'ok');
@@ -1695,6 +1712,7 @@
               STATE.highValAcked = false;
             } else if (ev.type === 'order') {
               STATE.preview = null;
+              STATE.ordersLoaded = false;
               toast('Order placed! Tracking live in Orders.', 'ok');
               subscribeOrder(ev.order.id);
             }
@@ -1759,6 +1777,7 @@
       if (!res.ok) return;
       const data = await res.json();
       const orders = data.orders || [];
+      STATE.ordersLoaded = true;
       if (!orders.length) {
         $('ordersList').innerHTML = `<div class="empty-state">
           <h3>No orders yet</h3>
@@ -1957,6 +1976,8 @@
       Object.values(STATE.eventSources).forEach((es) => es.close());
       STATE.eventSources = {};
       STATE.preview = null;
+      STATE.ordersLoaded = false;
+      STATE.restaurantsLoadedKey = '';
       $('chatFeed').innerHTML = `<div class="bubble bot">Hey! Tell me what you feel like eating — in English or Hinglish — and I'll find safe, tasty options and show you a summary before ordering.</div>`;
     }
 

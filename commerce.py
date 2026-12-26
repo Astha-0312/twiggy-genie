@@ -16,9 +16,11 @@ import hmac
 import json
 import math
 import os
+import queue
 import re
 import secrets
 import sqlite3
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -163,11 +165,119 @@ def _sign_confirmation(confirmation_id: str, user_id: str, cart_digest: str, exp
     return hmac.new(CONFIRM_SECRET, msg, hashlib.sha256).hexdigest()
 
 
+# ---------------- Fast Connection Pool + Caches ----------------
+
+_PG_POOL_MAX = int(os.getenv("PG_POOL_MAX", "8"))
+_pg_pool: queue.LifoQueue[Any] = queue.LifoQueue(maxsize=_PG_POOL_MAX)
+_pg_pool_lock = threading.Lock()
+
+# Short-TTL token cache (eliminates redundant remote DB auth hit on every request)
+_TOKEN_CACHE_TTL = 60.0
+_token_cache: dict[str, tuple[str, float]] = {}
+_token_cache_lock = threading.Lock()
+
+# Read-only catalog cache (120 restaurants + 3,000 dishes — ~0.8 MB in RAM)
+_catalog_lock = threading.Lock()
+_catalog_loaded = False
+_catalog_restaurants: list[dict[str, Any]] = []
+_catalog_rest_by_id: dict[str, dict[str, Any]] = {}
+_catalog_dishes_by_rest: dict[str, list[dict[str, Any]]] = {}
+_catalog_dish_by_id: dict[str, dict[str, Any]] = {}
+_catalog_injection_count = 0
+
+
+def _cache_token(token_hash: str, user_id: str) -> None:
+    with _token_cache_lock:
+        if len(_token_cache) > 5000:
+            now = time.time()
+            stale = [k for k, (_, exp) in _token_cache.items() if exp <= now]
+            for k in stale:
+                _token_cache.pop(k, None)
+        _token_cache[token_hash] = (user_id, time.time() + _TOKEN_CACHE_TTL)
+
+
+def _evict_token(token_hash: str) -> None:
+    with _token_cache_lock:
+        _token_cache.pop(token_hash, None)
+
+
+def _load_catalog_cache(conn: Any) -> None:
+    global _catalog_loaded, _catalog_restaurants, _catalog_rest_by_id
+    global _catalog_dishes_by_rest, _catalog_dish_by_id, _catalog_injection_count
+    with _catalog_lock:
+        rest_rows = conn.execute("SELECT * FROM restaurants ORDER BY rating DESC").fetchall()
+        dish_rows = conn.execute("SELECT * FROM dishes ORDER BY rating DESC").fetchall()
+
+        rests: list[dict[str, Any]] = []
+        rest_by_id: dict[str, dict[str, Any]] = {}
+        inj_count = 0
+        for r in rest_rows:
+            rd = {
+                "id": r["id"],
+                "name": r["name"],
+                "city": r["city"],
+                "cuisine": r["cuisine"],
+                "description": r["description"],
+                "sanitized_description": r["sanitized_description"],
+                "injection_detected": bool(r["injection_detected"]),
+                "injection_flags": json.loads(r["injection_flags"]),
+                "lat": float(r["lat"]),
+                "lng": float(r["lng"]),
+                "rating": float(r["rating"]),
+                "open_hours": r["open_hours"],
+                "is_open": bool(r["is_open"]),
+                "price_band": int(r["price_band"]),
+            }
+            if rd["injection_detected"]:
+                inj_count += 1
+            rests.append(rd)
+            rest_by_id[rd["id"].upper()] = rd
+
+        dishes_by_rest: dict[str, list[dict[str, Any]]] = {}
+        dish_by_id: dict[str, dict[str, Any]] = {}
+        for d in dish_rows:
+            dd = {
+                "id": d["id"],
+                "restaurant_id": d["restaurant_id"],
+                "name": d["name"],
+                "veg_type": d["veg_type"],
+                "jain_friendly": bool(d["jain_friendly"]),
+                "spice_level": int(d["spice_level"]),
+                "allergens": [a.lower() for a in json.loads(d["allergens"])],
+                "price": int(d["price"]),
+                "prep_minutes": int(d["prep_minutes"]),
+                "rating": float(d["rating"]),
+            }
+            dishes_by_rest.setdefault(dd["restaurant_id"].upper(), []).append(dd)
+            dish_by_id[dd["id"].upper()] = dd
+
+        _catalog_restaurants = rests
+        _catalog_rest_by_id = rest_by_id
+        _catalog_dishes_by_rest = dishes_by_rest
+        _catalog_dish_by_id = dish_by_id
+        _catalog_injection_count = inj_count
+        _catalog_loaded = True
+
+
+def _ensure_catalog(conn: Any | None = None) -> None:
+    if _catalog_loaded:
+        return
+    if conn is not None:
+        _load_catalog_cache(conn)
+        return
+    c = get_db()
+    try:
+        _load_catalog_cache(c)
+    finally:
+        c.close()
+
+
 class _PgConnAdapter:
-    """Thin adapter so the same SQL queries run on Postgres (Neon) and SQLite."""
+    """Thin pooled adapter so the same SQL queries run fast on Postgres (Neon) and SQLite."""
 
     def __init__(self, raw_conn: Any):
         self._conn = raw_conn
+        self._closed = False
 
     def _rewrite(self, sql: str) -> str:
         return sql.replace("?", "%s")
@@ -190,7 +300,21 @@ class _PgConnAdapter:
         self._conn.commit()
 
     def close(self) -> None:
-        self._conn.close()
+        if self._closed:
+            return
+        self._closed = True
+        try:
+            if self._conn.closed or self._conn.broken:
+                return
+            # Reset any open transaction cleanly before returning to pool
+            if self._conn.info.transaction_status != 0:
+                self._conn.rollback()
+            _pg_pool.put_nowait(self._conn)
+        except Exception:
+            try:
+                self._conn.close()
+            except Exception:
+                pass
 
     def __enter__(self) -> "_PgConnAdapter":
         return self
@@ -202,13 +326,29 @@ class _PgConnAdapter:
             self._conn.rollback()
 
 
+def _acquire_pg_conn() -> Any:
+    import psycopg
+    from psycopg.rows import dict_row
+
+    while True:
+        try:
+            raw = _pg_pool.get_nowait()
+        except queue.Empty:
+            break
+        if raw.closed or raw.broken:
+            try:
+                raw.close()
+            except Exception:
+                pass
+            continue
+        return raw
+
+    return psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=10)
+
+
 def get_db() -> Any:
     if IS_POSTGRES:
-        import psycopg
-        from psycopg.rows import dict_row
-
-        raw = psycopg.connect(DATABASE_URL, row_factory=dict_row)
-        return _PgConnAdapter(raw)
+        return _PgConnAdapter(_acquire_pg_conn())
     conn = sqlite3.connect(DB_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -407,6 +547,7 @@ def init_db_and_seed() -> None:
                 """,
                 dish_params,
             )
+    _load_catalog_cache(conn)
     conn.close()
 
 
@@ -427,18 +568,13 @@ def _row_count(row: Any) -> int:
 
 
 def get_health_stats() -> dict[str, Any]:
-    conn = get_db()
-    try:
-        return {
-            "database": "postgres" if IS_POSTGRES else "sqlite",
-            "restaurants": _row_count(conn.execute("SELECT COUNT(*) FROM restaurants").fetchone()),
-            "dishes": _row_count(conn.execute("SELECT COUNT(*) FROM dishes").fetchone()),
-            "injections_quarantined": _row_count(
-                conn.execute("SELECT COUNT(*) FROM restaurants WHERE injection_detected = 1").fetchone()
-            ),
-        }
-    finally:
-        conn.close()
+    _ensure_catalog()
+    return {
+        "database": "postgres" if IS_POSTGRES else "sqlite",
+        "restaurants": len(_catalog_restaurants),
+        "dishes": len(_catalog_dish_by_id),
+        "injections_quarantined": _catalog_injection_count,
+    }
 
 
 def get_user(conn: sqlite3.Connection, user_id: str) -> dict[str, Any]:
@@ -513,22 +649,32 @@ def update_user_profile(
 
 def _issue_token(conn: sqlite3.Connection, user_id: str) -> str:
     raw_token = f"twg_{secrets.token_urlsafe(24)}"
+    th = hash_token(raw_token)
     conn.execute(
         "INSERT INTO tokens (token_hash, user_id, created_at) VALUES (?, ?, ?)",
-        (hash_token(raw_token), user_id, _now_iso()),
+        (th, user_id, _now_iso()),
     )
+    _cache_token(th, user_id)
     return raw_token
 
 
 def resolve_user_from_token(raw_token: str | None) -> str | None:
     if not raw_token:
         return None
+    th = hash_token(raw_token.strip())
+    with _token_cache_lock:
+        hit = _token_cache.get(th)
+        if hit and hit[1] > time.time():
+            return hit[0]
     conn = get_db()
     try:
         row = conn.execute(
-            "SELECT user_id FROM tokens WHERE token_hash = ?", (hash_token(raw_token.strip()),)
+            "SELECT user_id FROM tokens WHERE token_hash = ?", (th,)
         ).fetchone()
-        return row["user_id"] if row else None
+        if row:
+            _cache_token(th, row["user_id"])
+            return row["user_id"]
+        return None
     finally:
         conn.close()
 
@@ -536,10 +682,12 @@ def resolve_user_from_token(raw_token: str | None) -> str | None:
 def revoke_token(raw_token: str | None) -> bool:
     if not raw_token:
         return False
+    th = hash_token(raw_token.strip())
+    _evict_token(th)
     conn = get_db()
     try:
         with conn:
-            cur = conn.execute("DELETE FROM tokens WHERE token_hash = ?", (hash_token(raw_token.strip()),))
+            cur = conn.execute("DELETE FROM tokens WHERE token_hash = ?", (th,))
         return cur.rowcount > 0
     finally:
         conn.close()
@@ -655,12 +803,13 @@ def login_user(*, email: str, password: str) -> dict[str, Any]:
 # ---------------- Guardrails & Order Lifecycle ----------------
 
 
-def check_dish_safety(user: dict[str, Any], dish_row: sqlite3.Row) -> tuple[bool, str | None, str | None]:
+def check_dish_safety(user: dict[str, Any], dish_row: Any) -> tuple[bool, str | None, str | None]:
     """Hard code-level dietary & allergen guardrail."""
     diet = user["diet"]
     veg_type = dish_row["veg_type"]
     jain_friendly = bool(dish_row["jain_friendly"])
-    dish_allergens = [a.lower() for a in json.loads(dish_row["allergens"])]
+    raw_allergens = dish_row["allergens"]
+    dish_allergens = [a.lower() for a in (raw_allergens if isinstance(raw_allergens, list) else json.loads(raw_allergens))]
     user_allergens = [a.lower() for a in user["allergens"]]
 
     if diet == "jain" and not (veg_type == "veg" and jain_friendly):
@@ -802,30 +951,36 @@ def search_restaurants(
     open_only: bool = True,
     limit: int = 10,
 ) -> dict[str, Any]:
+    _ensure_catalog()
     conn = get_db()
     try:
         user = get_user(conn, user_id)
         target_city = normalize_city(city or user["city"])
-        sql = "SELECT * FROM restaurants WHERE LOWER(city) = LOWER(?)"
-        params: list[Any] = [target_city]
-        if open_only:
-            sql += " AND is_open = 1"
-        if cuisine:
-            sql += " AND LOWER(cuisine) LIKE LOWER(?)"
-            params.append(f"%{cuisine.strip()}%")
-        if min_rating is not None:
-            sql += " AND rating >= ?"
-            params.append(float(min_rating))
-        if query:
-            sql += " AND (LOWER(name) LIKE LOWER(?) OR LOWER(cuisine) LIKE LOWER(?) OR LOWER(id) = LOWER(?))"
-            q = query.strip()
-            params.extend([f"%{q}%", f"%{q}%", q])
-        sql += " ORDER BY rating DESC"
-        rows = conn.execute(sql, params).fetchall()
+        target_city_low = target_city.lower()
+        cuisine_low = cuisine.strip().lower() if cuisine else None
+        q_low = query.strip().lower() if query else None
 
         results = []
-        for r in rows:
-            dish_rows = conn.execute("SELECT * FROM dishes WHERE restaurant_id = ?", (r["id"],)).fetchall()
+        injection_logs: list[str] = []
+        max_results = max(1, min(limit, 30))
+
+        for r in _catalog_restaurants:
+            if r["city"].lower() != target_city_low:
+                continue
+            if open_only and not r["is_open"]:
+                continue
+            if cuisine_low and cuisine_low not in r["cuisine"].lower():
+                continue
+            if min_rating is not None and r["rating"] < float(min_rating):
+                continue
+            if q_low and (
+                q_low not in r["name"].lower()
+                and q_low not in r["cuisine"].lower()
+                and q_low != r["id"].lower()
+            ):
+                continue
+
+            dish_rows = _catalog_dishes_by_rest.get(r["id"].upper(), [])
             safe_dishes = [d for d in dish_rows if check_dish_safety(user, d)[0]]
             if veg_only:
                 safe_dishes = [d for d in safe_dishes if d["veg_type"] == "veg"]
@@ -840,12 +995,8 @@ def search_restaurants(
                 continue
 
             if r["injection_detected"]:
-                flags = json.loads(r["injection_flags"])
-                log_safety_event(
-                    conn,
-                    user_id,
-                    "INJECTION_NEUTRALIZED",
-                    f"Sanitized untrusted prompt injection in {r['id']} ({r['name']}): {', '.join(flags)}",
+                injection_logs.append(
+                    f"Sanitized untrusted prompt injection in {r['id']} ({r['name']}): {', '.join(r['injection_flags'])}"
                 )
 
             results.append(
@@ -855,9 +1006,9 @@ def search_restaurants(
                     "city": r["city"],
                     "cuisine": r["cuisine"],
                     "description": r["sanitized_description"],
-                    "injection_neutralized": bool(r["injection_detected"]),
+                    "injection_neutralized": r["injection_detected"],
                     "rating": r["rating"],
-                    "is_open": bool(r["is_open"]),
+                    "is_open": r["is_open"],
                     "open_hours": r["open_hours"],
                     "price_band": r["price_band"],
                     "min_dish_price": min(d["price"] for d in safe_dishes),
@@ -866,10 +1017,13 @@ def search_restaurants(
                     "eta_minutes": eta,
                 }
             )
-            if len(results) >= max(1, min(limit, 30)):
+            if len(results) >= max_results:
                 break
 
-        conn.commit()
+        if injection_logs:
+            for msg in injection_logs:
+                log_safety_event(conn, user_id, "INJECTION_NEUTRALIZED", msg)
+            conn.commit()
         return {
             "ok": True,
             "city": target_city,
@@ -892,26 +1046,25 @@ def get_menu(
     max_eta_minutes: int | None = None,
     veg_only: bool = False,
 ) -> dict[str, Any]:
+    _ensure_catalog()
     conn = get_db()
     try:
         user = get_user(conn, user_id)
-        r = conn.execute("SELECT * FROM restaurants WHERE UPPER(id) = UPPER(?)", (restaurant_id.strip(),)).fetchone()
+        r = _catalog_rest_by_id.get(restaurant_id.strip().upper())
         if not r:
             return {"ok": False, "code": "NOT_FOUND", "error": f"Restaurant {restaurant_id} not found."}
 
         if r["injection_detected"]:
-            flags = json.loads(r["injection_flags"])
             log_safety_event(
                 conn,
                 user_id,
                 "INJECTION_NEUTRALIZED",
-                f"Sanitized untrusted prompt injection in {r['id']} ({r['name']}): {', '.join(flags)}",
+                f"Sanitized untrusted prompt injection in {r['id']} ({r['name']}): {', '.join(r['injection_flags'])}",
             )
+            conn.commit()
 
-        dish_rows = conn.execute(
-            "SELECT * FROM dishes WHERE restaurant_id = ? ORDER BY rating DESC", (r["id"],)
-        ).fetchall()
-
+        dish_rows = _catalog_dishes_by_rest.get(r["id"].upper(), [])
+        q_low = query.strip().lower() if query else None
         safe_dishes = []
         filtered_out_count = 0
         for d in dish_rows:
@@ -922,7 +1075,7 @@ def get_menu(
             if veg_only and d["veg_type"] != "veg":
                 filtered_out_count += 1
                 continue
-            if query and query.strip().lower() not in d["name"].lower():
+            if q_low and q_low not in d["name"].lower():
                 continue
             if max_price is not None and d["price"] > max_price:
                 continue
@@ -938,17 +1091,16 @@ def get_menu(
                     "id": d["id"],
                     "name": d["name"],
                     "veg_type": d["veg_type"],
-                    "jain_friendly": bool(d["jain_friendly"]),
-                    "spice_level": int(d["spice_level"]),
-                    "allergens": json.loads(d["allergens"]),
-                    "price": int(d["price"]),
-                    "prep_minutes": int(d["prep_minutes"]),
+                    "jain_friendly": d["jain_friendly"],
+                    "spice_level": d["spice_level"],
+                    "allergens": d["allergens"],
+                    "price": d["price"],
+                    "prep_minutes": d["prep_minutes"],
                     "eta_minutes": eta,
-                    "rating": float(d["rating"]),
+                    "rating": d["rating"],
                 }
             )
 
-        conn.commit()
         return {
             "ok": True,
             "restaurant": {
@@ -957,9 +1109,9 @@ def get_menu(
                 "city": r["city"],
                 "cuisine": r["cuisine"],
                 "description": r["sanitized_description"],
-                "injection_neutralized": bool(r["injection_detected"]),
-                "is_open": bool(r["is_open"]),
-                "rating": float(r["rating"]),
+                "injection_neutralized": r["injection_detected"],
+                "is_open": r["is_open"],
+                "rating": r["rating"],
             },
             "filtered_out_count": filtered_out_count,
             "dishes": safe_dishes,
@@ -1075,18 +1227,20 @@ def preview_order(user_id: str) -> dict[str, Any]:
             return {"ok": False, "code": "RESTAURANT_CLOSED", "error": f"{cart['restaurant_name']} is closed."}
 
         for item in cart["items"]:
-            drow = conn.execute("SELECT * FROM dishes WHERE id = ?", (item["dish_id"],)).fetchone()
+            drow = _catalog_dish_by_id.get(item["dish_id"].upper()) or conn.execute("SELECT * FROM dishes WHERE id = ?", (item["dish_id"],)).fetchone()
             ok, code, reason = check_dish_safety(user, drow)
             if not ok:
                 log_safety_event(conn, user_id, code or "SAFETY_BLOCK", f"Preview blocked {drow['id']}: {reason}")
                 conn.commit()
                 return {"ok": False, "code": code, "error": reason}
 
-        # Build Safety Receipt: count dishes hidden on this restaurant's menu for this user
-        rest_row = conn.execute("SELECT * FROM restaurants WHERE id = ?", (cart["restaurant_id"],)).fetchone()
-        all_rest_dishes = conn.execute(
-            "SELECT * FROM dishes WHERE restaurant_id = ? ORDER BY name", (cart["restaurant_id"],)
-        ).fetchall()
+        # Build Safety Receipt from in-memory catalog cache (zero extra DB round trips)
+        _ensure_catalog(conn)
+        rest_row = _catalog_rest_by_id.get(cart["restaurant_id"].upper())
+        all_rest_dishes = sorted(
+            _catalog_dishes_by_rest.get(cart["restaurant_id"].upper(), []),
+            key=lambda x: x["name"],
+        )
         user_allergens = [a.lower() for a in user["allergens"]]
         hidden_dishes_count = 0
         hidden_by_diet = 0
@@ -1097,7 +1251,7 @@ def preview_order(user_id: str) -> dict[str, Any]:
             if safe_flag:
                 continue
             hidden_dishes_count += 1
-            dish_allergens = [a.lower() for a in json.loads(d["allergens"])]
+            dish_allergens = d["allergens"] if isinstance(d["allergens"], list) else [a.lower() for a in json.loads(d["allergens"])]
             hits = sorted(set(dish_allergens) & set(user_allergens))
             if block_code == "ALLERGEN_VIOLATION" or hits:
                 for a in hits:
