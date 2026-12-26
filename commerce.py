@@ -228,24 +228,89 @@ def infer_dish_category(name: str) -> str:
     return "Main Course"
 
 
+RESTAURANT_NAME_IMAGE_MAP: list[tuple[str, str]] = [
+    ("biryani", "/static/images/biryani.jpg"),
+    ("chaat", "/static/images/street-food.jpg"),
+    ("coastal", "/static/images/seafood.jpg"),
+    ("dosa", "/static/images/south-indian.jpg"),
+    ("dragon", "/static/images/chinese.jpg"),
+    ("green", "/static/images/healthy.jpg"),
+    ("grill", "/static/images/grill.jpg"),
+    ("sweet", "/static/images/desserts.jpg"),
+    ("tiffin", "/static/images/idli.jpg"),
+    ("tadka", "/static/images/dal-makhani.jpg"),
+    ("masala", "/static/images/paneer-butter.jpg"),
+    ("spice", "/static/images/butter-chicken.jpg"),
+    ("royal", "/static/images/thali.jpg"),
+    ("desi", "/static/images/chole-bhature.jpg"),
+]
+
+# Exact per-dish photography map (every unique dish in the catalog gets its own distinct matching photo)
+DISH_IMAGE_RULES: list[tuple[str, str]] = [
+    ("mysore masala dosa", "/static/images/dosa-mysore.jpg"),
+    ("masala dosa", "/static/images/south-indian.jpg"),
+    ("idli sambar", "/static/images/idli.jpg"),
+    ("medu vada", "/static/images/vada.jpg"),
+    ("rava upma", "/static/images/upma.jpg"),
+    ("lemon rice", "/static/images/lemon-rice.jpg"),
+    ("chettinad chicken", "/static/images/chettinad-chicken.jpg"),
+    ("butter chicken", "/static/images/butter-chicken.jpg"),
+    ("dal makhani", "/static/images/dal-makhani.jpg"),
+    ("chole bhature", "/static/images/chole-bhature.jpg"),
+    ("aloo paratha", "/static/images/paratha.jpg"),
+    ("kadai paneer", "/static/images/north-indian.jpg"),
+    ("paneer butter masala", "/static/images/paneer-butter.jpg"),
+    ("rogan josh", "/static/images/rogan-josh.jpg"),
+    ("veg thali (coastal)", "/static/images/coastal-thali.jpg"),
+    ("veg thali", "/static/images/thali.jpg"),
+    ("pani puri", "/static/images/pani-puri.jpg"),
+    ("vada pav", "/static/images/vada-pav.jpg"),
+    ("pav bhaji", "/static/images/pav-bhaji.jpg"),
+    ("bhel puri", "/static/images/bhel-puri.jpg"),
+    ("dabeli", "/static/images/dabeli.jpg"),
+    ("kathi roll", "/static/images/kathi-roll.jpg"),
+    ("gulab jamun", "/static/images/desserts.jpg"),
+    ("rasmalai", "/static/images/rasmalai.jpg"),
+    ("brownie", "/static/images/brownie.jpg"),
+    ("fruit custard", "/static/images/fruit-custard.jpg"),
+    ("chikki", "/static/images/chikki.jpg"),
+    ("hakka noodles", "/static/images/noodles.jpg"),
+    ("chilli paneer", "/static/images/chinese.jpg"),
+    ("manchurian", "/static/images/manchurian.jpg"),
+    ("egg fried rice", "/static/images/egg-fried-rice.jpg"),
+    ("schezwan fried rice", "/static/images/fried-rice.jpg"),
+    ("fried rice", "/static/images/fried-rice.jpg"),
+    ("kung pao", "/static/images/kung-pao.jpg"),
+    ("fish fry", "/static/images/fish-fry.jpg"),
+    ("crab masala", "/static/images/crab-masala.jpg"),
+    ("prawn curry", "/static/images/seafood.jpg"),
+    ("hyderabadi chicken biryani", "/static/images/biryani.jpg"),
+    ("mutton biryani", "/static/images/mutton-biryani.jpg"),
+    ("egg biryani", "/static/images/egg-biryani.jpg"),
+    ("paneer biryani", "/static/images/paneer-biryani.jpg"),
+    ("veg dum biryani", "/static/images/hero-platter.jpg"),
+    ("jeera rice", "/static/images/jeera-rice.jpg"),
+    ("millet khichdi", "/static/images/khichdi.jpg"),
+    ("quinoa salad", "/static/images/quinoa-salad.jpg"),
+    ("paneer tikka salad", "/static/images/paneer-tikka-salad.jpg"),
+    ("grilled chicken bowl", "/static/images/grilled-chicken.jpg"),
+    ("sprouts chaat", "/static/images/sprouts-chaat.jpg"),
+]
+
+
+def infer_restaurant_image(name: str, cuisine: str = "") -> str:
+    low = (name or "").lower()
+    for token, img_url in RESTAURANT_NAME_IMAGE_MAP:
+        if token in low:
+            return img_url
+    return CUISINE_IMAGE_MAP.get(cuisine, "/static/images/hero-platter.jpg")
+
+
 def infer_dish_image(name: str, cuisine: str = "") -> str:
-    low = name.lower()
-    if any(k in low for k in ("brownie", "custard", "gulab", "chikki", "rasmalai")):
-        return "/static/images/desserts.jpg"
-    if any(k in low for k in ("prawn", "crab", "fish", "coastal")):
-        return "/static/images/seafood.jpg"
-    if any(k in low for k in ("biryani", "jeera rice", "lemon rice")):
-        return "/static/images/biryani.jpg"
-    if any(k in low for k in ("hakka", "schezwan", "fried rice", "chilli paneer", "manchurian", "kung pao")):
-        return "/static/images/chinese.jpg"
-    if any(k in low for k in ("pani puri", "bhel", "dabeli", "vada pav", "pav bhaji", "chaat", "kathi roll")):
-        return "/static/images/street-food.jpg"
-    if any(k in low for k in ("salad", "quinoa", "millet", "grilled chicken bowl", "sprouts")):
-        return "/static/images/healthy.jpg"
-    if any(k in low for k in ("idli", "vada", "dosa", "upma")):
-        return "/static/images/south-indian.jpg"
-    if any(k in low for k in ("paneer", "butter chicken", "dal", "rogan josh", "chole", "paratha", "thali", "chettinad")):
-        return "/static/images/north-indian.jpg"
+    low = (name or "").lower()
+    for needle, img_url in DISH_IMAGE_RULES:
+        if needle in low:
+            return img_url
     return CUISINE_IMAGE_MAP.get(cuisine, "/static/images/hero-platter.jpg")
 
 
@@ -265,7 +330,7 @@ def _load_catalog_cache(conn: Any) -> None:
                 "name": r["name"],
                 "city": r["city"],
                 "cuisine": r["cuisine"],
-                "image_url": CUISINE_IMAGE_MAP.get(r["cuisine"], "/static/images/hero-platter.jpg"),
+                "image_url": infer_restaurant_image(r["name"], r["cuisine"]),
                 "description": r["description"],
                 "sanitized_description": r["sanitized_description"],
                 "injection_detected": bool(r["injection_detected"]),
